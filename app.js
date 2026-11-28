@@ -44,11 +44,19 @@ function item(id, withClass) {
 }
 
 /* ---------- Course ---------- */
+function schedReads(w) {
+  const rs = (w.readings || []).map((id) => [id, READINGS[id]]).filter((x) => x[1]);
+  if (!rs.length) return "";
+  const li = ([id, r]) => `<div class="sr">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</div>`;
+  const law = rs.filter(([, r]) => /authority|rule|Delaware|statute/i.test(r.kind || "")), rest = rs.filter((x) => !law.includes(x));
+  return `<div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div>`;
+}
 function schedRow(w, glance) {
   const i = WEEKS.indexOf(w);
   return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}${glance ? `<p class="quiet">Guest: ${esc(w.guest)}</p>` : `
     <p><span class="k">Practice.</span> ${ed("W." + i + ".focus", w.focus)}</p>
-    <p><span class="k">Lived Experience.</span> ${ed("W." + i + ".guest", w.guest)}${w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</p>`}</div></li>`;
+    <p><span class="k">Lived Experience.</span> ${ed("W." + i + ".guest", w.guest)}${w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</p>
+    ${schedReads(w)}`}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
