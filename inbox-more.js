@@ -50,7 +50,7 @@ Object.assign(window.INBOX, {
    }
   ]
  },
- "4": {
+ "5": {
   "skill": "Price versus terms. Can you show what each term is worth in dollars, not adjectives?",
   "debrief": [
    "Which sheet is best for the founders at a $120M exit? At $400M?",
@@ -140,7 +140,7 @@ Object.assign(window.INBOX, {
    }
   ]
  },
- "5": {
+ "6": {
   "skill": "Read the forms. Can you point to the clause and say what it does, before you argue about it?",
   "debrief": [
    "Which of Graham's provisions belong in the charter instead, and why?",
@@ -209,7 +209,7 @@ Object.assign(window.INBOX, {
    }
   ]
  },
- "6": {
+ "7": {
   "skill": "Know who you represent. Did you stay counsel to the company while two founders fought?",
   "debrief": [
    "Can Bernard remove Abigail from the board? Who decides?",
@@ -296,7 +296,7 @@ Object.assign(window.INBOX, {
    }
   ]
  },
- "7": {
+ "8": {
   "skill": "See the deal from the fund's side. Why is the investor asking for this now?",
   "debrief": [
    "Why does Tom want to sell now? Think about where Juniper is in its fund life.",
@@ -700,13 +700,19 @@ Object.assign(window.INBOX, {
   ]
  }
 });
-window.INBOX[8].mail.push({
+window.INBOX[4] = {
+ skill: "Explain it so a non-lawyer understands. Could Dana act on your answer?",
+ intro: "The seed money is in and the company is hiring. You are company counsel. Reply to each email as it arrives.",
+ debrief: [],
+ mail: []
+};
+window.INBOX[4].mail.push({
  "id": "dn",
- "at": 22,
+ "at": 0,
  "from": "Dana Park",
  "role": "First engineer, Mostly Human AI",
  "subject": "Sorry, a few questions!",
- "body": "Hi! Sorry to bother you!\n\nWith everything going on with the Series B, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. My friend at Google said I should file an 83(b). What is that and is the deadline real?\n5. If I leave, do I lose everything?\n6. If we get bought, what happens to my options?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid $7 and I pay $0.0001?",
+ "body": "Hi! Sorry to bother you!\n\nNow that I'm officially on payroll, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. My friend at Google said I should file an 83(b). What is that and is the deadline real?\n5. If I leave, do I lose everything?\n6. If we get bought, what happens to my options?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid $7 and I pay $0.0001?",
  "good": [
   "Answer the factual questions about the plan in plain English",
   "Percent = her options divided by fully diluted shares",
@@ -723,4 +729,15 @@ window.INBOX[8].mail.push({
   "body": "This is SO helpful, thank you!! Printing it out. One more: what's a tax adviser? 😅 Kidding. Mostly.\n\nDana"
  }
 });
-window.INBOX[8].debrief.push("Dana asked six questions. Which could you answer, and which did you send to her own adviser?");
+window.INBOX[4].debrief.push("Dana asked six questions. Which could you answer, and which did you send to her own adviser?");
+
+/* Founder departures joined the tax class (class 9). */
+(function () {
+  var I = window.INBOX, d = I.dep, t = I[9];
+  delete I.dep;
+  if (!d || !t) return;
+  var last = Math.max.apply(null, t.mail.map(function (m) { return m.at || 0; }));
+  t.intro = "It's the week before the Series B closes. Charlie has told the CEO he's leaving, and tax questions are arriving from all sides. You are company counsel. Reply to each email as it arrives.";
+  t.mail = d.mail.concat(t.mail.map(function (m) { return Object.assign({}, m, { at: (m.at || 0) + 15 }); }));
+  t.debrief = d.debrief.concat(t.debrief);
+})();

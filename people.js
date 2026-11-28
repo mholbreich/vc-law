@@ -63,8 +63,8 @@ window.PEOPLE = [
         irks: "Conflict between his co-founders landing on him. Decisions made without process.",
         says: "“Looping everyone in.” “Can we put this on the agenda?” Later: “I can’t keep being the referee.” “I need to think about my family.”",
         writes: "Polite, organized, slightly formal. Copies everyone, until the email where he doesn’t.",
-        habits: "In class 2, he signs Bernard’s online stock template that vests his shares “on the seed.” If no one replaces it properly, that paper comes back when he leaves in class 8 and nobody is sure how much of his stock is vested.",
-        classes: "Formation (class 2), the founder dispute (class 6), departure and secondary (class 8), liquidity (class 12)" }
+        habits: "In class 2, he signs Bernard’s online stock template that vests his shares “on the seed.” If no one replaces it properly, that paper comes back when he leaves in class 9 and nobody is sure how much of his stock is vested.",
+        classes: "Formation (class 2), the founder dispute (class 7), departure and secondary (class 9), liquidity (class 12)" }
     ] },
   { group: "Employees",
     note: "Mostly Human AI grows from three people to about 60 by the Series B. Two of them write to you. Others, like Farah Gomez (VP Sales) and Hana Kim (CFO), appear only on the Cap table tab with their option grants.",

@@ -53,7 +53,7 @@ window.INBOX = {
         follow: { from: "Bernard Walsh", body: "Ok. Sent your draft word for word. Marcus wrote back \"Disappointed. I'll remember this.\" Is that a threat?? Should I be worried?\n\nB." } }
     ]
   },
-  8: {
+  "dep": {
     skill: "Know who you represent. Did you keep that straight with each person who wrote?",
     debrief: ["Charlie asks you to keep a secret. What do you owe him, and what do you owe the company?", "Rank the five issues. What has to happen before Thursday’s board call?", "Eli wants to rush out grants before the 409A catches up with the $7 sale. Why is that a problem?", "Three more employees want to sell. What should the board consider?"],
     intro: "It's the week before the Series B closes. You are company counsel. Charlie has told the CEO he's leaving. Reply to each email as it arrives.",
