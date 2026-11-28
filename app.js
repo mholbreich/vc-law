@@ -96,7 +96,8 @@ function schedule() {
 function syllabusView() {
   const rows = WEEKS.map((w) => {
     const rd = w.readings.filter((id) => R[id] && R[id].status !== "suggested").map((id) => esc(R[id].t));
-    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}</td></tr>`;
+    const lw = w.readings.filter((id) => R[id] && R[id].status === "suggested" && /authority|rule|Delaware/i.test(R[id].kind || "")).map((id) => esc(R[id].t));
+    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
   });
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<tr><td></td><td>Mar 18</td><td>Spring break, no class</td></tr>`);
   return `<div class="narrow syl"><p class="noprint">${pdfLink()}</p><h1>Venture Capital Law</h1>
