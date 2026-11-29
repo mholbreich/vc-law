@@ -64,7 +64,7 @@ window.WEEKS = [
     scenarios: [{ label: "What a $100M fund needs to return", tool: "fund" }],
     tools: [], caseCh: "intro" },
   { n: 2, date: "Jan 21", stage: "found", title: "Incorporation, Founder Equity, and IP",
-    focus: "Delaware formation; founder stock and vesting; 83(b); QSBS eligibility; capitalization; assignment of inventions and IP diligence (about 30 minutes).",
+    focus: "Choosing the state of incorporation; C corporation versus LLC (raising capital, QSBS, pass-through taxation, employee equity); founder stock and founder preferred; vesting schedules and acceleration (single and double trigger); 83(b) elections; transfer restrictions and the right of first refusal; IP assignment.",
     guest: "Startup formation/IP counsel",
     prep: "Formation checklist; founder restricted stock agreement; IP assignment excerpt.",
     readings: ["kupor-6", "res-cooley", "irc-83", "regs-83-2", "irc-1202"],

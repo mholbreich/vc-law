@@ -43,6 +43,33 @@
           ask: "Go around the room: what is something you think is true that most people don’t? Keep it to one sentence. It doubles as introductions." }
       ],
       notes: ["Your raw notes, as sent: power law in LP into VC, in VCs getting top deals, and in most capital going to winners, backed by data in pie charts; lessons in VC; VC is politics, philosophy and their intersection with technology; VC values interesting people; Thiel on contrarianism; Collison on being interesting; the number one rule of a VC lawyer is to read it, and AI makes reading harder."]
+    },
+    2: {
+      frame: "Your outline for the class, in order. My suggested additions are marked <i>(suggested)</i>.",
+      blocks: [
+        { h: "1. Where and what: Delaware, and C corp v. LLC",
+          p: ["<b>State of incorporation.</b> Delaware: the case law, the Court of Chancery, investor familiarity. Topical: the 2025 “DExit” debate (Tesla and others moving to Texas or Nevada) and Delaware’s SB 21 amendments to § 144 in response. <i>(suggested)</i>",
+              "<b>C corp v. LLC.</b> The main reason is capital: a venture company has to raise money to fund R&amp;D and lose money for years, and investors want a C corp. Also: QSBS applies only to C corp stock. Pass-through taxation is miserable for funds (K-1s, phantom income, UBTI and ECI for tax-exempt and foreign LPs). And employee equity is hard in an LLC (profits interests instead of options). If the founders already formed an LLC, cover converting it and the QSBS timing. <i>(suggested)</i>"],
+          ask: "Why would a founder ever choose an LLC? When is that the right answer?" },
+        { h: "2. Founder stock",
+          p: ["Founder stock is bought at a nominal price at formation and paid for in cash or by assigning IP. Cover authorized versus issued shares, and reserving the option pool. <i>(suggested)</i>",
+              "<b>Founder preferred</b> (sometimes called FF stock): founders get a class that can convert into the next round’s preferred. That lets them sell some in a secondary at the preferred price without resetting the 409A value of the common.",
+              "The Delaware franchise tax trap: with 10 million authorized shares, the default method produces a bill for tens of thousands of dollars. The assumed par value capital method fixes it. Students remember this one. <i>(suggested)</i>"] },
+        { h: "3. Vesting, 83(b) and acceleration",
+          p: ["<b>Vesting schedules.</b> Four years with a one-year cliff is standard for founders and employees. Founders may get credit for time already worked. The company holds a repurchase right on unvested shares.",
+              "<b>83(b).</b> The 30-day deadline. File it, keep proof and give the company a copy. There are no extensions and no fixes.",
+              "<b>Acceleration.</b> Single trigger (on a sale) versus double trigger (a sale plus termination without cause or resignation for good reason). Acquirers and investors dislike single trigger because it makes the team expensive to keep after a sale."],
+          ask: "Charlie signed a template that vests everything “on the seed.” What does that do, and who is hurt by it?" },
+        { h: "4. Transfer restrictions and the ROFR",
+          p: ["Bylaw transfer restrictions and the company’s right of first refusal on founder stock. They matter now, to keep the cap table clean, and later, in Charlie’s secondary."] },
+        { h: "5. IP: keep it simple",
+          p: ["An invention and IP assignment from every founder, employee and contractor, covering what was built before formation too. Check prior employer agreements. In Colorado most non-competes are void under C.R.S. § 8-2-113, but invention assignment and confidentiality obligations to a former employer still apply. <i>(suggested)</i>"] },
+        { h: "Also worth a few minutes (suggested)",
+          p: ["<b>Who you represent.</b> Company counsel, not the founders: the engagement letter, a conflict waiver, and telling founders to get their own advice on the split. This sets up every practice inbox.",
+              "<b>The paperwork.</b> Certificate of incorporation, bylaws, the initial board consent, stock purchase agreements and the cap table. Cheap to get right now, expensive to fix in diligence.",
+              "<b>Issuing founder stock is a securities offering.</b> It needs an exemption (usually § 4(a)(2)), plus any state notice filing."] }
+      ],
+      notes: ["Your notes, as sent: state of incorporation, C corp v. LLC (main reason is need capital to invest in R&D and loss leading, but also QSBS, also pass-through is a pain, and employee equity is a pain for LLCs), founder stock, founder preferred, vesting schedules, 83(b), vesting acceleration (single trigger and double trigger), transfer restrictions and ROFR, and on IP it’s very simple: just IP assignment."]
     }
   };
 
