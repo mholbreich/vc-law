@@ -1187,8 +1187,8 @@ function route() {
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);
   const key = wk || ib ? "schedule" : VIEWS[h] ? h : "home";
   if (key !== "dinners") stopDinners();
-  main.innerHTML = ib ? inboxView(+ib[1]) : wk ? weekView(+wk[1]) : VIEWS[key]();
-  const sec = SECTION[key] || key;
+  main.innerHTML = h === "teacher" && window.teacherPage ? teacherPage() : ib ? inboxView(+ib[1]) : wk ? weekView(+wk[1]) : VIEWS[key]();
+  const sec = h === "teacher" ? "teacher" : SECTION[key] || key;
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.s === sec));
   if (EDIT.on) applyEditMode();
   setTimeout(glossify, 60);
