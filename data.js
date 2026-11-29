@@ -78,7 +78,7 @@ window.WEEKS = [
     scenarios: [{ label: "Two angels on SAFEs, then a Seed", tool: "dilution", d: "Pre-seed" }, { label: "The cap table after the Seed", tool: "captable", asof: "Seed" }],
     tools: ["dilution", "captable"], caseCh: "safe", exercises: ["ex-safe-letters"] },
   { n: 4, date: "Feb 4", stage: "found", title: "Employee Equity",
-    focus: "Hiring the first employees after the seed: options and RSUs, the equity incentive plan, 409A valuations and strike prices, ISOs and NSOs, vesting, early exercise and 83(b), exercise loans, Rule 701, and how to explain equity to an employee in plain English.",
+    focus: "Hiring the first employees after the seed: the equity incentive plan; ISOs, NSOs and RSUs; 409A valuations and strike prices; vesting, early exercise and 83(b); post-termination exercise periods and how they are negotiated when people leave; exercise loans; Rule 701; and how to explain equity to an employee in plain English.",
     guest: "Executive compensation or employment lawyer",
     prep: "Scott Kupor, Secrets of Sand Hill Road, pages 103–106; equity incentive plan excerpts; option grant and offer letter.",
     readings: ["kupor-103", "irc-409a", "regs-409a", "irc-422", "irc-421", "irc-83", "regs-83-2", "irc-7872", "rule-701"],
