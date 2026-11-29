@@ -10,7 +10,9 @@
     const stops = p.s.map(([, v], i) => { const from = a; a += v; return `${C[i % C.length]} ${from}% ${a}%`; }).join(",");
     return `<figure class="tpie"><div class="tpd" style="background:conic-gradient(${stops})"></div><figcaption><b>${esc(p.t)}</b>${p.s.map(([l, v], i) => `<span><i style="background:${C[i % C.length]}"></i>${esc(l)}: ${v}%</span>`).join("")}<small>Source: ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a>` : esc(p.src)}</small></figcaption></figure>`;
   };
-  const block = (b) => `<div class="tblk"><h3>${esc(b.h)}</h3>${(b.p || []).map((x) => `<p>${x}</p>`).join("")}${b.ask ? `<p class="task"><b>Ask the room.</b> ${b.ask} ${show(`<h2>${esc(b.h)}</h2><p>${b.ask}</p>`)}</p>` : ""}${b.pies ? `<div class="tpies">${b.pies.map((x) => `<div>${pie(x)}${show(`<h2>${esc(x.t)}</h2>${pie(x)}`)}</div>`).join("")}</div>${show(`<h2>${esc(b.h)}</h2><div class="tpies">${b.pies.map(pie).join("")}</div>`).replace("Show to class", "Show all charts")}` : ""}</div>`;
+  const BC = ["#2b5f8a", "#5e8c61", "#b5651d", "#7d6b4f"];
+  const bars = (g) => `<figure class="tbars"><b>${esc(g.t)}</b>${g.rows.map(([l, v]) => `<div class="tbr"><span class="tbl">${esc(l)}</span><span class="tbt">${v.map((x, i) => `<i style="width:${x}%;background:${BC[i % 4]}">${x}%</i>`).join("")}</span></div>`).join("")}<small>Share of the grant that vests in years 1, 2, 3 and 4.${g.src ? " " + esc(g.src) : ""}</small></figure>`;
+  const block = (b) => `<div class="tblk"><h3>${esc(b.h)}</h3>${(b.p || []).map((x) => `<p>${x}</p>`).join("")}${b.ask ? `<p class="task"><b>Ask the room.</b> ${b.ask} ${show(`<h2>${esc(b.h)}</h2><p>${b.ask}</p>`)}</p>` : ""}${b.bars ? b.bars.map((g) => `${bars(g)}${show(`<h2>${esc(b.h)}</h2>${bars(g)}`)}`).join("") : ""}${b.pies ? `<div class="tpies">${b.pies.map((x) => `<div>${pie(x)}${show(`<h2>${esc(x.t)}</h2>${pie(x)}`)}</div>`).join("")}</div>${show(`<h2>${esc(b.h)}</h2><div class="tpies">${b.pies.map(pie).join("")}</div>`).replace("Show to class", "Show all charts")}` : ""}</div>`;
 
   const N = {
     1: {
@@ -76,22 +78,28 @@
       notes: ["Your notes, as sent: state of incorporation, C corp v. LLC (main reason is need capital to invest in R&D and loss leading, but also QSBS, also pass-through is a pain, and employee equity is a pain for LLCs), founder stock, founder preferred, vesting schedules, 83(b), vesting acceleration (single trigger and double trigger), transfer restrictions and ROFR, and on IP it’s very simple: just IP assignment."]
     },
     4: {
-      frame: "Employee incentives: the three instruments, then the part that actually gets negotiated, which is what happens when someone leaves.",
+      frame: "Employee incentives: how vesting works, the three instruments, then the part that actually gets negotiated, which is what happens when someone leaves.",
       blocks: [
-        { h: "1. ISO, NSO and RSU",
+        { h: "1. Vesting: the cliff, and back-weighting",
+          p: ["<b>The standard.</b> Four years with a one-year cliff: nothing vests in the first year, 25% vests on the first anniversary, then the rest monthly (1/48 a month). The cliff protects the company from early hires who don’t work out walking away with equity.",
+              "<b>Back-weighted vesting.</b> 10%, 20%, 30%, 40% over four years (Snap used this; Amazon’s is 5, 15, 40, 40). The pitch is retention: the biggest tranches come late. The cost: it is harder to recruit with, employees who leave early feel cheated, and it can backfire if the stock falls and the big late tranches are worth less. Some companies went the other way (front-loaded, 40/30/20/10) or to one-year grants with annual refreshers.",
+              "<b>Founders versus employees.</b> Same four-year logic, but founders often get credit for time already served and negotiate acceleration (class 2). Employees get refresh grants instead."],
+          bars: [{ t: "Three ways to vest a four-year grant", rows: [["Standard (1-year cliff, then monthly)", [25, 25, 25, 25]], ["Back-weighted", [10, 20, 30, 40]], ["Front-loaded", [40, 30, 20, 10]]] }],
+          ask: "You are recruiting an engineer away from a big tech company. Would you offer back-weighted vesting? What would she say?" },
+        { h: "2. ISO, NSO and RSU",
           p: ["<b>ISOs (incentive stock options, § 422).</b> Employees only. No regular tax at exercise, and capital gains on sale if the shares are held more than two years from grant and one year from exercise. The catches: the spread at exercise counts for AMT, there is a $100,000-a-year limit on ISOs first exercisable, and selling early is a disqualifying disposition that turns the gain into ordinary income (§ 421).",
               "<b>NSOs (nonqualified options).</b> Anyone, including advisors, directors and contractors. The spread at exercise is ordinary income, and the company withholds for employees. Simpler and more common than people think.",
               "<b>RSUs.</b> A promise to deliver shares later, with no exercise price. Taxed as income when the shares are delivered. At private companies they are usually <i>double trigger</i>: time vesting plus a liquidity event, so employees aren’t taxed on shares they can’t sell. Mostly a late-stage tool, used once the strike price is too high for options to be attractive.",
               "All three need the 409A: options must be granted at fair market value or they become deferred compensation with penalties."],
           ask: "Dana can have 250,000 ISOs or 25,000 RSUs. Which should she want, and what does it depend on?" },
-        { h: "2. Post-termination exercise periods",
+        { h: "3. Post-termination exercise periods",
           p: ["The standard: vested options must be exercised within <b>90 days</b> of leaving, or they are lost. For ISOs this tracks the tax rule: an ISO exercised more than three months after employment ends is taxed as an NSO (§ 422(a)(2)).",
               "Why it matters: at a $10B company the exercise cost plus the tax on the spread can be more than an employee has. Ninety days turns golden handcuffs into a forced choice: pay a large bill now or walk away from vested equity.",
               "What gets negotiated: an extended exercise period (one to ten years) in the plan or the offer letter, or as part of a separation agreement. Some companies offer it to everyone (a recruiting tool), others only to senior people or long-tenured staff.",
               "The lawyer’s checklist for an extension: the board or the plan administrator must approve it. An ISO that isn’t exercised within three months becomes an NSO. Check the 409A rules on modifying options and the option’s maximum term. And flag the accounting modification charge."],
           ask: "Eli is being let go after four years with 200,000 vested options. He asks for five years to exercise instead of 90 days. What do you tell the board, and what does Eli give in return?" }
       ],
-      notes: ["Your notes, as sent: cover ISO, NSO, RSU, and post-termination exercise periods, which come up often in terminations and negotiations."]
+      notes: ["Your notes, as sent: cover ISO, NSO, RSU, and post-termination exercise periods, which come up often in terminations and negotiations. Vesting, the one-year cliff, and back-weighted vesting such as 10, 20, 30, 40% over four years."]
     }
   };
 
