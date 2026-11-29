@@ -124,6 +124,7 @@ function weekView(n) {
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
+  ${window.teacherNotes ? window.teacherNotes(n) : ""}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
   ${core.length ? `<ul class="list">${core.map((id) => item(id)).join("")}</ul>` : ""}
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
