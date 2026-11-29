@@ -130,7 +130,7 @@ function weekView(n) {
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
   ${cs ? `<h2>The case</h2><h3 style="margin-top:0">${ed("K." + ck(cs) + ".title", cs.title)}</h3><p>${ed("K." + ck(cs) + ".body", cs.body)}</p>` : ""}
   ${ex.map((e) => `<div class="ask"><p><b>${esc(e.title)}</b> · ${esc(e.role)}</p><p>${esc(e.prompt)}</p></div>`).join("")}
-  ${(window.INBOX || {})[n] ? `<a class="tw" href="#inbox-${n}"><span class="quiet">In class</span><b>Practice inbox</b><span class="quiet">${window.INBOX[n].mail.length} emails from the partner, the client and others. Reply to each one as you would in practice.</span><span class="go">Open the inbox →</span></a>` : ""}
+  ${(window.INBOX || {})[n] ? `<a class="tw" href="#inbox-${n}"><span class="quiet">In class</span><b>Practice inbox</b><span class="quiet">${window.INBOX[n].mail.length} email${window.INBOX[n].mail.length === 1 ? "" : "s"} from the partner, the client and others. Reply to each one as you would in practice.</span><span class="go">Open the inbox →</span></a>` : ""}
   ${w.scenarios && w.scenarios.length ? `<h2>Try it in the tools</h2><p class="quiet" style="margin-top:0">Each button opens a tool set up for this class. It replaces the numbers you had in that tool.</p>${scenButtons(w)}` : w.tools.length ? `<p class="quiet">Tools: ${w.tools.map((t) => `<a href="#${t}">${TOOL[t]}</a>`).join(", ")}</p>` : ""}
   <p style="margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">${prev ? `<a href="#week-${prev.n}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#week-${next.n}">${esc(next.title)} →</a>` : ""}</p></div>`;
 }
