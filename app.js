@@ -10,7 +10,7 @@ const PAL = ["#cfb87c", "#86692a", "#e8dbb4", "#3f6e8c", "#a6432b", "#6b7a45", "
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 /* Shared scenario links: ?s=<encoded numbers>#tool loads someone else's numbers into the tools. */
-const SHARE_KEYS = { c: "vcl-cap-v2", t: "vcl-tax-v1", f: "vcl-fund-v1", d: "vcl-dstage", x: "vcl-txtab", s: "vcl-tsel" };
+const SHARE_KEYS = { c: "vcl-cap-v3", t: "vcl-tax-v1", f: "vcl-fund-v1", d: "vcl-dstage", x: "vcl-txtab", s: "vcl-tsel" };
 const b64e = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64d = (t) => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/")))));
 let SHARED = false;
@@ -158,7 +158,7 @@ function drawLib() {
 
 const libTabs = (on) => `<div class="seg" role="tablist" aria-label="Library">${[["library", "Sources"], ["glossary", "Glossary"]].map(([k, l]) => `<a role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" href="#${k}">${l}</a>`).join("")}</div>`;
 /* ---------- Case ---------- */
-const caseTabs = (on) => `<div class="seg" role="tablist" aria-label="Case">${[["case", "The story"], ["story", "Timeline"], ["people", "The people"]].map(([k, l]) => `<a role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" href="#${k}">${l}</a>`).join("")}</div>`;
+const caseTabs = (on) => `<div class="seg" role="tablist" aria-label="Case">${[["case", "The story"], ["people", "The people"]].map(([k, l]) => `<a role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" href="#${k}">${l}</a>`).join("")}</div>`;
 function peopleView() {
   const P = window.PEOPLE || [];
   return `<div class="narrow">${caseTabs("people")}<h1>The people</h1>
@@ -167,18 +167,16 @@ function peopleView() {
     <dl><dt>What they’re like</dt><dd>${esc(p.like)}</dd><dt>What they want</dt><dd>${esc(p.wants)}</dd>${p.habits ? `<dt>Habits that make work for you</dt><dd>${esc(p.habits)}</dd>` : ""}${p.irks ? `<dt>What irritates them</dt><dd>${esc(p.irks)}</dd>` : ""}${p.says ? `<dt>Things they say</dt><dd>${esc(p.says)}</dd>` : ""}<dt>How they write</dt><dd>${esc(p.writes)}</dd><dt>Where they show up</dt><dd>${esc(p.classes)}</dd></dl></details>`).join("")}</div>`).join("")}</div>`;
 }
 function caseView() {
-  const show = store.get("vcl-instr", false);
-  setTimeout(() => { document.getElementById("instr").addEventListener("click", () => { store.set("vcl-instr", !show); route(); }); });
-  const chapters = Object.values(CASE).sort((a, b) => a.week - b.week);
+  const S = window.STORY || [], now = new Date(), T = !!(window.teacherOn && window.teacherOn());
+  const rel = (c) => { const pw = WEEKS.find((x) => x.n === c.w - 1); return c.w === 1 || !pw ? null : classDate(pw); };
+  const seen = S.filter((c) => { const r = rel(c); return !r || now > r || T; });
+  const next = S.find((c) => !seen.includes(c));
+  const day = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   return `<div class="narrow">${caseTabs("case")}<h1>Mostly Human AI</h1>
-  <p class="sub">${ed("K.intro.body", CASE.intro.body)}</p>
-  <ul>${CASE.intro.people.map((p, i) => `<li>${ed("K.intro.people." + i, p)}</li>`).join("")}</ul>
-  ${chapters.map((c) => {
-    const ex = EX.filter((e) => e.week === c.week && c !== CASE.intro);
-    return `<div class="chapter"><div class="dt"><a href="#week-${c.week}" style="text-decoration:none">Class ${c.week}</a></div><div><h3>${ed("K." + ck(c) + ".title", c.title)}</h3><p>${ed("K." + ck(c) + ".body", c.body)}</p>${c.open ? `<p class="open">Still open: ${esc(c.open)}</p>` : ""}
-    ${ex.map((e) => `<div class="ask"><p><b>${ed("X." + EX.indexOf(e) + ".title", e.title)}</b> · ${esc(e.role)}</p><p>${ed("X." + EX.indexOf(e) + ".prompt", e.prompt)}</p>${show ? `<ul>${e.issues.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div></div>`;
-  }).join("")}
-  <p style="margin-top:28px"><button class="ghost" id="instr" type="button">${show ? "Hide" : "Show"} teaching notes</button></p></div>`;
+  <p class="sub">A story told over the semester. A new chapter appears after each class, and each one sets up the next class.</p>
+  ${seen.map((c, i) => { const r = rel(c), early = T && r && now <= r; return `<article class="chap"><p class="chn">Chapter ${S.indexOf(c) + 1}</p><h2>${esc(c.t)}</h2>${c.p.map((x) => `<p>${x}</p>`).join("")}${early ? `<p class="flag">Students see this chapter after class on ${esc(day(r))}.</p>` : ""}${(window.INBOX || {})[c.w] ? `<p><a href="#inbox-${c.w}">Practice inbox for this chapter →</a></p>` : ""}</article>`; }).join("")}
+  ${next ? `<p class="nextch">The next chapter, “${esc(next.t)},” appears after class on ${esc(day(rel(next)))}.</p>` : ""}
+  </div>`;
 }
 
 /* ---------- Tools: shared rounds model ---------- */
@@ -192,12 +190,12 @@ const DEFAULT = {
   safes: [{ name: "Angel 1", inv: 3e5, cap: 8e6, disc: 0 }, { name: "Angel 2", inv: 2e5, cap: 10e6, disc: 0.2 }],
   Seed: { investor: "Seed lead", pre: 14e6, inv: 3e6, poolPost: 0.10 },
   A: { investor: "Series A lead", pre: 48e6, inv: 12e6, poolPost: 0.12 },
-  B: { investor: "Series B lead", pre: 160e6, inv: 40e6, poolPost: 0.10, seller: "Charlie", sec: 5e5 },
+  B: { investor: "Series B lead", pre: 9e9, inv: 1e9, poolPost: 0.10, seller: "Charlie", sec: 5e5 },
   terms: { Seed: { mult: 1, part: false, capMult: 0 }, A: { mult: 1, part: false, capMult: 0 }, B: { mult: 1, part: false, capMult: 0 } },
-  wf: { exit: 120e6, debt: 0, fees: 0.02, seniority: "pari", poolGranted: 0.7, who: "Abigail" }
+  wf: { exit: 600e6, debt: 0, fees: 0.02, seniority: "pari", poolGranted: 0.7, who: "Abigail" }
 };
-let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v2", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
-const save = () => store.set("vcl-cap-v2", ST);
+let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v3", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
+const save = () => store.set("vcl-cap-v3", ST);
 const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["tax", "Tax"], ["fund", "Fund economics"]];
 const tabs = (on) => `<div class="tabs">${TOOLS.map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}</div>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
@@ -922,7 +920,7 @@ function inboxView(n) {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { home, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: storyView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
+const VIEWS = { home, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
 /* ---------- Motion: cap table movie and money flow ---------- */
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let MOVIE_T = null, FLOW_RAF = null;

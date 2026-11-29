@@ -56,6 +56,7 @@
     try { localStorage.setItem("vcl-teacher", HASH); } catch (e) {}
     location.reload(); return true;
   };
+  window.teacherOn = ok;
   window.teacherLock = function () { try { localStorage.removeItem("vcl-teacher"); } catch (e) {} location.reload(); };
   const form = `<form class="tform" onsubmit="event.preventDefault();const f=this;teacherUnlock(f.pw.value).then((r)=>{if(!r)f.querySelector('.terr').textContent='That password didn’t work.';});"><input type="password" name="pw" aria-label="Password" placeholder="Password" autocomplete="current-password"> <button type="submit">Open</button> <span class="terr quiet"></span></form>`;
   window.teacherPage = function () {

@@ -411,14 +411,14 @@ Object.assign(window.INBOX, {
     "from": "Diane Okafor",
     "role": "Partner, Hart & Lowell",
     "subject": "Covenant problem",
-    "body": "Hi,\n\nHana says cash dropped below the $5M minimum in the loan agreement last week. Please read the agreement tonight and tell me: is it a default, what notice do we owe the lender and by when, and what can the lender do? Make sure you give me the section numbers.\n\nThanks,\nDiane",
+    "body": "Hi,\n\nHana says cash dropped below the $150M minimum in the loan agreement last week. Please read the agreement tonight and tell me: is it a default, what notice do we owe the lender and by when, and what can the lender do? Make sure you give me the section numbers.\n\nThanks,\nDiane",
     "good": [
      "Find and cite the covenant, notice and default sections",
      "Say whether there's a cure period",
      "List lender remedies: acceleration, sweeping cash, default interest",
      "Recommend contacting the lender early about a waiver or amendment"
     ],
-    "model": "Diane,\n\nShort answer: yes, it's likely a default.\n\n• Covenant (§ [x]): minimum cash of $5M, tested [monthly].\n• Notice (§ [y]): the company has to notify the lender within [z] business days of knowing about a default.\n• Cure: [none / X days].\n• Remedies (§ [w]): the lender can speed up repayment, charge default interest, and use its control over the bank accounts.\n\nRecommendation: call the lender before the notice deadline and ask for a waiver or a lower minimum. Lenders usually prefer to negotiate rather than enforce.",
+    "model": "Diane,\n\nShort answer: yes, it's likely a default.\n\n• Covenant (§ [x]): minimum cash of $150M, tested [monthly].\n• Notice (§ [y]): the company has to notify the lender within [z] business days of knowing about a default.\n• Cure: [none / X days].\n• Remedies (§ [w]): the lender can speed up repayment, charge default interest, and use its control over the bank accounts.\n\nRecommendation: call the lender before the notice deadline and ask for a waiver or a lower minimum. Lenders usually prefer to negotiate rather than enforce.",
     "follow": {
      "from": "Diane Okafor",
      "body": "Thanks. Good job on the section numbers. Set up the lender call for Thursday.\n\nD."
@@ -430,7 +430,7 @@ Object.assign(window.INBOX, {
     "from": "Lena Ortiz",
     "role": "General partner, Kestrel Capital",
     "subject": "Bridge offer",
-    "body": "Hi,\n\nKestrel and Juniper are willing to bridge the company with $4M in notes. Terms: the notes convert at the next round with a 2x liquidation preference. We'd like a board vote this week. I'll be presenting it.\n\nLena",
+    "body": "Hi,\n\nKestrel and Juniper are willing to bridge the company with $300M in notes. Terms: the notes convert at the next round with a 2x liquidation preference. We'd like a board vote this week. I'll be presenting it.\n\nLena",
     "good": [
      "Recognize the conflict: the bridge investors have directors on the board",
      "Recommend a process: independent director or special committee, outside offers, a rights offering to all holders",
@@ -467,7 +467,7 @@ Object.assign(window.INBOX, {
  "11": {
   "skill": "Advise the board, not a person. Did you show who gets what, and who has a conflict?",
   "debrief": [
-   "Run the waterfall at $60M. What does the common get?",
+   "Run the waterfall at $600M. The last round valued the company at $10B. What does the common get?",
    "Why is Bernard's retention package a problem for the board?",
    "What do Lena's fund's interests look like compared with the common's?",
    "What process would you recommend?"
@@ -480,14 +480,14 @@ Object.assign(window.INBOX, {
     "from": "Diane Okafor",
     "role": "Partner, Hart & Lowell",
     "subject": "Two offers",
-    "body": "Hi,\n\nWe have two offers: a $60M stock purchase and an acqui-hire worth about $25M to the company plus jobs for the engineers. Please run both through the waterfall and send me a one-page memo for the board: who gets what, and the process you'd recommend. Make sure you explain the preferences so the board follows.\n\nThanks,\nDiane",
+    "body": "Hi,\n\nWe have two offers: a $600M stock purchase and an acqui-hire worth about $150M to the company plus jobs for the engineers. Please run both through the waterfall and send me a one-page memo for the board: who gets what, and the process you'd recommend. Make sure you explain the preferences so the board follows.\n\nThanks,\nDiane",
     "good": [
      "Use the waterfall: debt first, then preferences, then common",
      "Show that common may get little or nothing in the acqui-hire",
      "Flag the conflicts: management packages and preferred versus common (Trados)",
      "Recommend a process: independent director, outside advice, a record of options considered"
     ],
-    "model": "Diane,\n\nWho gets what (from the waterfall):\n• $60M sale: the lender is paid first, then the preferred takes its preferences, which leaves the common about [figure].\n• Acqui-hire: after the lender and preferences, the common gets about [figure], and most of the value goes to the engineers as new pay.\n\nProcess: the board should rely on the independent director, look at alternatives, record why it chose what it did, and deal openly with management's retention packages. When the preferred and common have different interests, the directors owe their duties to the common too.",
+    "model": "Diane,\n\nWho gets what (from the waterfall):\n• $600M sale: the lender is paid first, then the preferred takes its preferences, which leaves the common about [figure].\n• Acqui-hire: after the lender and preferences, the common gets about [figure], and most of the value goes to the engineers as new pay.\n\nProcess: the board should rely on the independent director, look at alternatives, record why it chose what it did, and deal openly with management's retention packages. When the preferred and common have different interests, the directors owe their duties to the common too.",
     "follow": {
      "from": "Diane Okafor",
      "body": "Nice. Add one line on the timing risk and it's ready.\n\nD."
@@ -499,14 +499,14 @@ Object.assign(window.INBOX, {
     "from": "Bernard Walsh",
     "role": "CEO, Mostly Human AI",
     "subject": "Personal question",
-    "body": "The buyer offered me a $3M retention bonus and a VP title if we take the $60M deal. The rest of the team gets a lot less. That's normal, right? Should I tell the board?\n\nB.",
+    "body": "The buyer offered me a $25M retention package and a VP title if we take the $600M deal. The rest of the team gets a lot less. That's normal, right? Should I tell the board?\n\nB.",
     "good": [
      "Yes, he must disclose it to the board",
      "Explain why: a personal benefit creates a conflict in his vote",
      "You represent the company; he should get his own lawyer for the package",
      "Suggest the board consider a management carve-out or retention plan"
     ],
-    "model": "Hi Bernard,\n\nYes, please tell the board, and before it votes. A $3M package that the other stockholders don't get is a personal interest in the deal, and the board needs to know to decide fairly. That protects you too.\n\nThe board may want to look at the retention terms across the team. Since I represent the company, please have your own lawyer review the offer.\n\nBest,\n[You]",
+    "model": "Hi Bernard,\n\nYes, please tell the board, and before it votes. A $25M package that the other stockholders don't get is a personal interest in the deal, and the board needs to know to decide fairly. That protects you too.\n\nThe board may want to look at the retention terms across the team. Since I represent the company, please have your own lawyer review the offer.\n\nBest,\n[You]",
     "follow": {
      "from": "Bernard Walsh",
      "body": "Ok. I'll tell them Thursday. Kind of glad you said that.\n\nB."
@@ -547,7 +547,7 @@ Object.assign(window.INBOX, {
     "from": "Diane Okafor",
     "role": "Partner, Hart & Lowell",
     "subject": "Employee liquidity",
-    "body": "Hi,\n\nThe board wants to let employees sell some shares at the Series B. Kestrel would buy up to $10M. Please send me a short comparison: a company-run tender offer versus a negotiated secondary. Who can take part, what information they need, and which securities rules apply. Make sure you explain this so the board follows.\n\nThanks,\nDiane",
+    "body": "Hi,\n\nThe board wants to let employees sell some shares at the Series B. The Series B lead would buy up to $300M. Please send me a short comparison: a company-run tender offer versus a negotiated secondary. Who can take part, what information they need, and which securities rules apply. Make sure you explain this so the board follows.\n\nThanks,\nDiane",
     "good": [
      "Tender offer: open to a broad group, with Regulation 14E rules (open 20 business days, equal treatment)",
      "Negotiated secondary: a few sellers, faster, but fairness and information concerns",
@@ -567,7 +567,7 @@ Object.assign(window.INBOX, {
     "from": "Eli Brooks",
     "role": "Head of product, Mostly Human AI",
     "subject": "Selling on a marketplace?",
-    "body": "Hey!\n\nA secondary marketplace says they'll buy my shares at $8. Better than the tender! Can I just go ahead? It's my stock. 🙂\n\nEli",
+    "body": "Hey!\n\nA secondary marketplace says they'll buy my shares at $450. Better than the tender! Can I just go ahead? It's my stock. 🙂\n\nEli",
     "good": [
      "No: the bylaws and the ROFR and Co-Sale Agreement restrict transfers and require consent",
      "Explain the ROFR",
@@ -712,7 +712,7 @@ window.INBOX[4].mail.push({
  "from": "Dana Park",
  "role": "First engineer, Mostly Human AI",
  "subject": "Sorry, a few questions!",
- "body": "Hi! Sorry to bother you!\n\nNow that I'm officially on payroll, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. My friend at Google said I should file an 83(b). What is that and is the deadline real?\n5. If I leave, do I lose everything?\n6. If we get bought, what happens to my options?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid $7 and I pay $0.0001?",
+ "body": "Hi! Sorry to bother you!\n\nNow that I'm officially on payroll, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. My friend at Google said I should file an 83(b). What is that and is the deadline real?\n5. If I leave, do I lose everything?\n6. If we get bought, what happens to my options?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid $1.21 and I pay $0.0001?",
  "good": [
   "Answer the factual questions about the plan in plain English",
   "Percent = her options divided by fully diluted shares",
