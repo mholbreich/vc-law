@@ -55,7 +55,7 @@ function schedRow(w, glance) {
   const i = WEEKS.indexOf(w);
   return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}${glance ? `<p class="quiet">Guest: ${esc(w.guest)}</p>` : `
     <p><span class="k">Practice.</span> ${ed("W." + i + ".focus", w.focus)}</p>
-    <p><span class="k">Lived Experience.</span> ${ed("W." + i + ".guest", w.guest)}${w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</p>
+    <p><span class="k">Lived Experience.</span> ${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + i + ".guest", w.guest)}${!w.guestName && w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</p>
     ${schedReads(w)}`}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
@@ -97,7 +97,7 @@ function syllabusView() {
   const rows = WEEKS.map((w) => {
     const rd = w.readings.filter((id) => R[id] && R[id].status !== "suggested").map((id) => esc(R[id].t));
     const lw = w.readings.filter((id) => R[id] && R[id].status === "suggested" && /authority|rule|Delaware/i.test(R[id].kind || "")).map((id) => esc(R[id].t));
-    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
+    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${w.guestName ? esc(w.guestName) + ". " : ""}${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
   });
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<tr><td></td><td>Mar 18</td><td>Spring break, no class</td></tr>`);
   return `<div class="narrow syl"><p class="noprint">${pdfLink()}</p><h1>Venture Capital Law</h1>
@@ -124,7 +124,7 @@ function weekView(n) {
   return `<div class="narrow"><p class="quiet"><a href="#schedule">Schedule</a> · Class ${w.n} · Thursday, ${esc(w.date)}, ${esc(C.classTime)}</p>
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
-  <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
+  <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.guestName ? "" : w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
   ${core.length ? `<ul class="list">${core.map((id) => item(id)).join("")}</ul>` : ""}
@@ -694,7 +694,7 @@ function guestsView() {
   <p class="sub">The people joining us for The Lived Experience of Venture Capital.</p>
   <div class="gdcall"><p><b>Every guest stays for dinner.</b> Small dinners of about six students, right after class.</p><a class="btn" href="#dinners">Pick your dinners →</a></div>
   <p class="quiet">Nobody is confirmed yet. Dates will be posted once they are.</p>
-  <ul class="list guests">${window.GUESTS.map((g, gi) => `<li class="grow">${guestPic(g, gi)}<div><div class="gname">${ed("G." + gi + ".name", g.name)}${g.maybe ? ` <span class="sugg">maybe</span>` : ""}${g.org ? `<span class="gorg">${ed("G." + gi + ".org", g.org)}</span>` : ""}</div>
+  <ul class="list guests">${window.GUESTS.map((g, gi) => `<li class="grow">${guestPic(g, gi)}<div><div class="gname">${ed("G." + gi + ".name", g.name)}${g.maybe ? ` <span class="sugg">maybe</span>` : ""}${g.org ? `<span class="gorg">${ed("G." + gi + ".org", g.org)}</span>` : ""}${g.when ? `<span class="gorg">${esc(g.when)}</span>` : ""}</div>
     <p>${ed("G." + gi + ".bio", g.bio)}</p>${g.with ? `<p class="quiet">Same session as ${esc(g.with)}.</p>` : ""}${g.li ? `<a class="li" href="${esc(g.li)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div></li>`).join("")}</ul></div>`;
 }
 
