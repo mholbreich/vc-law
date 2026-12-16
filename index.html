@@ -488,6 +488,49 @@ footer{border-top:0}
 .scbreak b{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:400;color:var(--ink)}
 @media (max-width:620px){.sc.gcard{grid-template-columns:84px minmax(0,1fr)}.scday{font-size:40px}.scbody{padding:16px}.scp{flex-direction:column;gap:2px}.sck{width:auto}.scg{align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.sc:hover{transform:none}}
+/* Library sections */
+.libsec.gcard{display:block;background:var(--gk);padding:22px;margin:22px 0;color:var(--gt)}
+.libh{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:30px;color:var(--gn)}
+.libn{font-family:"Hanken Grotesk",sans-serif;font-size:14px;font-weight:700;width:34px;height:34px;border-radius:50%;background:var(--ga);color:var(--gk);display:grid;place-items:center}
+.libgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.libgrid li{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.libgrid li:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+.libgrid li>a,.libgrid li>b{font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}
+.libgrid li>a:hover{text-decoration:underline;text-underline-offset:3px}
+.libgrid li>a::after{content:" ↗";color:var(--mute);font-weight:400}
+.libgrid .meta{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin:0}
+/* Case chapters */
+.chap.gcard{display:grid;grid-template-columns:132px minmax(0,1fr);background:var(--bg);color:var(--ink);border:1px solid var(--line);margin:18px 0;padding:0;flex-direction:row}
+.chpanel{background:var(--gk);color:var(--gn);display:flex;flex-direction:column;align-items:center;padding:26px 8px}
+.chlab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.chnum{font-family:"Newsreader",Georgia,serif;font-size:72px;line-height:1}
+.chbody{padding:24px 30px 14px;max-width:720px}
+.chbody h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:34px;margin:0 0 12px}
+.chinbox{display:inline-block;background:var(--gk);color:var(--gn)!important;text-decoration:none!important;border-radius:99px;padding:8px 16px;font-weight:600;font-size:15px}
+.chinbox:hover{background:var(--ga);color:var(--gk)!important}
+.nextch{border:1.5px dashed var(--line);border-radius:var(--r);padding:16px 20px;text-align:center;font-style:normal;color:var(--mute)}
+/* Tools: number tiles and tables */
+.kpis>div{border-radius:14px;padding:14px 16px;background:#303A3E;color:#EFEFEC}
+.kpis>div:nth-child(4n+1){background:#450A10}.kpis>div:nth-child(4n+1) b{color:#EA342A}
+.kpis>div:nth-child(4n+2){background:#354214}.kpis>div:nth-child(4n+2) b{color:#D3F565}
+.kpis>div:nth-child(4n+3){background:#19285C}.kpis>div:nth-child(4n+3) b{color:#9DB9FF}
+.kpis>div span{color:inherit!important;opacity:.85}
+.kpis b{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.01em}
+.kpis span a,.kpis span abbr,.kpis span .term{color:inherit}
+.carta thead th{background:#303A3E;color:#EFEFEC!important}
+.carta thead th:first-child{border-radius:12px 0 0 12px}.carta thead th:last-child{border-radius:0 12px 12px 0}
+@media (max-width:620px){.chap.gcard{grid-template-columns:1fr}.chpanel{flex-direction:row;gap:10px;justify-content:flex-start;padding:12px 18px;align-items:baseline}.chnum{font-size:36px}.chbody{padding:18px}.libsec.gcard{padding:16px}}
+.tool form.ctl{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:color-mix(in srgb,var(--soft) 60%,var(--bg))}
+.wk ul.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.wk ul.list li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.wk ul.list li:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(16,17,15,.4)}
+.wk ul.list li>a{font-weight:600;text-decoration:none;color:var(--ink)}.wk ul.list li>a::after{content:" ↗";color:var(--mute);font-weight:400}
+.wk ul.list li>a:hover{text-decoration:underline;text-underline-offset:3px}
+.wk ul.list .meta{font-size:13px;color:var(--mute)}
+.libsec .pnote{margin:-6px 0 16px;font-size:14px;color:var(--gt)}
+.libsec .cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;align-items:start}
+.libsec .person{background:var(--bg);color:var(--ink);border:0;border-radius:12px;margin:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.libsec .person:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -501,17 +544,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216w"></script>
-<script src="sim.js?v=1216w"></script>
-<script src="assign.js?v=1216w"></script>
-<script src="inbox.js?v=1216w"></script>
-<script src="inbox-more.js?v=1216w"></script>
-<script src="people.js?v=1216w"></script>
-<script src="avatars.js?v=1216w"></script>
-<script src="glossary.js?v=1216w"></script>
-<script src="teacher-hypos.js?v=1216w" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216w" onerror="this.remove()"></script>
-<script src="story.js?v=1216w"></script>
-<script src="app.js?v=1216w"></script>
+<script src="data.js?v=1216y"></script>
+<script src="sim.js?v=1216y"></script>
+<script src="assign.js?v=1216y"></script>
+<script src="inbox.js?v=1216y"></script>
+<script src="inbox-more.js?v=1216y"></script>
+<script src="people.js?v=1216y"></script>
+<script src="avatars.js?v=1216y"></script>
+<script src="glossary.js?v=1216y"></script>
+<script src="teacher-hypos.js?v=1216y" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216y" onerror="this.remove()"></script>
+<script src="story.js?v=1216y"></script>
+<script src="app.js?v=1216y"></script>
 </body>
 </html>

@@ -125,7 +125,7 @@ function weekView(n) {
   const cs = caseFor(n) || (w.caseCh && CASE[w.caseCh]);
   const ex = EX.filter((e) => e.week === n);
   const TOOL = { captable: "Cap table", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
-  return `<div class="narrow"><p class="quiet"><a href="#schedule">Schedule</a> · Class ${w.n} · Thursday, ${esc(w.date)}, ${esc(C.classTime)}</p>
+  return `<div class="narrow wk"><p class="quiet"><a href="#schedule">Schedule</a> · Class ${w.n} · Thursday, ${esc(w.date)}, ${esc(C.classTime)}</p>
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.guestName ? "" : w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
@@ -149,7 +149,7 @@ function library() {
     document.getElementById("lq").addEventListener("input", (e) => { LIB.q = e.target.value.toLowerCase(); drawLib(); });
     drawLib();
   });
-  return `<div class="narrow">${libTabs("library")}<h1>Library</h1>
+  return `<div class="narrow gwide">${libTabs("library")}<h1>Library</h1>
   <p class="sub">Books, model documents and sources for the course.</p>
   <label class="f" style="margin-bottom:14px">Search<input type="search" id="lq" placeholder="QSBS, NVCA, tender offer"></label>
   <div class="chips" id="chips"></div><div id="lib"></div></div>`;
@@ -157,7 +157,8 @@ function library() {
 function drawLib() {
   document.getElementById("chips").innerHTML = [["", "All"]].concat(GROUPS).map(([g, l]) => `<button type="button" data-g="${esc(g)}" class="${LIB.g === g ? "on" : ""}">${esc(l)}</button>`).join("");
   const match = (id) => { const r = R[id]; return (!LIB.g || r.kind === LIB.g) && (!LIB.q || (r.t + " " + r.topic + " " + r.kind).toLowerCase().includes(LIB.q)); };
-  const html = GROUPS.map(([g, l]) => { const ids = Object.keys(R).filter((id) => R[id].kind === g && match(id)); return ids.length ? `<h2>${esc(l)}</h2><ul class="list">${ids.map((id) => item(id, true)).join("")}</ul>` : ""; }).join("");
+  let gi = 0;
+  const html = GROUPS.map(([g, l]) => { const ids = Object.keys(R).filter((id) => R[id].kind === g && match(id)); return ids.length ? `<section class="libsec gcard c${(gi++ % 4) + 1}"><h2 class="libh"><span>${esc(l)}</span><span class="libn">${ids.length}</span></h2><ul class="libgrid">${ids.map((id) => item(id, true)).join("")}</ul></section>` : ""; }).join("");
   document.getElementById("lib").innerHTML = html || '<p class="quiet">Nothing matches that search.</p>';
 }
 
@@ -166,10 +167,10 @@ const libTabs = (on) => `<div class="seg" role="tablist" aria-label="Library">${
 const caseTabs = (on) => `<div class="seg" role="tablist" aria-label="Case">${[["case", "The story"], ["people", "The people"]].map(([k, l]) => `<a role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" href="#${k}">${l}</a>`).join("")}</div>`;
 function peopleView() {
   const P = window.PEOPLE || [];
-  return `<div class="narrow">${caseTabs("people")}<h1>The people</h1>
+  return `<div class="narrow gwide">${caseTabs("people")}<h1>The people</h1>
   <p class="sub">Everyone you will hear from in the case and the practice inboxes. You are the first-year associate at Hart & Lowell.</p>
-  ${P.map((g) => `<h2>${esc(g.group)}</h2><p class="quiet">${esc(g.note)}</p><div class="cast">${g.people.map((p) => `<details class="person"><summary>${window.avatarSvg ? window.avatarSvg(p.name, 64) : ""}<div class="pinfo"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><span class="quiet">${esc(p.line)}</span></div></summary>
-    <dl><dt>What they’re like</dt><dd>${esc(p.like)}</dd><dt>What they want</dt><dd>${esc(p.wants)}</dd>${p.habits ? `<dt>Habits that make work for you</dt><dd>${esc(p.habits)}</dd>` : ""}${p.irks ? `<dt>What irritates them</dt><dd>${esc(p.irks)}</dd>` : ""}${p.says ? `<dt>Things they say</dt><dd>${esc(p.says)}</dd>` : ""}<dt>How they write</dt><dd>${esc(p.writes)}</dd><dt>Where they show up</dt><dd>${esc(p.classes)}</dd></dl></details>`).join("")}</div>`).join("")}</div>`;
+  ${P.map((g, pi) => `<section class="libsec gcard c${(pi % 4) + 1}"><h2 class="libh"><span>${esc(g.group)}</span><span class="libn">${g.people.length}</span></h2><p class="pnote">${esc(g.note)}</p><div class="cast">${g.people.map((p) => `<details class="person"><summary>${window.avatarSvg ? window.avatarSvg(p.name, 64) : ""}<div class="pinfo"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><span class="quiet">${esc(p.line)}</span></div></summary>
+    <dl><dt>What they’re like</dt><dd>${esc(p.like)}</dd><dt>What they want</dt><dd>${esc(p.wants)}</dd>${p.habits ? `<dt>Habits that make work for you</dt><dd>${esc(p.habits)}</dd>` : ""}${p.irks ? `<dt>What irritates them</dt><dd>${esc(p.irks)}</dd>` : ""}${p.says ? `<dt>Things they say</dt><dd>${esc(p.says)}</dd>` : ""}<dt>How they write</dt><dd>${esc(p.writes)}</dd><dt>Where they show up</dt><dd>${esc(p.classes)}</dd></dl></details>`).join("")}</div></section>`).join("")}</div>`;
 }
 function caseView() {
   const S = window.STORY || [], now = new Date(), T = !!(window.teacherOn && window.teacherOn());
@@ -177,9 +178,9 @@ function caseView() {
   const seen = S.filter((c) => { const r = rel(c); return !r || now > r || T; });
   const next = S.find((c) => !seen.includes(c));
   const day = (d) => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-  return `<div class="narrow">${caseTabs("case")}<h1>Mostly Human AI</h1>
+  return `<div class="narrow gwide">${caseTabs("case")}<h1>Mostly Human AI</h1>
   <p class="sub">A story told over the semester. A new chapter appears after each class, and each one sets up the next class.</p>
-  ${seen.map((c, i) => { const r = rel(c), early = T && r && now <= r; return `<article class="chap"><p class="chn">Chapter ${S.indexOf(c) + 1}</p><h2>${esc(c.t)}</h2>${c.p.map((x) => `<p>${x}</p>`).join("")}${early ? `<p class="flag">Students see this chapter after class on ${esc(day(r))}.</p>` : ""}${(window.INBOX || {})[c.w] ? `<p><a href="#inbox-${c.w}">Practice inbox for this chapter →</a></p>` : ""}</article>`; }).join("")}
+  ${seen.map((c, i) => { const r = rel(c), early = T && r && now <= r; return `<article class="chap gcard c${(S.indexOf(c) % 4) + 1}"><div class="chpanel"><span class="chlab">Chapter</span><span class="chnum">${S.indexOf(c) + 1}</span></div><div class="chbody"><h2>${esc(c.t)}</h2>${c.p.map((x) => `<p>${x}</p>`).join("")}${early ? `<p class="flag">Students see this chapter after class on ${esc(day(r))}.</p>` : ""}${(window.INBOX || {})[c.w] ? `<p><a class="chinbox" href="#inbox-${c.w}">Practice inbox for this chapter →</a></p>` : ""}</div></article>`; }).join("")}
   ${next ? `<p class="nextch">The next chapter, “${esc(next.t)},” appears after class on ${esc(day(rel(next)))}.</p>` : ""}
   </div>`;
 }
