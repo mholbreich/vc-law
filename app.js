@@ -200,13 +200,16 @@ const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex"
 // Each tool opens on the day of the first class that uses it (its tools list or a scenario button).
 const TOOL_OPEN = (() => { const m = { safex: 3, movie: 12 }; WEEKS.forEach((w) => [...(w.tools || []), ...(w.scenarios || []).map((x) => x.tool)].forEach((t) => { if (t && (!(t in m) || w.n < m[t])) m[t] = w.n; })); return m; })();
 const toolWeek = (k) => WEEKS.find((w) => w.n === TOOL_OPEN[k]);
-const toolOpen = (k) => !TOOL_OPEN[k] || !!(window.teacherOn && window.teacherOn()) || new Date() >= new Date(toolWeek(k).date + ", 2027 00:00");
+// A tool opens a week before the class that first uses it, so students can work with it before class.
+const toolOpensOn = (k) => { const d = new Date(toolWeek(k).date + ", 2027 00:00"); d.setDate(d.getDate() - 7); return d; };
+const toolOpenDay = (k) => toolOpensOn(k).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+const toolOpen = (k) => !TOOL_OPEN[k] || !!(window.teacherOn && window.teacherOn()) || new Date() >= toolOpensOn(k);
 const toolOrder = () => Object.keys(TOOL_OPEN).sort((a, b) => TOOL_OPEN[a] - TOOL_OPEN[b]);
-function tabNext() { const k = toolOrder().find((t) => !toolOpen(t)); return k ? `<span class="quiet tnext">Next: ${esc(TOOLNAME[k])}, ${esc(toolWeek(k).date)}</span>` : ""; }
+function tabNext() { const k = toolOrder().find((t) => !toolOpen(t)); return k ? `<span class="quiet tnext">Next: ${esc(TOOLNAME[k])}, opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))}</span>` : ""; }
 function toolLocked(k) {
   const w = toolWeek(k);
-  return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, on the day of the class that uses them. ${esc(TOOLNAME[k])} opens with Class ${w.n} on Thursday, ${esc(w.date)}.</p>
-  <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens with Class ${x.n}, Thursday, ${esc(x.date)}`}</span></li>`; }).join("")}</ul></div>`;
+  return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, a week before the class that uses them. ${esc(TOOLNAME[k])} opens on ${esc(toolOpenDay(k))}, a week before Class ${w.n}.</p>
+  <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens ${esc(toolOpenDay(t))}, a week before Class ${x.n}`}</span></li>`; }).join("")}</ul></div>`;
 }
 const tabs = (on) => `<div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
