@@ -738,7 +738,7 @@ const DS = { list: null, status: "preview", counts: {}, err: "", sent: null, bus
 function stopDinners() {}
 function dinnersView() {
   setTimeout(loadDinners);
-  return `<div class="narrow">${gdTabs("dinners")}<h1>Dinners</h1>
+  return `<div class="narrow gwide">${gdTabs("dinners")}<h1>Dinners</h1>
   <p class="sub">Small dinners of about six students with one of our guests, at ${esc(C.dinnerTime)} after class. Tap the dinners you’d most like to join, in order. That’s it.</p>
   <div id="dn"><p class="quiet">Loading…</p></div></div>`;
 }
@@ -775,12 +775,16 @@ function drawDinners() {
   if (DS.done && open) h += `<div class="dnnote ok"><b>You’re in the draw.</b> We emailed you a copy of your picks. You can change them below until sign-ups close.</div>`;
   DS.list.forEach((d) => { if (!d.date) { const g = window.GUESTS.find((x) => x.when && (x.name === d.guest || String(d.guest).split(/\s+(?:and|&)\s+/).includes(x.name))); if (g) d.date = String(g.when).split(" · ")[1] || ""; } });
   const when = (d) => d.date ? new Date(d.date.replace(/^\w+,\s*/, "") + ", 2027").getTime() || 9e15 : 9e15;
-  h += `<div class="dncards">${DS.list.slice().sort((a, b) => when(a) - when(b)).map((d) => {
+  const ini = (n) => String(n).split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const pic1 = (name) => { const g = window.GUESTS.find((x) => x.name === name) || {}; const fb = `<span class="gcini">${esc(ini(name))}</span>`;
+    return `<span class="gcpic">${g.photo ? `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">` : fb}</span>`; };
+  const pics = (name) => `<span class="dnpics2">${String(name).split(/\s+(?:and|&)\s+/).map(pic1).join("")}</span>`;
+  h += `<div class="dncards gcards">${DS.list.slice().sort((a, b) => when(a) - when(b)).map((d, ci) => {
     const k = DS.picks.indexOf(d.guest), hot = DS.counts[d.guest] || 0;
-    return `<button type="button" class="dncard ${k >= 0 ? "on r" + (((k) % 4) + 1) : ""} ${DS.last === d.guest ? (k >= 0 ? "pop" : "unpop") : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
-      ${k >= 0 ? `<span class="dnrank">${k + 1}</span>` : ""}${gp(d.guest)}
-      <span class="dnd">${esc(d.date ? d.date + ", " + C.dinnerTime : "Date to come")}</span><span class="dnt">Dinner with ${esc(d.guest)}</span><span class="dnorg">${esc(org(d.guest))}</span>${info(d.guest).blurb ? `<span class="dnb">${esc(info(d.guest).blurb)}</span>` : ""}<span class="dnm">${esc(d.seats + " seats")}</span>
-      ${hot ? `<span class="dnm">${hot} picked this first</span>` : ""}</button>`; }).join("")}</div>`;
+    return `<button type="button" class="dncard gcard c${(ci % 4) + 1} ${k >= 0 ? "on" : ""} ${DS.last === d.guest ? (k >= 0 ? "pop" : "unpop") : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
+      <span class="gctop">${pics(d.guest)}${k >= 0 ? `<span class="dnrank">${k + 1}</span>` : `<span class="gctag">Tap to pick</span>`}</span>
+      <span class="gcmain"><span class="dnlab">Dinner with</span><span class="gcname">${esc(d.guest)}</span>${org(d.guest) ? `<b class="gcorg">${esc(org(d.guest))}</b>` : ""}${info(d.guest).blurb ? `<span class="gcbio">${esc(info(d.guest).blurb)}</span>` : ""}<span class="gcbio dnseats">${esc(d.seats + " seats")}${hot ? ` · ${hot} picked this first` : ""}</span></span>
+      <span class="gcdate">${d.date ? `<b>${esc(d.date)}</b><span>${esc(C.dinnerTime)}</span>` : `<b>Date to come</b>`}</span></button>`; }).join("")}</div>`;
   const n = DS.picks.length;
   h += `<div class="dnbar ${n ? "show" : ""}"><div class="dnpicks">${n ? `<b>Your picks:</b> ${DS.picks.map((p, i) => `${i + 1}. ${esc(p)}`).join(" · ")}` : ""}${n >= DMAX ? ` <span class="quiet">(that’s the most)</span>` : ""}</div>
     <form id="dnform" class="dnform" onsubmit="return false">

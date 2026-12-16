@@ -442,6 +442,26 @@ footer{border-top:0}
 .gcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 36px -14px rgba(16,17,15,.45)}
 .gcard:nth-child(even):hover{transform:translateY(-6px) rotate(1deg)}
 @media (prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover,.gcard:nth-child(even):hover{transform:none}}
+.dncard{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.dncard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 36px -14px rgba(16,17,15,.45)}
+.dncard:nth-child(even):hover{transform:translateY(-6px) rotate(1deg)}
+@media (prefers-reduced-motion:reduce){.dncard:hover,.dncard:nth-child(even):hover{transform:none}}
+/* Dinner cards share the guest-card look */
+.dncard.gcard{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:0;padding:0;border:0;background:var(--gk);color:var(--gt);font:inherit;cursor:pointer}
+.dncard.gcard .gcname{display:block}
+.dncard.gcard .gcbio{display:block}
+.dnlab{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gn);opacity:.8;margin-bottom:4px}
+.dnpics2{display:flex}.dnpics2 .gcpic{width:96px;height:96px}.dnpics2 .gcpic+.gcpic{margin-left:-18px}
+.dnpics2 .gcini{font-size:36px}
+.dncard.gcard .dnrank{position:static;width:44px!important;height:44px!important;border-radius:50%;background:var(--gk)!important;color:var(--ga)!important;font-family:"Newsreader",Georgia,serif;font-size:24px;display:grid;place-items:center}
+.dncard.gcard.on{--acc:var(--ga);background:var(--ga);color:var(--gk);border:0}
+.dncard.gcard.on .gcname,.dncard.gcard.on .gcorg,.dncard.gcard.on .dnlab,.dncard.gcard.on .gcbio{color:var(--gk)!important;opacity:1}
+.dncard.gcard.on .gcpic{background:var(--gk);box-shadow:0 0 0 3px var(--ga),0 0 0 5px var(--gk)}
+.dncard.gcard.on .gcini{color:var(--ga)}
+.dncard.gcard.on .gcdate{background:var(--gk);color:var(--ga)}
+.dncard.gcard.on.pop{background:var(--gk)}
+.dncard.gcard:focus-visible{outline:3px solid var(--ga);outline-offset:3px}
+.gctag{white-space:nowrap}.dnpics2 .gcpic:not(:only-child){width:84px;height:84px}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -455,17 +475,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216t"></script>
-<script src="sim.js?v=1216t"></script>
-<script src="assign.js?v=1216t"></script>
-<script src="inbox.js?v=1216t"></script>
-<script src="inbox-more.js?v=1216t"></script>
-<script src="people.js?v=1216t"></script>
-<script src="avatars.js?v=1216t"></script>
-<script src="glossary.js?v=1216t"></script>
-<script src="teacher-hypos.js?v=1216t" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216t" onerror="this.remove()"></script>
-<script src="story.js?v=1216t"></script>
-<script src="app.js?v=1216t"></script>
+<script src="data.js?v=1216v"></script>
+<script src="sim.js?v=1216v"></script>
+<script src="assign.js?v=1216v"></script>
+<script src="inbox.js?v=1216v"></script>
+<script src="inbox-more.js?v=1216v"></script>
+<script src="people.js?v=1216v"></script>
+<script src="avatars.js?v=1216v"></script>
+<script src="glossary.js?v=1216v"></script>
+<script src="teacher-hypos.js?v=1216v" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216v" onerror="this.remove()"></script>
+<script src="story.js?v=1216v"></script>
+<script src="app.js?v=1216v"></script>
 </body>
 </html>
