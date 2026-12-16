@@ -2,6 +2,8 @@
    Venture_Capital_Law_Spring_2027_Draft_Syllabus.docx. Anything with
    status:"suggested" was added in the app and is not yet assigned. */
 window.COURSE = {
+  // Design preview: shows every tool now. Set to false before classes start so tools open a week before each class.
+  toolsPreview: true,
   policiesIntro: "Students are expected to know and abide by university policies and guidelines.",
   classTime: "4:30 to 7:00 pm",
   dinnerTime: "7:30 pm",

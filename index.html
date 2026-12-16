@@ -545,6 +545,15 @@ footer{border-top:0}
 main:has(.thero.c1) .big{color:#EA342A}main:has(.thero.c2) .big{color:light-dark(#354214,#D3F565)}main:has(.thero.c3) .big{color:light-dark(#19285C,#9DB9FF)}
 .thero+.sharerow,.thero+p+.sharerow{margin-top:0}.sharerow{display:flex;justify-content:flex-end;gap:10px;align-items:center}
 input[type=range]{accent-color:var(--ink)}
+.thlab a{color:inherit;text-decoration:none}.thlab a:hover{text-decoration:underline}
+.tcard{text-decoration:none;color:var(--gt);transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.tcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 36px -14px rgba(16,17,15,.45)}
+.tcard:nth-child(even):hover{transform:translateY(-6px) rotate(1deg)}
+.tcnum{font-family:"Newsreader",Georgia,serif;font-size:56px;line-height:.9;color:var(--gn)}
+.tcard .gcname{font-size:clamp(28px,3vw,36px)}
+.tcard .gcmain{padding-top:26px}
+.tcard.locked{opacity:.55}
+@media (prefers-reduced-motion:reduce){.tcard:hover,.tcard:nth-child(even):hover{transform:none}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -554,21 +563,21 @@ input[type=range]{accent-color:var(--ink)}
 <body>
 <header class="bar"><div class="in">
   <a class="brand" href="#home">Venture Capital Law</a>
-  <nav id="nav" aria-label="Sections"><a href="#home" data-s="home">Course</a><a href="#schedule" data-s="schedule">Schedule</a><a href="#case" data-s="case">Case</a><a href="#captable" data-s="tools">Tools</a><a href="#library" data-s="library">Library</a><a href="#guests" data-s="guests">Guests &amp; Dinners</a></nav>
+  <nav id="nav" aria-label="Sections"><a href="#home" data-s="home">Course</a><a href="#schedule" data-s="schedule">Schedule</a><a href="#case" data-s="case">Case</a><a href="#tools" data-s="tools">Tools</a><a href="#library" data-s="library">Library</a><a href="#guests" data-s="guests">Guests &amp; Dinners</a></nav>
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216z"></script>
-<script src="sim.js?v=1216z"></script>
-<script src="assign.js?v=1216z"></script>
-<script src="inbox.js?v=1216z"></script>
-<script src="inbox-more.js?v=1216z"></script>
-<script src="people.js?v=1216z"></script>
-<script src="avatars.js?v=1216z"></script>
-<script src="glossary.js?v=1216z"></script>
-<script src="teacher-hypos.js?v=1216z" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216z" onerror="this.remove()"></script>
-<script src="story.js?v=1216z"></script>
-<script src="app.js?v=1216z"></script>
+<script src="data.js?v=1217a"></script>
+<script src="sim.js?v=1217a"></script>
+<script src="assign.js?v=1217a"></script>
+<script src="inbox.js?v=1217a"></script>
+<script src="inbox-more.js?v=1217a"></script>
+<script src="people.js?v=1217a"></script>
+<script src="avatars.js?v=1217a"></script>
+<script src="glossary.js?v=1217a"></script>
+<script src="teacher-hypos.js?v=1217a" onerror="this.remove()"></script>
+<script src="teacher.js?v=1217a" onerror="this.remove()"></script>
+<script src="story.js?v=1217a"></script>
+<script src="app.js?v=1217a"></script>
 </body>
 </html>

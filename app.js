@@ -209,7 +209,7 @@ const toolWeek = (k) => WEEKS.find((w) => w.n === TOOL_OPEN[k]);
 // A tool opens a week before the class that first uses it, so students can work with it before class.
 const toolOpensOn = (k) => { const d = new Date(toolWeek(k).date + ", 2027 00:00"); d.setDate(d.getDate() - 7); return d; };
 const toolOpenDay = (k) => toolOpensOn(k).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-const toolOpen = (k) => !TOOL_OPEN[k] || !!(window.teacherOn && window.teacherOn()) || new Date() >= toolOpensOn(k);
+const toolOpen = (k) => !TOOL_OPEN[k] || !!C.toolsPreview || !!(window.teacherOn && window.teacherOn()) || new Date() >= toolOpensOn(k);
 const toolOrder = () => Object.keys(TOOL_OPEN).sort((a, b) => TOOL_OPEN[a] - TOOL_OPEN[b]);
 function tabNext() { const k = toolOrder().find((t) => !toolOpen(t)); return k ? `<span class="quiet tnext">Next: ${esc(TOOLNAME[k])}, opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))}</span>` : ""; }
 function toolLocked(k) {
@@ -218,7 +218,19 @@ function toolLocked(k) {
   <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens ${esc(toolOpenDay(t))}, a week before Class ${x.n}`}</span></li>`; }).join("")}</ul></div>`;
 }
 const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
-const tabs = (on) => `<section class="thero gcard c${(TOOLS.findIndex(([k]) => k === on) % 4) + 1}"><p class="thlab">Tools</p><h1>${esc((TOOLS.find(([k]) => k === on) || [, "Tools"])[1])}</h1><p class="thblurb">${esc(TOOLBLURB[on] || "")}</p><div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div></section>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
+const toolSeq = () => TOOLS.map(([k]) => k).sort((a, b) => (TOOL_OPEN[a] || 0) - (TOOL_OPEN[b] || 0));
+const toolColor = (k) => ["c2", "c1", "c3", "c4"][toolSeq().indexOf(k) % 4] || "c4";
+function toolsHome() {
+  const all = toolSeq();
+  return `<div class="narrow gwide"><h1>Tools</h1>
+  <p class="sub">Small calculators built on the Mostly Human AI case. Each one opens a week before the class that uses it.</p>
+  <div class="gcards tcards">${all.map((k, i) => { const w = toolWeek(k), open = toolOpen(k);
+    return `<a class="gcard tcard ${toolColor(k)}${open ? "" : " locked"}" href="#${k}">
+      <span class="gctop"><span class="tcnum">${String(i + 1).padStart(2, "0")}</span>${w ? `<span class="gctag">Class ${w.n}</span>` : ""}</span>
+      <span class="gcmain"><span class="gcname">${esc(TOOLNAME[k])}</span><span class="gcbio">${esc(TOOLBLURB[k] || "")}</span></span>
+      <span class="gcdate">${open ? `<b>Open</b><span>Try it →</span>` : `<b>Opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))}</b><span>Locked</span>`}</span></a>`; }).join("")}</div></div>`;
+}
+const tabs = (on) => `<section class="thero gcard ${toolColor(on)}"><p class="thlab"><a href="#tools">← All tools</a></p><h1>${esc((TOOLS.find(([k]) => k === on) || [, "Tools"])[1])}</h1><p class="thblurb">${esc(TOOLBLURB[on] || "")}</p><div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div></section>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
 const GRANT_STAGES = ["Incorporation", "Pre-seed", "Seed", "Series A", "Series B"];
 // Options granted at a stage come out of the unallocated pool and are held by named employees.
@@ -963,7 +975,7 @@ function inboxView(n) {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { home, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
+const VIEWS = { home, tools: toolsHome, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
 /* ---------- Motion: cap table movie and money flow ---------- */
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let MOVIE_T = null, FLOW_RAF = null;
