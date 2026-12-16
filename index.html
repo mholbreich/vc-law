@@ -554,6 +554,22 @@ input[type=range]{accent-color:var(--ink)}
 .tcard .gcmain{padding-top:26px}
 .tcard.locked{opacity:.55}
 @media (prefers-reduced-motion:reduce){.tcard:hover,.tcard:nth-child(even):hover{transform:none}}
+/* Four light pairs: bright ground, dark ink (tools use all eight) */
+.gcard.c5{--gk:#EA342A;--ga:#450A10;--gn:#450A10;--gt:#10110F}
+.gcard.c6{--gk:#D3F565;--ga:#354214;--gn:#354214;--gt:#10110F}
+.gcard.c7{--gk:#467DFF;--ga:#19285C;--gn:#19285C;--gt:#10110F}
+.gcard.c8{--gk:#A9B0B2;--ga:#303A3E;--gn:#303A3E;--gt:#10110F}
+.gcard.c5 .gcdate,.gcard.c6 .gcdate,.gcard.c7 .gcdate,.gcard.c8 .gcdate{color:var(--gk)}
+.thero.c5 .tabs a,.thero.c6 .tabs a,.thero.c7 .tabs a,.thero.c8 .tabs a{color:#10110F;border-color:color-mix(in srgb,var(--ga) 40%,transparent)}
+.thero.c5 .tabs a.on,.thero.c6 .tabs a.on,.thero.c7 .tabs a.on,.thero.c8 .tabs a.on{background:var(--ga);color:var(--gk)}
+main:has(.thero.c1) .big,main:has(.thero.c5) .big{color:#EA342A}
+main:has(.thero.c2) .big,main:has(.thero.c6) .big{color:light-dark(#354214,#D3F565)}
+main:has(.thero.c3) .big,main:has(.thero.c7) .big{color:light-dark(#19285C,#9DB9FF)}
+main:has(.thero.c4) .big,main:has(.thero.c8) .big{color:var(--ink)}
+main:has(.thero.c1){--tk:#450A10;--tn:#EA342A;--tt:#F2C3BE}main:has(.thero.c2){--tk:#354214;--tn:#D3F565;--tt:#E2EDC2}main:has(.thero.c3){--tk:#19285C;--tn:#9DB9FF;--tt:#CCD8F7}main:has(.thero.c4){--tk:#303A3E;--tn:#EFEFEC;--tt:#C9CFD1}main:has(.thero.c5){--tk:#EA342A;--tn:#450A10;--tt:#10110F}main:has(.thero.c6){--tk:#D3F565;--tn:#354214;--tt:#10110F}main:has(.thero.c7){--tk:#467DFF;--tn:#19285C;--tt:#10110F}main:has(.thero.c8){--tk:#A9B0B2;--tn:#303A3E;--tt:#10110F}
+main:has(.thero) .kpis>div:nth-child(n){background:var(--tk);color:var(--tt)}
+main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
+.sharerow{justify-content:flex-start;margin:0 0 18px}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -567,17 +583,17 @@ input[type=range]{accent-color:var(--ink)}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1217a"></script>
-<script src="sim.js?v=1217a"></script>
-<script src="assign.js?v=1217a"></script>
-<script src="inbox.js?v=1217a"></script>
-<script src="inbox-more.js?v=1217a"></script>
-<script src="people.js?v=1217a"></script>
-<script src="avatars.js?v=1217a"></script>
-<script src="glossary.js?v=1217a"></script>
-<script src="teacher-hypos.js?v=1217a" onerror="this.remove()"></script>
-<script src="teacher.js?v=1217a" onerror="this.remove()"></script>
-<script src="story.js?v=1217a"></script>
-<script src="app.js?v=1217a"></script>
+<script src="data.js?v=1217c"></script>
+<script src="sim.js?v=1217c"></script>
+<script src="assign.js?v=1217c"></script>
+<script src="inbox.js?v=1217c"></script>
+<script src="inbox-more.js?v=1217c"></script>
+<script src="people.js?v=1217c"></script>
+<script src="avatars.js?v=1217c"></script>
+<script src="glossary.js?v=1217c"></script>
+<script src="teacher-hypos.js?v=1217c" onerror="this.remove()"></script>
+<script src="teacher.js?v=1217c" onerror="this.remove()"></script>
+<script src="story.js?v=1217c"></script>
+<script src="app.js?v=1217c"></script>
 </body>
 </html>

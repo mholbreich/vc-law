@@ -219,7 +219,7 @@ function toolLocked(k) {
 }
 const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
 const toolSeq = () => TOOLS.map(([k]) => k).sort((a, b) => (TOOL_OPEN[a] || 0) - (TOOL_OPEN[b] || 0));
-const toolColor = (k) => ["c2", "c1", "c3", "c4"][toolSeq().indexOf(k) % 4] || "c4";
+const toolColor = (k) => "c" + ((toolSeq().indexOf(k) % 8) + 1);
 function toolsHome() {
   const all = toolSeq();
   return `<div class="narrow gwide"><h1>Tools</h1>
