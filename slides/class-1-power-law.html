@@ -121,120 +121,56 @@ const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discus
 const B = "#467DFF", RED = "#EA342A", REST = "#C9CFD1";
 
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>The power law</h1><p class="lede">A few outcomes pay for everything: in deals, in companies, in funds and in exits.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>The power law</h1><p class="lede">Almost a law of nature. A few outcomes pay for everything, in deals, companies, funds and exits.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
 
   { k: "From 80/20 to the power law", h: "You already know 80/20. Venture is far steeper.",
     lede: "Click to build: the familiar Pareto rule first, then venture deals, then where 2026’s money went.",
-    chart: `<p class="ct">A small share of the group, a large share of the result</p><p class="cs">Blue is “the few.” Red marks a single company. Gray is everyone else.</p>` + pairs([
+    chart: `<p class="ct">A small share of the group, a large share of the result</p><p class="cs">Blue is “the few.” Red marks a single company or firm. Gray is everyone else.</p>` + pairs([
       { l: "The Pareto principle (a rule of thumb)", a: ["Share of causes", 20, "Top 20%", "The other 80%", "Rule of thumb: 20% of causes"], b: ["Share of results", 80, "80% of results", "20%", "Rule of thumb: 80% of results"] },
       { step: 1, l: "Venture deals: Horsley Bridge funds since 1985", a: ["Share of deals", 6, "~6% of investments", "", "About 6% of investments (4.5% of dollars invested)"], b: ["Share of returns", 60, "~60% of all returns", "~40%", "Produced about 60% of total returns"] },
       { step: 2, h: 1, l: "Venture capital in H1 2026: two companies", a: ["Share of companies", 0.04, "2 of 5,000+ funded companies", "", "OpenAI and Anthropic, out of more than 5,000 startups funded in Q2 alone"], b: ["Share of dollars", 43, "43%: $217B of $510B", "Every other startup: 57%", "OpenAI and Anthropic raised $217B of $510B in global H1 2026 funding"] }
     ]),
-    disc: ["p3", ["Where have you seen 80/20 in your own life or work?", "If returns were 80/20, how would you build a portfolio? What changes at 6/60, or 2 companies and 43%?", "Is the bottom row the same phenomenon as the middle row, or something different?"], "Pareto’s 80/20 is itself a power law. Venture sits much further out on the same curve."],
+    disc: ["p3", ["Where have you seen 80/20 in your own life or work?", "If returns were 80/20, how would you build a portfolio? What changes at 6/60?", "Is the bottom row the same phenomenon as the middle row, or something different?"], "Pareto’s 80/20 is itself a power law. Venture sits much further out on the same curve."],
     src: src("hb", "cb") },
 
-  { k: "Deals", h: "Most investments lose. A few return everything.",
-    lede: "Across a decade of U.S. venture exits, more than a third of invested dollars came back at less than cost, and under 4% returned 10x or more.",
-    chart: `<p class="ct">Where invested dollars ended up, U.S. venture exits over a decade</p><p class="cs">Share of dollars invested, by multiple returned</p>
-      <div class="stat"><div><b>~37%</b>of dollars returned less than 1x</div><div><b>&lt;4%</b>of dollars returned 10x or more</div><div><b>~70x</b>average home run in the great funds (Horsley Bridge)</div></div>` + pairs([
-      { l: "Invested dollars", a: ["Lost money", 37, "Below 1x: ~37%", "", "About 37% of invested dollars returned less than 1x"], b: ["Home runs", 4, "10x or more: under 4%", "", "Less than 4% of invested dollars returned 10x or more"] }
-    ]) + `<p class="callout">Nearly half of all financings lost money. The great funds lose money on deals <i>more</i> often than good funds do. They just hit bigger home runs.</p>`,
-    disc: ["p1", ["As counsel to the fund, which terms protect against the 37%? Which ones help capture the 4%?", "Why would a great fund accept more losses than a good one?", "What does a founder hear when a VC says they need a “fund returner”?"]],
-    src: src("corr", "hb") },
+  { k: "Deals", h: "Most deals lose. One can return the whole fund.",
+    lede: "More than a third of invested dollars come back below cost. So each fund needs an outlier, and the smaller its stake, the bigger the outlier must be.",
+    chart: `<div class="stat" style="margin-bottom:22px"><div><b>~37%</b>of invested dollars returned less than 1x</div><div><b>&lt;4%</b>of invested dollars returned 10x or more</div><div><b>~70x</b>average home run in the great funds</div></div>
+      <p class="ct">Exit value one company needs to return a $100M fund by itself</p><p class="cs">Illustrative math: $100M ÷ the fund’s ownership at exit</p>` + cols([
+      { x: "20% owned", v: 500, tip: "$100M ÷ 20% = $500M exit" }, { x: "10% owned", v: 1000, tip: "$100M ÷ 10% = $1B exit" },
+      { x: "5% owned", v: 2000, tip: "$100M ÷ 5% = $2B exit" }, { x: "2% owned", v: 5000, cls: "h", tip: "$100M ÷ 2% = $5B exit" }
+    ], 5000, (v) => v >= 1000 ? "$" + (v / 1000) + "B" : "$" + v + "M") + `<p class="callout">2026’s real version: SpaceX agreed to buy Cursor for $60B. A 1% stake at that price is $600M, six times a $100M fund.</p>`,
+    disc: ["p1", ["As counsel to the fund, which terms protect against the 37%? Which help capture the outlier?", "Why do VCs fight so hard over pro rata rights and dilution?", "Who loses when a VC needs a $5B outcome and the founder would happily sell for $300M?"]],
+    src: src("corr", "hb", "cb") },
 
-  { k: "Deals", h: "One company can return the whole fund.",
-    lede: "Illustration: a $100M fund. How big must one exit be to return all $100M by itself, given the fund’s ownership at exit?",
-    chart: `<p class="ct">Exit value needed for one company to return a $100M fund (1x)</p><p class="cs">Illustrative math: $100M ÷ ownership at exit. Triple it for a 3x fund.</p>` + cols([
-      { x: "20% owned", v: 500, tip: "$100M ÷ 20% = $500M exit" }, { x: "15% owned", v: 667, tip: "$100M ÷ 15% = $667M exit" },
-      { x: "10% owned", v: 1000, tip: "$100M ÷ 10% = $1B exit" }, { x: "5% owned", v: 2000, tip: "$100M ÷ 5% = $2B exit" },
-      { x: "2% owned", v: 5000, cls: "h", tip: "$100M ÷ 2% = $5B exit" }
-    ], 5000, (v) => v >= 1000 ? "$" + (v / 1000) + "B" : "$" + v + "M") + `<p class="callout">2026’s real-world version: SpaceX agreed to buy Cursor for $60B, the largest startup acquisition ever. A 1% stake at that price is $600M, six times a $100M fund.</p>`,
-    disc: ["p2", ["Why do VCs fight so hard over pro rata rights and dilution?", "Each point of ownership lost changes the exit the fund needs. Which documents protect ownership?", "Who loses when a VC needs a $5B outcome and the founder would happily sell for $300M?"]],
-    src: src("cb") },
+  { k: "Companies", h: "A few companies take most of the money.",
+    lede: "The same shape shows up in every cut of 2026’s venture market. Click to add each one.",
+    chart: `<p class="ct">Venture investment in 2026: share of the group v. share of the dollars</p>` + pairs([
+      { l: "Mega deals: U.S. rounds of $100M or more, Q3", a: ["Share of deals", 5, "~5% of deals", "", "About 5% of Q3 deal count"], b: ["Share of dollars", 75, "75% of dollars", "25%", "75% of Q3 deal value"] },
+      { step: 1, l: "AI: U.S. companies, 2026 through Q3", a: ["Share of deals", 45, "~45% of deals", "", "About 44% to 46% of deal count each quarter"], b: ["Share of dollars", 82.7, "82.7%: $426.7B", "", "$426.7B of $515.8B in U.S. deal value"] },
+      { step: 2, h: 1, l: "Defense tech: Anduril’s $5B Series H, Q2", a: ["Share of deals", 0.4, "1 of 249 deals", "", "One round out of 249 defense tech deals in Q2"], b: ["Share of dollars", 30, "~30% of $16.4B", "The other 248 deals: ~70%", "$5B of $16.4B in Q2 defense tech deal value"] }
+    ]) + `<p class="callout">Defense tech then hit a record $37.9B in Q3. Top 10 U.S. deals took a record 68% of all venture dollars through Q3.</p>`,
+    disc: ["p2", ["Is a $65B private round (Anthropic, Q2) still “venture capital”? Who writes those checks, and what rights do they get?", "What happens to a non-AI, non-defense startup trying to raise in this market?", "A defense startup may have one customer: the government. How does that change the risk?"]],
+    src: src("nvca", "pbd2", "fort") },
 
-  { k: "Companies", h: "A few companies take most of the venture capital.",
-    lede: "Global startup funding hit a record $510B in the first half of 2026, more than all of 2025. Two AI labs took 43% of it.",
-    chart: `<p class="ct">Global venture funding, 2026</p><p class="cs">Share of companies v. share of dollars</p>` + pairs([
-      { l: "H1 2026: OpenAI and Anthropic", h: 1, a: ["Companies", 0.04, "2 companies", "", "2 companies out of thousands funded"], b: ["Dollars", 43, "$217B, 43%", "Everyone else: $293B", "$217B of $510B"] },
-      { l: "Q2 2026: companies raising $1B+ rounds", a: ["Companies", 0.3, "16 companies", "", "16 companies, out of more than 5,000 funded in Q2"], b: ["Dollars", 53, "$108.6B, 53%", "5,000+ others: 47%", "$108.6B of about $205B in Q2"] }
-    ]) + `<p class="callout">Anthropic’s $65B raise in Q2 alone was close to a third of all global venture funding that quarter.</p>`,
-    disc: ["p4", ["Is a $65B private round still “venture capital”? Who is writing those checks?", "What rights can an investor demand at that size that a seed investor never gets?", "What happens to the other 5,000 companies when two absorb the market’s attention and capital?"]],
-    src: src("cb") },
-
-  { k: "Companies · Mega deals", h: "Mega deals: 5% of deals, 75% of the dollars.",
-    lede: "In the U.S. in Q3 2026, deals of $100M or more were about one in twenty deals but three of every four dollars.",
-    chart: `<p class="ct">U.S. venture deals, Q3 2026</p><p class="cs">Deals of $100M or more v. all other deals</p>` + pairs([
-      { l: "Deals of $100M or more", a: ["Share of deals", 5, "~5%", "", "About 5% of deal count"], b: ["Share of dollars", 75, "75% of deal value", "25%", "75% of deal value"] }
-    ]) + `<div class="stat" style="margin-top:22px"><div><b>68%</b>of U.S. venture dollars through Q3 went to the top 10 deals, a record (JPMorgan, cited in the Monitor)</div><div><b>$515.8B</b>U.S. deal value through Q3 2026, 44% above the full-year 2021 record</div></div>`,
-    disc: ["p3", ["Who leads a $1B round, and who sets the price?", "What do earlier investors give up when a mega round comes in: control, preferences, board seats?", "Is a $5B Databricks round a venture deal or a private-equity deal? Does the label matter legally?"]],
-    src: src("nvca") },
-
-  { k: "Companies · AI", h: "AI took 83% of U.S. venture dollars in 2026.",
-    lede: "AI companies were under half of the deals but most of the money, every quarter.",
-    chart: `<p class="ct">AI’s share of U.S. venture deals and dollars, 2026</p><p class="cs">$426.7B of $515.8B through Q3 went to AI companies</p>` + pairs([
-      { l: "Q1 2026", a: ["Share of deals", 46, "46% of deals", "", "AI: 46% of Q1 deal count"], b: ["Share of dollars", 88.4, "88.4% of dollars", "", "AI: 88.4% of Q1 deal value"] },
-      { step: 1, l: "Q2 2026", a: ["Share of deals", 44.4, "44.4% of deals", "", "AI: 44.4% of Q2 deal count"], b: ["Share of dollars", 84.1, "84.1% of dollars", "", "AI: 84.1% of Q2 deal value"] },
-      { step: 2, l: "Q3 2026", a: ["Share of deals", 44.9, "44.9% of deals", "", "AI: 44.9% of Q3 deal count"], b: ["Share of dollars", 65.9, "65.9% of dollars", "", "AI: 65.9% of Q3 deal value"] }
-    ]),
-    disc: ["p1", ["When 83% of dollars go to one technology, is venture a portfolio or a single bet?", "What happens to a non-AI startup trying to raise in this market? To its valuation and terms?", "Q3 dipped to 66%. Is that a turn, or just the absence of a frontier-lab round?"]],
-    src: src("nvca") },
-
-  { k: "Companies · Defense", h: "Defense tech: record dollars, one giant round.",
-    lede: "Defense tech set quarterly records in 2026. In Q2, a single round, Anduril’s $5B Series H, was about 30% of the sector’s money.",
-    chart: `<p class="ct">Defense tech venture deal value by quarter, 2026 ($B)</p>` + lg([[B, "All other defense tech deals"], [RED, "Anduril’s $5B Series H"]]) + cols([
-      { x: "Q1 2026<br>largest: Saronic, $1.8B", v: 24.4, tip: "$24.4B, a record at the time" },
-      { x: "Q2 2026<br>249 deals", v: 16.4, parts: [[5, "h"], [11.4, ""]], tip: "$16.4B on 249 deals; Anduril $5B Series H at $61B post-money" },
-      { x: "Q3 2026<br>269 deals", v: 37.9, step: 1, tip: "$37.9B on 269 deals, a record, up 117.5% from Q2" }
-    ], 40, (v) => "$" + v + "B") + `<p class="callout">Definitions matter. Crunchbase, counting more narrowly, found $9.6B for all of 2025 and $14.6B in 2026 by early June.</p>`,
-    disc: ["p2", ["A defense startup often has one customer: the U.S. government. How does that change the risk a VC is underwriting?", "What diligence and reps does a defense deal add: export controls, CFIUS, security clearances?", "Two data providers, two very different totals. How should a lawyer use market data in a negotiation?"]],
-    src: src("pbd2", "fort", "cbd", ["PitchBook revises earlier quarters as deals are reported"]) },
-
-  { k: "Funds", h: "Fund money concentrates too.",
-    lede: "U.S. venture funds raised $108.5B through Q3 2026. One firm raised more than a fifth of it. The average fund was $165.4M; the median was $10M.",
+  { k: "Funds", h: "Fund money concentrates, and winners keep winning.",
+    lede: "U.S. venture funds raised $108.5B through Q3 2026. The average fund was $165.4M; the median was $10M.",
     chart: `<p class="ct">U.S. venture fundraising, 2026 through Q3</p><p class="cs">$108.5B across 699 funds</p>` + pairs([
       { l: "Funds of $500M or more", a: ["Share of funds", 6, "6% of funds", "", "6% of funds closed"], b: ["Share of dollars", 78.1, "78.1% of dollars", "", "78.1% of capital raised"] },
       { step: 1, h: 1, l: "One firm: Andreessen Horowitz", a: ["Share of firms", 0.2, "1 firm", "", "One firm"], b: ["Share of dollars", 22, "$23.8B, 22%", "Every other firm: 78%", "$23.8B of $108.5B"] }
-    ]) + `<p class="callout">In the first half, three firms raised 48.1% of all U.S. venture fund dollars. First-time funds: $4.9B across 81 funds.</p>`,
-    disc: ["p4", ["Why would an LP give a16z a share of $23.8B rather than back a first-time fund?", "When the GP has all the leverage, what happens to the LPA: fees, carry, LP protections?", "What does a $10M median fund have in common with a $7B one, legally?"]],
-    src: src("nvca") },
+    ]) + `<div class="stat" style="margin-top:18px" data-step="2"><div><b>48%</b>chance a venture firm’s next fund is top quartile when its last one was</div><div><b>25%</b>what pure chance would give</div><div><b>15%</b>chance after a bottom-quartile fund</div></div>`,
+    disc: ["p3", ["Why would an LP give a16z a share of $23.8B rather than back a first-time fund?", "Why does venture show persistence when public stock pickers don’t: skill, brand, or access to the best deals?", "When the GP has the leverage, what happens to the LPA?"]],
+    src: src("nvca", "hjks") },
 
-  { k: "Funds", h: "Top funds tend to stay on top.",
-    lede: "In venture, unlike buyout, past performance still predicts future performance. A firm whose last fund was top quartile is about twice as likely as chance to do it again.",
-    chart: `<p class="ct">Chance a venture firm’s next fund lands in the top quartile</p><p class="cs">By how the firm’s previous fund performed</p>` + cols([
-      { x: "Previous fund<br>bottom quartile", v: 15, cls: "r", tip: "Bottom-quartile predecessor: next fund top quartile 15% of the time" },
-      { x: "Pure chance", v: 25, cls: "r", tip: "With no persistence, every fund has a 25% chance" },
-      { x: "Previous fund<br>top quartile", v: 48, tip: "Top-quartile predecessor: next fund top quartile more than 48% of the time" }
-    ], 55, (v) => v + "%") ,
-    disc: ["p3", ["Why would venture show persistence when public stock pickers don’t? Skill, brand, or access to the best deals?", "If winners keep winning, how does a new firm ever break in?", "LP side: Kauffman found 62 of ~100 venture funds it backed didn’t beat public markets after fees. What does that say about picking managers?"]],
-    src: src("hjks", "cbr", "kauff") },
-
-  { k: "Exits", h: "One IPO made 2026 the biggest exit year ever.",
-    lede: "U.S. venture exit value through Q3 2026 was $2.29 trillion. SpaceX’s listing was about $1.7 trillion of it, roughly three-quarters.",
-    chart: `<p class="ct">U.S. venture-backed exit value by year ($B)</p>` + lg([[B, "All other exits"], [RED, "SpaceX listing (2026)"]]) + cols(
-      [[2016, 99.1], [2017, 127.3], [2018, 180.2], [2019, 301.8], [2020, 338.9], [2021, 895.9], [2022, 153.5], [2023, 117.0], [2024, 155.7], [2025, 274.5]].map(([y, v]) => ({ x: y === 2016 ? "2016" : "’" + String(y).slice(2), v, tip: `${y}: $${v}B` }))
-        .concat([{ x: "2026<br>thru Q3", v: 2291.1, parts: [[1700, "h"], [591.1, ""]], step: 1, lab: "$2,291B", tip: "2026 through Q3: $2,291.1B, including SpaceX’s ~$1.7T listing" }]),
-      2300, (v) => "$" + Math.round(v)) + `<p class="callout">Without SpaceX, 2026 exits stayed near the constrained post-pandemic level. In Q3, Cursor’s $60B sale to SpaceX was 53.1% of all exit value.</p>`,
-    disc: ["p1", ["Was 2026 a good year for venture? For whom?", "What does this mean for DPI, cash actually returned to LPs, at funds that didn’t own SpaceX?", "Why do exits concentrate even more than investments?"]],
-    src: src("nvca", "cb") },
-
-  { k: "Beyond venture", h: "The public markets follow the same law.",
-    lede: "Seven companies, 1.4% of the S&P 500 by count, were 32.6% of its value in December 2026.",
-    chart: `<p class="ct">The Magnificent Seven in the S&P 500, December 2026</p><p class="cs">Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta, Tesla</p>` + pairs([
-      { l: "The Magnificent Seven", a: ["Share of companies", 1.4, "7 of 500 companies (1.4%)", "", "7 of about 500 companies"], b: ["Share of market value", 32.6, "32.6% of index value", "The other ~493 companies: 67.4%", "32.6% of S&P 500 market cap"] }
-    ]) + `<p class="callout">Nvidia was less than 1% of the group’s market value in 2015. Several of these were venture-backed. Today’s outliers were yesterday’s seed deals.</p>`,
-    disc: ["p2", ["An index investor owns the winners automatically. Can a venture LP do the same?", "If the giants keep capturing value, where do the next venture outliers come from?", "How do the giants’ own venture arms (and their checks into AI labs) feed the power law?"]],
-    src: src("fool") },
-
-  { k: "Why lawyers care", h: "The power law explains the documents.",
-    lede: "Missing the one winner is the only mistake that really costs a VC money. Much of venture law exists to make sure they don’t.",
-    chart: `<p class="ct">Where you will see it this semester</p><div style="font-size:23px;line-height:1.45;display:grid;gap:14px;margin-top:10px">
-      <div><b>Pro rata rights.</b> The right to keep buying into the winner (class 6, investor rights).</div>
-      <div><b>Liquidation preferences.</b> Protect the downside on the many deals that fail (class 5, the charter, and class 11, exits).</div>
-      <div><b>Anti-dilution.</b> Defend ownership, because ownership at exit sets the return (class 5).</div>
-      <div><b>Allocation fights.</b> In hot rounds, access, not price, is the scarce thing.</div>
-      <div><b>Fund documents.</b> Fees, carry and LP rights reflect who has leverage (class 8, the fund).</div></div>`,
-    disc: ["p4", ["Pick one term from today. Whose interest does it serve when the outcome is a power law?", "Founders face a power law too. How should that change what a founder negotiates for?", "What is one belief about venture you held walking in that today’s data changed?"]],
-    src: "" }
+  { k: "Exits and beyond", h: "Exits, and even the S&P 500, follow the same law.",
+    lede: "One IPO was about three-quarters of 2026’s record U.S. venture exit value. Seven companies are a third of the stock market.",
+    chart: `<p class="ct">Share of the group v. share of the value</p>` + pairs([
+      { h: 1, l: "SpaceX’s listing in U.S. venture exits, 2026 through Q3", a: ["Share of exits", 0.2, "1 company", "", "One company"], b: ["Share of value", 74, "~$1.7T of $2.29T, ~74%", "All other exits", "About $1.7T of $2,291.1B in U.S. venture exit value"] },
+      { step: 1, h: 1, l: "Cursor’s $60B sale to SpaceX, Q3 exits", a: ["Share of exits", 0.2, "1 company", "", "One acquisition"], b: ["Share of value", 53.1, "53.1% of Q3 exit value", "All others: $53B", "$60B of about $113B in Q3 exit value"] },
+      { step: 2, l: "The Magnificent Seven in the S&P 500, Dec. 2026", a: ["Share of companies", 1.4, "7 of 500 companies (1.4%)", "", "7 of about 500 companies"], b: ["Share of value", 32.6, "32.6% of index value", "The other ~493: 67.4%", "32.6% of S&P 500 market cap"] }
+    ]),
+    disc: ["p4", ["Was 2026 a good year for venture? For the LPs that didn’t own SpaceX?", "The power law explains the documents: pro rata, liquidation preferences, anti-dilution, allocation fights. Pick one. Whose interest does it serve?", "If it is a law of nature, can anyone beat it, or only position for it?"]],
+    src: src("nvca", "fool") }
 ];
 
 /* ---------- Render ---------- */
