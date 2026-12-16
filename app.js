@@ -49,14 +49,19 @@ function schedReads(w) {
   if (!rs.length) return "";
   const li = ([id, r]) => `<div class="sr">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</div>`;
   const law = rs.filter(([, r]) => /authority|rule|Delaware|statute/i.test(r.kind || "")), rest = rs.filter((x) => !law.includes(x));
-  return `<div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div>`;
+  return `<details class="srd"><summary><span>Readings · ${rest.length}</span>${law.length ? `<span>The law · ${law.length}</span>` : ""}</summary><div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div></details>`;
 }
 function schedRow(w, glance) {
   const i = WEEKS.indexOf(w);
-  return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}${glance ? `<p class="quiet">Guest: ${esc(w.guest)}</p>` : `
-    <p><span class="k">Practice.</span> ${ed("W." + i + ".focus", w.focus)}</p>
-    <p><span class="k">Lived Experience.</span> ${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + i + ".guest", w.guest)}${!w.guestName && w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</p>
-    ${schedReads(w)}`}</div></li>`;
+  if (glance) return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a><p class="quiet">Guest: ${esc(w.guest)}</p></div></li>`;
+  const [mon, day] = String(w.date).split(" ");
+  const mc = { Jan: 1, Feb: 2, Mar: 3, Apr: 4 }[mon] || 4;
+  const faces = w.guestName ? window.GUESTS.filter((g) => g.photo && w.guestName.includes(g.name)).map((g) => `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.remove()">`).join("") : "";
+  return `<li class="sc gcard c${mc}"><a class="scdate" href="#week-${w.n}"><span class="scmon">${esc(mon)}</span><span class="scday">${esc(day)}</span><span class="scn">Class ${w.n}</span></a>
+  <div class="scbody"><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + i + ".dateNote", w.dateNote)}</p>` : ""}
+    <p class="scp"><span class="sck">Practice</span>${ed("W." + i + ".focus", w.focus)}</p>
+    <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + i + ".guest", w.guest)}${!w.guestName && w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</span></p>
+    ${schedReads(w)}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
@@ -85,10 +90,10 @@ function home() {
 }
 function schedule() {
   const rows = WEEKS.map((w) => schedRow(w, false));
-  rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<li class="brk"><div class="dt">Mar 18</div><div>Spring break, no class</div></li>`);
-  return `<div class="narrow"><h1>Schedule</h1>
+  rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<li class="scbreak"><span>Mar 18</span><b>Spring break</b><span>No class</span></li>`);
+  return `<div class="narrow gwide"><h1>Schedule</h1>
   <p class="sub">Every class is split in half, with a 10-minute break: <i>The Practice of Venture Capital Law</i>, then <i>The Lived Experience of Venture Capital</i> with a guest.</p>
-  <ul class="sched">${rows.join("")}</ul>
+  <ul class="sched2">${rows.join("")}</ul>
   <p class="quiet" style="margin-top:18px">Dates follow the CU Law 2026–27 calendar. Final exams run April 26 to May 6.</p>
   <p class="noprint">${pdfLink()}</p></div>`;
 }

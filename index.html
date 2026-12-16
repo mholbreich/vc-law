@@ -462,6 +462,32 @@ footer{border-top:0}
 .dncard.gcard.on.pop{background:var(--gk)}
 .dncard.gcard:focus-visible{outline:3px solid var(--ga);outline-offset:3px}
 .gctag{white-space:nowrap}.dnpics2 .gcpic:not(:only-child){width:84px;height:84px}
+/* Schedule cards */
+.sched2{list-style:none;padding:0;margin:22px 0;display:grid;gap:14px}
+.sc.gcard{display:grid;grid-template-columns:132px minmax(0,1fr);background:var(--bg);color:var(--ink);border:1px solid var(--line);flex-direction:row}
+.scdate{background:var(--gk);color:var(--gn);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 8px;text-decoration:none;gap:2px}
+.scmon{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.scday{font-family:"Newsreader",Georgia,serif;font-size:58px;line-height:.95;letter-spacing:-.02em}
+.scn{font-size:12px;font-weight:600;color:var(--gt);margin-top:6px;border:1px solid var(--ga);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.scbody{padding:20px 24px 18px;min-width:0}
+.sc .tt{display:block;font-family:"Newsreader",Georgia,serif;font-size:clamp(24px,2.6vw,30px);font-weight:400;line-height:1.1;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.sc .tt:hover{text-decoration:underline;text-underline-offset:4px}
+.scp{display:flex;gap:12px;align-items:baseline;margin:12px 0 0;font-size:15px;line-height:1.5}
+.sck{flex:none;width:68px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+.scg{align-items:center}
+.scfaces{display:flex;flex:none}.scfaces img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 25%;filter:grayscale(1);box-shadow:0 0 0 2px var(--bg)}.scfaces img+img{margin-left:-10px}
+.srd{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.srd summary{cursor:pointer;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.srd summary::-webkit-details-marker{display:none}
+.srd summary span{color:var(--ink);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.srd summary:hover span,.srd[open] summary span{background:var(--gk);color:var(--gn);border-color:var(--gk)}
+.srd .sreads{margin-top:8px}
+.sc{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(16,17,15,.4)}
+.scbreak{display:flex;gap:14px;align-items:center;justify-content:center;padding:12px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--mute);font-size:14px}
+.scbreak b{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:400;color:var(--ink)}
+@media (max-width:620px){.sc.gcard{grid-template-columns:84px minmax(0,1fr)}.scday{font-size:40px}.scbody{padding:16px}.scp{flex-direction:column;gap:2px}.sck{width:auto}.scg{align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.sc:hover{transform:none}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -475,17 +501,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216v"></script>
-<script src="sim.js?v=1216v"></script>
-<script src="assign.js?v=1216v"></script>
-<script src="inbox.js?v=1216v"></script>
-<script src="inbox-more.js?v=1216v"></script>
-<script src="people.js?v=1216v"></script>
-<script src="avatars.js?v=1216v"></script>
-<script src="glossary.js?v=1216v"></script>
-<script src="teacher-hypos.js?v=1216v" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216v" onerror="this.remove()"></script>
-<script src="story.js?v=1216v"></script>
-<script src="app.js?v=1216v"></script>
+<script src="data.js?v=1216w"></script>
+<script src="sim.js?v=1216w"></script>
+<script src="assign.js?v=1216w"></script>
+<script src="inbox.js?v=1216w"></script>
+<script src="inbox-more.js?v=1216w"></script>
+<script src="people.js?v=1216w"></script>
+<script src="avatars.js?v=1216w"></script>
+<script src="glossary.js?v=1216w"></script>
+<script src="teacher-hypos.js?v=1216w" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216w" onerror="this.remove()"></script>
+<script src="story.js?v=1216w"></script>
+<script src="app.js?v=1216w"></script>
 </body>
 </html>
