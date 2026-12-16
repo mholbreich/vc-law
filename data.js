@@ -33,8 +33,8 @@ window.COURSE = {
   dinnerForm: "",
   dinnerApi: "https://script.google.com/macros/s/AKfycbzuQw4ct76-A-yuXk5b4J_mqCuP-NAMsJWsm-0g0ywvaVED1lKjZ2H56KyLA3R-dnLE/exec", // web app URL from dinners/dinner-signup.gs
   instructor: { name: "Matthew Holbreich", bio: "Matthew Holbreich is a General Partner at GCVC, a venture fund backed by general counsels that invests in legal, regulatory and compliance technology, and the founder of Squad Capital, an operator fund backed by founders across the US, Europe and Israel. He also leads corporate affairs at Medable, coaches venture-backed CEOs and fund managers, and advises companies in defense and robotics. Before investing, he was a tech and venture capital lawyer at Fenwick & West and Lowenstein Sandler. Earlier, he taught philosophy and literature at Yeshiva University. He holds a JD from NYU School of Law, a PhD in political science from the University of Notre Dame and a BA from Tufts University." },
-  officeHours: "By appointment only. To make an appointment, please email Matthew.",
-  email: "your.email@colorado.edu",
+  officeHours: "By appointment only. To make an appointment, please email Matthew at matthew.holbreich@colorado.edu.",
+  email: "matthew.holbreich@colorado.edu",
   bookingUrl: "https://vimcal.com/",
   transactionFile: "Students work with one fictional startup across the semester, switching between company and investor counsel. The file evolves through formation, a SAFE round, Series A, governance conflict, founder departure, debt/distress, and competing exit offers. Exercises include cap-table calculations, annotated NVCA provisions, negotiation plans, concise client emails, and selective clause drafting.",
   materials: "Primary materials will include current NVCA model documents, YC SAFE materials, selected Delaware decisions, transactional excerpts, tax authorities, and current venture-market research. Specific readings, guest names, office hours, grading rubrics, accessibility information, and university-required policies will be finalized before publication.",
