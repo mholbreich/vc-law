@@ -139,10 +139,14 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeP(); });
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) { const d = document.querySelector(".tpres"); if (d) d.remove(); } });
   if (ok()) { const nav = document.getElementById("nav"); if (nav) nav.insertAdjacentHTML("beforeend", `<a href="#teacher" data-s="teacher">Teacher</a>`); }
+  const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, "0")}`; };
+  const runShow = (pl) => { let at = 16 * 60 + 30; const total = pl.rows.reduce((a, r) => a + r[0], 0);
+    return `<div class="trun"><h3>Run of show <span>4:30 to ${clock(16 * 60 + 30 + total)} pm · ${total} minutes</span></h3><ol>${pl.rows.map(([m, what, how]) => { const s = at; at += m;
+      return `<li class="${/^Break/.test(what) ? "brk" : /^Guest/.test(what) ? "gst" : ""}"><span class="tt0">${clock(s)}</span><span class="tm">${m} min</span><div><b>${esc(what)}</b>${how ? `<p>${esc(how)}</p>` : ""}</div></li>`; }).join("")}</ol>${pl.note ? `<p class="tnote">${esc(pl.note)}</p>` : ""}</div>`; };
   window.teacherNotes = function (n) {
     if (!ok()) return "";
-    const t = N[n] || { blocks: [] }, hy = (window.HYPOS || {})[n] || [];
-    if (!N[n] && !hy.length) return "";
-    return `<section class="teacher"><p class="tlab">Teacher’s notes</p>${t.frame ? `<p>${t.frame}</p>` : ""}${t.blocks.map(block).join("")}${hy.length ? `<h3>Hypotheticals <span class="sugg">draft, to review together</span></h3>${hy.map(hypo).join("")}` : ""}${t.notes ? `<details><summary>Your notes as sent</summary>${t.notes.map((x) => `<p class="quiet">${esc(x)}</p>`).join("")}</details>` : ""}</section>`;
+    const t = N[n] || { blocks: [] }, hy = (window.HYPOS || {})[n] || [], pl = (window.PLANS || {})[n];
+    if (!N[n] && !hy.length && !pl) return "";
+    return `<section class="teacher"><p class="tlab">Teacher’s notes</p>${pl ? runShow(pl) : ""}${t.frame ? `<p>${t.frame}</p>` : ""}${t.blocks.map(block).join("")}${hy.length ? `<h3>Hypotheticals <span class="sugg">draft, to review together</span></h3>${hy.map(hypo).join("")}` : ""}${t.notes ? `<details><summary>Your notes as sent</summary>${t.notes.map((x) => `<p class="quiet">${esc(x)}</p>`).join("")}</details>` : ""}</section>`;
   };
 })();

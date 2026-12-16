@@ -597,6 +597,18 @@ main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 .b5{background:color-mix(in srgb,#450A10 35%,transparent)}.b3{background:#EA342A}
 .vrbars li:first-child .vrt .b3{background:#D3F565}.vrbars li:first-child .vrl{color:light-dark(#354214,#D3F565)}
 @media (max-width:620px){.vrbars li{grid-template-columns:1fr 56px}.vrt{grid-column:1/-1;grid-row:2}}
+/* Run of show */
+.trun{margin:6px 0 22px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.trun h3{margin:0;padding:12px 16px;background:#303A3E;color:#EFEFEC;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px}
+.trun h3 span{font-family:"Hanken Grotesk",sans-serif;font-size:13px;font-weight:500;color:#A9B0B2}
+.trun ol{list-style:none;margin:0;padding:0}
+.trun li{display:grid;grid-template-columns:62px 52px minmax(0,1fr);gap:12px;padding:10px 16px;border-top:1px solid var(--line);align-items:baseline}
+.trun .tt0{font-family:"Newsreader",Georgia,serif;font-size:19px}
+.trun .tm{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.trun li b{display:block}.trun li p{margin:2px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.trun li.brk{background:var(--soft)}.trun li.gst{background:color-mix(in srgb,#467DFF 12%,var(--bg))}
+.trun .tnote{max-width:none;margin:0;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;background:color-mix(in srgb,#D3F565 25%,var(--bg))}
+@media (max-width:620px){.trun li{grid-template-columns:52px minmax(0,1fr)}.trun .tm{grid-column:1;grid-row:2}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -610,17 +622,18 @@ main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1217d"></script>
-<script src="sim.js?v=1217d"></script>
-<script src="assign.js?v=1217d"></script>
-<script src="inbox.js?v=1217d"></script>
-<script src="inbox-more.js?v=1217d"></script>
-<script src="people.js?v=1217d"></script>
-<script src="avatars.js?v=1217d"></script>
-<script src="glossary.js?v=1217d"></script>
-<script src="teacher-hypos.js?v=1217d" onerror="this.remove()"></script>
-<script src="teacher.js?v=1217d" onerror="this.remove()"></script>
-<script src="story.js?v=1217d"></script>
-<script src="app.js?v=1217d"></script>
+<script src="data.js?v=1217e"></script>
+<script src="sim.js?v=1217e"></script>
+<script src="assign.js?v=1217e"></script>
+<script src="inbox.js?v=1217e"></script>
+<script src="inbox-more.js?v=1217e"></script>
+<script src="people.js?v=1217e"></script>
+<script src="avatars.js?v=1217e"></script>
+<script src="glossary.js?v=1217e"></script>
+<script src="teacher-hypos.js?v=1217e" onerror="this.remove()"></script>
+<script src="plans.js?v=1217e" onerror="this.remove()"></script>
+<script src="teacher.js?v=1217e" onerror="this.remove()"></script>
+<script src="story.js?v=1217e"></script>
+<script src="app.js?v=1217e"></script>
 </body>
 </html>
