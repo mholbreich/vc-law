@@ -570,6 +570,33 @@ main:has(.thero.c1){--tk:#450A10;--tn:#EA342A;--tt:#F2C3BE}main:has(.thero.c2){-
 main:has(.thero) .kpis>div:nth-child(n){background:var(--tk);color:var(--tt)}
 main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 .sharerow{justify-content:flex-start;margin:0 0 18px}
+/* Values survey */
+.vstep{display:flex;gap:8px;margin:0 0 10px}.vstep .gctag{color:var(--mute);border-color:var(--line)}.vstep .gctag.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vcount{margin:0 0 14px;color:var(--mute)}.vcount b{color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:26px;font-weight:400}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:110px}
+.vchip{position:relative;text-align:left;font:inherit;font-size:16px;font-weight:600;padding:18px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background-color .25s,box-shadow .3s}
+.vchip:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(16,17,15,.4)}
+.vchip.on{background:#450A10;color:#EA342A;border-color:#450A10;animation:dnPop .45s cubic-bezier(.2,1.6,.4,1)}
+.vk{position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:#EA342A;color:#450A10;display:grid;place-items:center;font-size:13px}
+.vbar{justify-content:space-between;align-items:center;display:flex;gap:12px;flex-wrap:wrap}.vrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vbar .btn[disabled]{opacity:.4;cursor:not-allowed}
+.vdone.gcard{display:block;padding:26px 28px;color:var(--gt)}.vdone p{margin:12px 0 0}.vdone .thlab{color:var(--gn)}
+.vthree{font-family:"Newsreader",Georgia,serif;font-size:clamp(30px,4vw,44px);color:var(--gn);margin:6px 0 0;padding-left:1.2em;line-height:1.2}
+.vdone .btn{background:var(--ga);color:var(--gk);border-color:var(--ga)}.vdone .ghost{color:var(--gn);border-color:var(--ga)}
+/* Projector view */
+.vproj{max-width:1280px;margin:0 auto}.vproj .thlab{color:#EA342A}
+.vrhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.vrhead h1{font-size:clamp(48px,7vw,96px);margin:4px 0 0}
+.vrn{margin:0;color:var(--mute);font-size:20px}.vrn b{font-family:"Newsreader",Georgia,serif;font-size:56px;font-weight:400;color:var(--ink)}
+.vrlegend{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px;margin:18px 0 6px}.vrlegend span{display:inline-block;width:14px;height:14px;border-radius:4px}.k3{background:#EA342A}.k5{background:#450A10;opacity:.35;margin-left:12px}
+.vrbars{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.vrbars li{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) 72px;gap:14px;align-items:center;font-size:clamp(16px,1.6vw,22px)}
+.vrl{font-weight:600}.vrv{text-align:right;color:var(--mute);font-size:.85em}.vrv b{color:var(--ink);font-size:1.15em}
+.vrt{position:relative;height:30px;border-radius:8px;background:var(--soft);overflow:hidden}
+.vrt span{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .8s cubic-bezier(.34,1.3,.64,1)}
+.b5{background:color-mix(in srgb,#450A10 35%,transparent)}.b3{background:#EA342A}
+.vrbars li:first-child .vrt .b3{background:#D3F565}.vrbars li:first-child .vrl{color:light-dark(#354214,#D3F565)}
+@media (max-width:620px){.vrbars li{grid-template-columns:1fr 56px}.vrt{grid-column:1/-1;grid-row:2}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -583,17 +610,17 @@ main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1217c"></script>
-<script src="sim.js?v=1217c"></script>
-<script src="assign.js?v=1217c"></script>
-<script src="inbox.js?v=1217c"></script>
-<script src="inbox-more.js?v=1217c"></script>
-<script src="people.js?v=1217c"></script>
-<script src="avatars.js?v=1217c"></script>
-<script src="glossary.js?v=1217c"></script>
-<script src="teacher-hypos.js?v=1217c" onerror="this.remove()"></script>
-<script src="teacher.js?v=1217c" onerror="this.remove()"></script>
-<script src="story.js?v=1217c"></script>
-<script src="app.js?v=1217c"></script>
+<script src="data.js?v=1217d"></script>
+<script src="sim.js?v=1217d"></script>
+<script src="assign.js?v=1217d"></script>
+<script src="inbox.js?v=1217d"></script>
+<script src="inbox-more.js?v=1217d"></script>
+<script src="people.js?v=1217d"></script>
+<script src="avatars.js?v=1217d"></script>
+<script src="glossary.js?v=1217d"></script>
+<script src="teacher-hypos.js?v=1217d" onerror="this.remove()"></script>
+<script src="teacher.js?v=1217d" onerror="this.remove()"></script>
+<script src="story.js?v=1217d"></script>
+<script src="app.js?v=1217d"></script>
 </body>
 </html>

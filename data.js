@@ -283,3 +283,6 @@ window.DINNER_INFO = {
   // Not confirmed yet; add to dinners.json too if he says yes.
   "A VC coach": { org: "", blurb: "An executive coach to founders and VCs: Jerry Colonna (Reboot) or Alexis d’Amecourt (CEO of Mochary Method). To be confirmed." }
 };
+
+/* Class 1 values card sort: pick five, then cut to three. */
+window.VALUES = ["Financial security", "Wealth", "Autonomy", "Impact", "Recognition", "Family time", "Intellectual challenge", "Adventure", "Stability", "Creativity", "Integrity", "Loyalty", "Winning", "Status", "Mastery", "Helping others", "Community", "Health", "Flexibility", "Leadership", "Learning", "Influence", "Fairness", "Risk-taking", "Building something", "Friendship", "Faith", "Fun", "Legacy", "Purpose"];

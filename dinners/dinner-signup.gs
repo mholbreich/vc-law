@@ -14,6 +14,10 @@
  *  - Run the matching: fills the Assignments tab (you can edit it by hand after)
  *  - Email everyone their dinner
  *
+ * The same web app also takes the Class 1 values survey (a "Values" tab,
+ * made automatically). Answers are anonymous. To clear them for a new year,
+ * delete the Values tab.
+ *
  * Tabs:
  *  Dinners      Guest | Date | Seats   (one row per dinner; edit freely)
  *  Picks        filled by the site: Time | Name | Email | 1st ... 5th
@@ -111,8 +115,34 @@ function picks_() {
 }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
+/* Class 1 values survey: anonymous, one row per device id. */
+function valuesSheet_() {
+  var ss = SpreadsheetApp.getActive(), v = ss.getSheetByName('Values');
+  if (!v) { v = ss.insertSheet('Values'); v.appendRow(['Time', 'Id', 'Top 5 (1)', '(2)', '(3)', '(4)', '(5)', 'Top 3 (1)', '(2)', '(3)']); v.getRange(1, 1, 1, 10).setFontWeight('bold'); }
+  return v;
+}
+function valuesPost_(b) {
+  var clean = function (a, n) { return (a || []).map(function (x) { return String(x).trim().slice(0, 40); }).filter(function (x, i, arr) { return x && arr.indexOf(x) === i; }).slice(0, n); };
+  var id = String(b.id || '').replace(/[^a-z0-9]/gi, '').slice(0, 20), five = clean(b.five, 5);
+  var three = clean(b.three, 3).filter(function (x) { return five.indexOf(x) >= 0; });
+  if (!id || five.length !== 5 || three.length !== 3) return json_({ ok: false, kind: 'values', error: 'incomplete' });
+  var v = valuesSheet_(), row = [new Date(), id].concat(five, three);
+  var last = v.getLastRow(), at = -1;
+  if (last > 1) v.getRange(2, 2, last - 1, 1).getValues().forEach(function (r, i) { if (String(r[0]) === id) at = i + 2; });
+  if (at > 0) v.getRange(at, 1, 1, row.length).setValues([row]); else v.appendRow(row);
+  return json_({ ok: true, kind: 'values', replaced: at > 0 });
+}
+function valuesGet_() {
+  var v = valuesSheet_(), last = v.getLastRow(), five = {}, three = {}, n = 0;
+  if (last > 1) v.getRange(2, 3, last - 1, 8).getValues().forEach(function (r) {
+    n++; r.slice(0, 5).forEach(function (x) { if (x) five[x] = (five[x] || 0) + 1; }); r.slice(5).forEach(function (x) { if (x) three[x] = (three[x] || 0) + 1; });
+  });
+  return json_({ kind: 'values', responses: n, five: five, three: three });
+}
+
 /* The site reads the dinners and whether sign-ups are open. */
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.view === 'values') return valuesGet_();
   syncDinners_(false);
   var status = PropertiesService.getScriptProperties().getProperty('status') || 'open';
   var counts = {};
@@ -124,9 +154,10 @@ function doGet() {
 function doPost(e) {
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
+    var b = JSON.parse(e.postData.contents || '{}');
+    if (b.kind === 'values') return valuesPost_(b);
     var status = PropertiesService.getScriptProperties().getProperty('status') || 'open';
     if (status !== 'open') return json_({ ok: false, error: 'closed' });
-    var b = JSON.parse(e.postData.contents || '{}');
     var name = String(b.name || '').trim().slice(0, 80), email = String(b.email || '').trim().toLowerCase().slice(0, 120);
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json_({ ok: false, error: 'name_email' });
     var valid = dinners_().map(function (d) { return d.guest; });

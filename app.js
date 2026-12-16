@@ -61,7 +61,7 @@ function schedRow(w, glance) {
   <div class="scbody"><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + i + ".dateNote", w.dateNote)}</p>` : ""}
     <p class="scp"><span class="sck">Practice</span>${ed("W." + i + ".focus", w.focus)}</p>
     <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + i + ".guest", w.guest)}${!w.guestName && w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</span></p>
-    ${schedReads(w)}</div></li>`;
+    ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${schedReads(w)}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
@@ -101,7 +101,7 @@ function syllabusView() {
   const rows = WEEKS.map((w) => {
     const rd = w.readings.filter((id) => R[id] && R[id].status !== "suggested").map((id) => esc(R[id].t));
     const lw = w.readings.filter((id) => R[id] && R[id].status === "suggested" && /authority|rule|Delaware/i.test(R[id].kind || "")).map((id) => esc(R[id].t));
-    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${w.guestName ? esc(w.guestName) + ". " : ""}${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
+    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${w.guestName ? esc(w.guestName) + ". " : ""}${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${w.n === 1 ? `<br>In class: a short values survey on the course site (pick five values, then cut to three), which we review together.` : ""}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
   });
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<tr><td></td><td>Mar 18</td><td>Spring break, no class</td></tr>`);
   return `<div class="narrow syl"><p class="noprint">${pdfLink()}</p><h1>Venture Capital Law</h1>
@@ -130,6 +130,7 @@ function weekView(n) {
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.guestName ? "" : w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
+  ${n === 1 ? `<a class="tw" href="#values"><span class="quiet">In class</span><b>The values survey</b><span class="quiet">Pick five values, then cut to three. We look at the whole class’s answers together.</span></a>` : ""}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
   ${core.length ? `<ul class="list">${core.map((id) => item(id)).join("")}</ul>` : ""}
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
@@ -138,6 +139,56 @@ function weekView(n) {
   ${(window.INBOX || {})[n] ? `<a class="tw" href="#inbox-${n}"><span class="quiet">In class</span><b>Practice inbox</b><span class="quiet">${window.INBOX[n].mail.length} email${window.INBOX[n].mail.length === 1 ? "" : "s"} from the partner, the client and others. Reply to each one as you would in practice.</span><span class="go">Open the inbox →</span></a>` : ""}
   ${w.scenarios && w.scenarios.length ? `<h2>Try it in the tools</h2><p class="quiet" style="margin-top:0">Each button opens a tool set up for this class. It replaces the numbers you had in that tool.</p>${scenButtons(w)}` : w.tools.length ? `<p class="quiet">Tools: ${w.tools.map((t) => `<a href="#${t}">${TOOL[t]}</a>`).join(", ")}</p>` : ""}
   <p style="margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">${prev ? `<a href="#week-${prev.n}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#week-${next.n}">${esc(next.title)} →</a>` : ""}</p></div>`;
+}
+
+/* ---------- Class 1 values survey ----------
+   Students pick five values, then cut to three. Answers go to the same Apps Script
+   web app as the dinners (a "Values" tab). #values-results is the projector view. */
+const VS = { five: store.get("vcl-v5", []), three: store.get("vcl-v3", []), step: store.get("vcl-vdone", false) ? 3 : 1, msg: "", id: store.get("vcl-vid", "") };
+if (!VS.id) { VS.id = Math.random().toString(36).slice(2, 10); store.set("vcl-vid", VS.id); }
+function valuesView() { setTimeout(drawValues); return `<div class="narrow gwide"><section class="thero gcard c1"><p class="thlab"><a href="#week-1">Class 1 · Thursday, Jan 14</a></p><h1>What do you value?</h1><p class="thblurb">Choose the five values that matter most to you in your work and your life. Then cut them to three. Answers are anonymous. We will look at the whole class’s picks together on the screen.</p></section><div id="vs"></div></div>`; }
+function drawValues() {
+  const el = document.getElementById("vs"); if (!el) return;
+  const V = window.VALUES || [], n5 = VS.five.length;
+  const save = () => { store.set("vcl-v5", VS.five); store.set("vcl-v3", VS.three); };
+  if (VS.step === 3) { el.innerHTML = `<div class="vdone gcard c2"><p class="thlab">Your three</p><ol class="vthree">${VS.three.map((v) => `<li>${esc(v)}</li>`).join("")}</ol><p>Thanks. Your answer is in. We will look at everyone’s picks together in class.</p><p class="vrow"><a class="btn" href="#values-results">See the class’s picks →</a><button type="button" class="ghost" id="vredo">Change my answer</button></p></div>`;
+    document.getElementById("vredo").onclick = () => { VS.step = 1; store.set("vcl-vdone", false); drawValues(); }; return; }
+  const two = VS.step === 2, pool = two ? VS.five : V, chosen = two ? VS.three : VS.five, max = two ? 3 : 5;
+  el.innerHTML = `<div class="vstep"><span class="gctag ${two ? "" : "on"}">1 · Pick five</span><span class="gctag ${two ? "on" : ""}">2 · Cut to three</span></div>
+  <p class="vcount"><b>${chosen.length}</b> of ${max} chosen${two ? " · Keep the three you would not give up." : ""}</p>
+  <div class="vgrid">${pool.map((v, i) => { const k = chosen.indexOf(v); return `<button type="button" class="vchip ${k >= 0 ? "on" : ""}" data-v="${esc(v)}" aria-pressed="${k >= 0}">${k >= 0 ? `<span class="vk">${k + 1}</span>` : ""}${esc(v)}</button>`; }).join("")}</div>
+  <div class="dnbar show vbar"><div>${two ? `<button type="button" class="ghost" id="vback">← Back to five</button>` : ""}</div><div class="vrow"><span class="quiet" id="vmsg" aria-live="polite">${esc(VS.msg)}</span><button type="button" class="btn" id="vnext" ${chosen.length === max ? "" : "disabled"}>${two ? "Send my three" : "Next: cut to three →"}</button></div></div>`;
+  el.querySelectorAll(".vchip").forEach((b) => b.onclick = () => { const v = b.dataset.v, k = chosen.indexOf(v);
+    if (k >= 0) chosen.splice(k, 1); else if (chosen.length < max) chosen.push(v); else { VS.msg = `You can choose ${max}. Tap one to drop it first.`; drawValues(); return; }
+    if (!two) VS.three = VS.three.filter((x) => VS.five.includes(x)); VS.msg = ""; save(); drawValues(); });
+  const back = document.getElementById("vback"); if (back) back.onclick = () => { VS.step = 1; VS.msg = ""; drawValues(); };
+  document.getElementById("vnext").onclick = async () => {
+    if (!two) { VS.step = 2; VS.msg = ""; drawValues(); window.scrollTo(0, 0); return; }
+    VS.msg = "Sending…"; drawValues();
+    try {
+      const r = await fetch(C.dinnerApi, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: "values", id: VS.id, five: VS.five, three: VS.three }) });
+      const j = await r.json(); if (!j.ok || j.kind !== "values") throw new Error(j.error || "off");
+      VS.step = 3; VS.msg = ""; store.set("vcl-vdone", true);
+    } catch (e) { VS.msg = "The survey isn’t switched on yet. Your picks are saved on this device; try again in class."; }
+    drawValues();
+  };
+}
+let VR_T = null;
+function valuesResults() {
+  clearInterval(VR_T); const load = async () => { if (!document.getElementById("vr")) { clearInterval(VR_T); return; } try { const r = await fetch(C.dinnerApi + "?view=values", { cache: "no-store" }); const j = await r.json(); if (j.kind !== "values") throw 0; drawResults(j); } catch (e) { drawResults(null); } };
+  setTimeout(load); VR_T = setInterval(load, 10000);
+  return `<div class="vproj"><p class="thlab">Class 1 · The class’s top value</p><div id="vr"><p class="quiet">Loading…</p></div></div>`;
+}
+function drawResults(j) {
+  const el = document.getElementById("vr"); if (!el) return;
+  if (!j) { el.innerHTML = `<h1>The class’s values</h1><p class="sub">Results appear here once the survey is switched on and students start answering. This page refreshes itself every ten seconds.</p>`; return; }
+  const t3 = j.three || {}, t5 = j.five || {}, n = j.responses || 0;
+  const rows = (window.VALUES || []).map((v) => [v, t3[v] || 0, t5[v] || 0]).filter((r) => r[2] > 0).sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0].localeCompare(b[0]));
+  const max = Math.max(1, ...rows.map((r) => r[2]));
+  el.innerHTML = `<div class="vrhead"><h1>${rows.length ? esc(rows[0][0]) : "The class’s values"}</h1><p class="vrn"><b>${n}</b> ${n === 1 ? "student" : "students"}</p></div>
+  ${rows.length ? `<p class="vrlegend"><span class="k3"></span>In their top three <span class="k5"></span>In their top five</p>
+  <ol class="vrbars">${rows.map(([v, a, b], i) => `<li><span class="vrl">${esc(v)}</span><span class="vrt"><span class="b5" style="width:${(b / max) * 100}%"></span><span class="b3" style="width:${(a / max) * 100}%"></span></span><span class="vrv"><b>${a}</b> / ${b}</span></li>`).join("")}</ol>
+  <p class="quiet">Never chosen: ${esc((window.VALUES || []).filter((v) => !t5[v]).join(", ") || "none")}</p>` : `<p class="sub">No answers yet. This page refreshes itself every ten seconds.</p>`}`;
 }
 
 /* ---------- Library ---------- */
@@ -975,7 +1026,7 @@ function inboxView(n) {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { home, tools: toolsHome, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
+const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": valuesResults, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
 /* ---------- Motion: cap table movie and money flow ---------- */
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let MOVIE_T = null, FLOW_RAF = null;
@@ -1234,7 +1285,7 @@ function glossaryView() {
 }
 
 const ALIAS = { readings: "library", documents: "library", exercises: "case" };
-const SECTION = { dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", tax: "tools", fund: "tools" };
+const SECTION = { values: "schedule", "values-results": "schedule", dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", tax: "tools", fund: "tools" };
 function route() {
   let h = (location.hash || "#home").slice(1); h = ALIAS[h] || h;
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);
