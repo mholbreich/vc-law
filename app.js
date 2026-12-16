@@ -711,13 +711,13 @@ function guestsView() {
     const n = cls(g), fb = `<span class="gcini">${esc(ini(g))}</span>`;
     const pic = g.photo ? `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">` : fb;
     return `<article class="gcard c${(k % 4) + 1}">
-    <div class="gcmain"><div class="gcpic">${pic}</div>
-      <h2 class="gcname">${ed("G." + gi + ".name", g.name)}${g.maybe ? ` <span class="gcmaybe">maybe</span>` : ""}</h2>
-      <hr>
-      <div class="gcfoot"><div>${g.org ? `<b>${ed("G." + gi + ".org", g.org)}</b>` : ""}<span class="gcwhen">${day(g) ? `${esc(day(g))}, 6 pm · dinner 7:30` : "Date to come"}</span></div></div>
-      <p class="gcbio">${ed("G." + gi + ".bio", g.bio)}</p>${g.with ? `<p class="gcbio">Same session as ${esc(g.with)}.</p>` : ""}${g.li ? `<a class="gcli" href="${esc(g.li)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
+    <div class="gctop"><div class="gcpic">${pic}</div><div class="gctags"><span class="gctag">${n < 99 ? "Class " + n : "Invited"}</span>${g.maybe ? `<span class="gctag">maybe</span>` : ""}</div></div>
+    <div class="gcmain">
+      <h2 class="gcname">${ed("G." + gi + ".name", g.name)}</h2>
+      ${g.org ? `<b class="gcorg">${ed("G." + gi + ".org", g.org)}</b>` : ""}
+      <p class="gcbio">${ed("G." + gi + ".bio", g.bio)}</p>${g.with ? `<p class="gcbio">Same session as ${esc(g.with)}.</p>` : ""}${g.li ? `<a class="gcli" href="${esc(g.li)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
     </div>
-    <div class="gcband" aria-hidden="true"><span class="gcpill">${n < 99 ? "Guest" : "Invited"}</span><span class="gcnum">${n < 99 ? n : "?"}</span></div>
+    <div class="gcdate">${day(g) ? `<b>${esc(day(g))}</b><span>Class 6 pm · dinner 7:30</span>` : `<b>Date to come</b>`}</div>
   </article>`;
   };
   return `<div class="narrow gwide">${gdTabs("guests")}<h1>Guests</h1>
