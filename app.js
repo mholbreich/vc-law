@@ -106,7 +106,7 @@ function syllabusView() {
   <h2>Learning objectives</h2><ul>${C.objectives.map((o, i) => `<li>${ed("C.objectives." + i, o)}</li>`).join("")}</ul>
   <h2>Format</h2><p>${ed("C.format", C.format)}</p>
   <h2>Grading</h2><ul>${C.grading.map((g) => `<li>${esc(g[0])}: ${g[1]}%</li>`).join("")}</ul>
-  <h2>Instructor and office hours</h2><p>${ed("C.instructor.bio", C.instructor.bio)}</p><p>${ed("C.officeHours", C.officeHours)} <a class="noprint" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener">Book a time</a></p><p class="noprint">Email: ${ed("C.email", C.email)}</p>
+  <h2>Instructor and office hours</h2><p>${ed("C.instructor.bio", C.instructor.bio)}</p><p>${ed("C.officeHours", C.officeHours)}</p><p class="noprint">Email: ${ed("C.email", C.email)}</p>
   <h2>Schedule</h2><p class="noprint">The class-by-class schedule, with readings and guests, is on the <a href="#schedule">Schedule page</a>. The PDF includes it.</p><table class="syltab printonly"><thead><tr><th>#</th><th>Date</th><th>Topic, guest and preparation</th></tr></thead><tbody>${rows.join("")}</tbody></table>
   <p class="quiet printonly">Dates follow the CU Law 2026–27 calendar. Final exams run April 26 to May 6. Readings, guests and dates may change; the course site at ${esc(C.publicUrl)} is the current version.</p>
   <h2>Course policies</h2><p>${ed("C.policiesIntro", C.policiesIntro)}</p><dl>${C.policies.map((p, i) => `<dt>${esc(p[0])}</dt><dd>${ed("C.policies." + i + ".1", p[1])}${p[2] ? ` (${esc(p[2])})` : ""}</dd>`).join("")}</dl>
@@ -197,7 +197,18 @@ const DEFAULT = {
 let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v3", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
 const save = () => store.set("vcl-cap-v3", ST);
 const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["tax", "Tax"], ["fund", "Fund economics"]];
-const tabs = (on) => `<div class="tabs">${TOOLS.map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}</div>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
+// Each tool opens on the day of the first class that uses it (its tools list or a scenario button).
+const TOOL_OPEN = (() => { const m = { safex: 3, movie: 12 }; WEEKS.forEach((w) => [...(w.tools || []), ...(w.scenarios || []).map((x) => x.tool)].forEach((t) => { if (t && (!(t in m) || w.n < m[t])) m[t] = w.n; })); return m; })();
+const toolWeek = (k) => WEEKS.find((w) => w.n === TOOL_OPEN[k]);
+const toolOpen = (k) => !TOOL_OPEN[k] || !!(window.teacherOn && window.teacherOn()) || new Date() >= new Date(toolWeek(k).date + ", 2027 00:00");
+const toolOrder = () => Object.keys(TOOL_OPEN).sort((a, b) => TOOL_OPEN[a] - TOOL_OPEN[b]);
+function tabNext() { const k = toolOrder().find((t) => !toolOpen(t)); return k ? `<span class="quiet tnext">Next: ${esc(TOOLNAME[k])}, ${esc(toolWeek(k).date)}</span>` : ""; }
+function toolLocked(k) {
+  const w = toolWeek(k);
+  return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, on the day of the class that uses them. ${esc(TOOLNAME[k])} opens with Class ${w.n} on Thursday, ${esc(w.date)}.</p>
+  <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens with Class ${x.n}, Thursday, ${esc(x.date)}`}</span></li>`; }).join("")}</ul></div>`;
+}
+const tabs = (on) => `<div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
 const GRANT_STAGES = ["Incorporation", "Pre-seed", "Seed", "Series A", "Series B"];
 // Options granted at a stage come out of the unallocated pool and are held by named employees.
@@ -1187,7 +1198,7 @@ function route() {
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);
   const key = wk || ib ? "schedule" : VIEWS[h] ? h : "home";
   if (key !== "dinners") stopDinners();
-  main.innerHTML = h === "teacher" && window.teacherPage ? teacherPage() : ib ? inboxView(+ib[1]) : wk ? weekView(+wk[1]) : VIEWS[key]();
+  main.innerHTML = h === "teacher" && window.teacherPage ? teacherPage() : ib ? inboxView(+ib[1]) : wk ? weekView(+wk[1]) : TOOL_OPEN[key] && !toolOpen(key) ? toolLocked(key) : VIEWS[key]();
   const sec = h === "teacher" ? "teacher" : SECTION[key] || key;
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.s === sec));
   if (EDIT.on) applyEditMode();
