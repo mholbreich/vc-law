@@ -438,6 +438,10 @@ footer{border-top:0}
 .gcard .gcli{align-self:flex-start;margin-top:14px;color:var(--gn);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .gcdate{background:var(--ga);color:var(--gk);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px}
 .gcdate b{font-size:16px}
+.gcard{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.gcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 36px -14px rgba(16,17,15,.45)}
+.gcard:nth-child(even):hover{transform:translateY(-6px) rotate(1deg)}
+@media (prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover,.gcard:nth-child(even):hover{transform:none}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -451,17 +455,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216s"></script>
-<script src="sim.js?v=1216s"></script>
-<script src="assign.js?v=1216s"></script>
-<script src="inbox.js?v=1216s"></script>
-<script src="inbox-more.js?v=1216s"></script>
-<script src="people.js?v=1216s"></script>
-<script src="avatars.js?v=1216s"></script>
-<script src="glossary.js?v=1216s"></script>
-<script src="teacher-hypos.js?v=1216s" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216s" onerror="this.remove()"></script>
-<script src="story.js?v=1216s"></script>
-<script src="app.js?v=1216s"></script>
+<script src="data.js?v=1216t"></script>
+<script src="sim.js?v=1216t"></script>
+<script src="assign.js?v=1216t"></script>
+<script src="inbox.js?v=1216t"></script>
+<script src="inbox-more.js?v=1216t"></script>
+<script src="people.js?v=1216t"></script>
+<script src="avatars.js?v=1216t"></script>
+<script src="glossary.js?v=1216t"></script>
+<script src="teacher-hypos.js?v=1216t" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216t" onerror="this.remove()"></script>
+<script src="story.js?v=1216t"></script>
+<script src="app.js?v=1216t"></script>
 </body>
 </html>
