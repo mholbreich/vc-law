@@ -744,11 +744,13 @@ function drawDinners() {
   let h = "";
   if (preview) h += `<div class="dnnote">${DS.err ? `Sign-ups happen on the <a href="${esc(C.publicUrl || "#")}">public course site</a>. This is a preview.` : "Sign-ups open soon. You can try it out now; nothing is sent until they open."}</div>`;
   if (DS.done && open) h += `<div class="dnnote ok"><b>You’re in the draw.</b> We emailed you a copy of your picks. You can change them below until sign-ups close.</div>`;
-  h += `<div class="dncards">${DS.list.map((d) => {
+  DS.list.forEach((d) => { if (!d.date) { const g = window.GUESTS.find((x) => x.when && (x.name === d.guest || String(d.guest).split(/\s+(?:and|&)\s+/).includes(x.name))); if (g) d.date = String(g.when).split(" · ")[1] || ""; } });
+  const when = (d) => d.date ? new Date(d.date.replace(/^\w+,\s*/, "") + ", 2027").getTime() || 9e15 : 9e15;
+  h += `<div class="dncards">${DS.list.slice().sort((a, b) => when(a) - when(b)).map((d) => {
     const k = DS.picks.indexOf(d.guest), hot = DS.counts[d.guest] || 0;
     return `<button type="button" class="dncard ${k >= 0 ? "on" : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
       ${k >= 0 ? `<span class="dnrank">${k + 1}</span>` : ""}${gp(d.guest)}
-      <span class="dnt">Dinner with ${esc(d.guest)}</span><span class="dnorg">${esc(org(d.guest))}</span>${info(d.guest).blurb ? `<span class="dnb">${esc(info(d.guest).blurb)}</span>` : ""}<span class="dnm">${esc([d.date, d.seats + " seats"].filter(Boolean).join(" · "))}</span>
+      <span class="dnd">${esc(d.date ? d.date + ", " + C.dinnerTime : "Date to come")}</span><span class="dnt">Dinner with ${esc(d.guest)}</span><span class="dnorg">${esc(org(d.guest))}</span>${info(d.guest).blurb ? `<span class="dnb">${esc(info(d.guest).blurb)}</span>` : ""}<span class="dnm">${esc(d.seats + " seats")}</span>
       ${hot ? `<span class="dnm">${hot} picked this first</span>` : ""}</button>`; }).join("")}</div>`;
   const n = DS.picks.length;
   h += `<div class="dnbar ${n ? "show" : ""}"><div class="dnpicks">${n ? `<b>Your picks:</b> ${DS.picks.map((p, i) => `${i + 1}. ${esc(p)}`).join(" · ")}` : ""}${n >= DMAX ? ` <span class="quiet">(that’s the most)</span>` : ""}</div>
