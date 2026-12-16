@@ -118,6 +118,10 @@ function syllabusView() {
   ${(C.statements || []).length ? `<h2>University statements</h2>${C.statements.map(([t, ps]) => `<h3>${esc(t)}</h3>${ps.map((x) => `<p>${x}</p>`).join("")}`).join("")}` : ""}
   <p>Other university policies: CU Boulder required syllabus statements, ${esc(C.policiesLink)}.</p></div>`;
 }
+/* Class slide decks. Teacher sees them any time; students see them after that class ends. A light gate: the files are public in the repo. */
+const DECKS = { 1: [{ t: "The power law", f: "slides/class-1-power-law.html", d: "From 80/20 to venture’s power law: deals, companies, AI, defense, funds and exits, with 2026 data." }] };
+const deckOpen = (w) => !!(window.teacherOn && window.teacherOn()) || new Date() >= new Date(w.date + ", 2027 19:00");
+const deckTiles = (w) => (DECKS[w.n] || []).filter(() => deckOpen(w)).map((d) => `<a class="tw" href="${d.f}" target="_blank" rel="noopener"><span class="quiet">Slides${new Date() < new Date(w.date + ", 2027 19:00") ? " · Only you can see this until class ends" : ""}</span><b>${esc(d.t)}</b><span class="quiet">${esc(d.d)}</span><span class="go">Open the slides →</span></a>`).join("");
 function weekView(n) {
   const w = WEEKS.find((x) => x.n === n); if (!w) return schedule();
   const prev = WEEKS.find((x) => x.n === n - 1), next = WEEKS.find((x) => x.n === n + 1);
@@ -131,6 +135,7 @@ function weekView(n) {
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.guestName ? "" : w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
   ${n === 1 ? `<a class="tw" href="#values"><span class="quiet">In class</span><b>The values survey</b><span class="quiet">Pick five values, then cut to three. We look at the whole class’s answers together.</span></a>` : ""}
+  ${deckTiles(w)}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
   ${core.length ? `<ul class="list">${core.map((id) => item(id)).join("")}</ul>` : ""}
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
