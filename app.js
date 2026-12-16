@@ -6,7 +6,7 @@ const money = (v) => { const a = Math.abs(v), s = v < 0 ? "−" : ""; if (a >= 1
 const num = (v) => Math.round(v).toLocaleString("en-US");
 const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
 const px = (v) => (!v ? "$0" : v < 0.01 ? "$" + (+v.toPrecision(2)).toString() : "$" + v.toFixed(2));
-const PAL = ["#cfb87c", "#86692a", "#e8dbb4", "#3f6e8c", "#a6432b", "#6b7a45", "#6c3f6e", "#8a96a1", "#c97b5a", "#2f5d5d", "#b3a37a", "#94526b"];
+const PAL = ["#467DFF", "#19285C", "#D3F565", "#303A3E", "#EA342A", "#354214", "#450A10", "#A9B0B2", "#f08a83", "#5b6468", "#9DB8FF", "#7d8a3a"];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 /* Shared scenario links: ?s=<encoded numbers>#tool loads someone else's numbers into the tools. */
@@ -75,8 +75,8 @@ function home() {
 </div>
   <svg class="hills" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L0 62 Q160 30 330 52 Q480 20 640 44 Q820 18 1000 40 L1000 100Z" fill="var(--pine)" opacity=".5"/></svg>
   <svg class="irons" viewBox="280 20 340 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-    <path d="M300 220 L395 52 L430 60 L410 220Z" fill="var(--rock)"/><path d="M395 52 L430 60 L425 80 Z" fill="#c9684c"/>
-    <path d="M390 220 L478 34 L520 44 L500 220Z" fill="var(--rock)" opacity=".92"/><path d="M478 34 L520 44 L514 66 Z" fill="#c9684c"/>
+    <path d="M300 220 L395 52 L430 60 L410 220Z" fill="var(--rock)"/><path d="M395 52 L430 60 L425 80 Z" fill="#f08a83"/>
+    <path d="M390 220 L478 34 L520 44 L500 220Z" fill="var(--rock)" opacity=".92"/><path d="M478 34 L520 44 L514 66 Z" fill="#f08a83"/>
     <path d="M480 220 L560 70 L600 80 L590 220Z" fill="var(--rock)" opacity=".85"/></svg>
   <svg class="ground" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0 20 Q250 4 500 16 Q750 4 1000 14 L1000 40Z" fill="var(--pine)"/></svg></section>
   <div class="narrow intro"><p class="htag">${ed("C.tagline", C.tagline)}</p>
@@ -253,17 +253,17 @@ function ownG(state) {
   const holders = opt.length ? rest.concat([{ name: "Options granted", cls: "Options", shares: SIM.sum(opt.map((h) => h.shares)) }]) : rest;
   return SIM.ownership({ ...state, holders });
 }
-const FOUNDER_C = ["#2b5f8a", "#b5651d", "#5e8c61", "#7d6b4f"];
+const FOUNDER_C = ["#19285C", "#EA342A", "#354214", "#303A3E"];
 function colorFor(name, i) {
   const n = String(name), fi = ST.founders.findIndex((f) => f.name === n);
   if (fi >= 0) return FOUNDER_C[fi % FOUNDER_C.length];
-  if (/^(Option pool|Unallocated pool|Available for grant)$/.test(n)) return "#d9d4c7";
+  if (/^(Option pool|Unallocated pool|Available for grant)$/.test(n)) return "#d6d8d6";
   const gi = (ST.grants || []).findIndex((g) => g.name === n);
-  if (gi >= 0) return ["#e0b84c", "#b98a24", "#ecd187", "#8f6b1c", "#d4a93f", "#f2e2ad", "#a77d22"][gi % 7];
-  if (/Employees|Options granted|options/i.test(n)) return "#e0b84c";
-  if (/^Founders$/.test(n)) return "#2b5f8a";
-  if (/^Other common$/.test(n)) return "#b8a989";
-  if (/secondary/i.test(n)) return "#d9826b";
+  if (gi >= 0) return ["#D3F565", "#a9cc3c", "#e6fa9e", "#7d8a3a", "#c3e655", "#eefcc4", "#93b52a"][gi % 7];
+  if (/Employees|Options granted|options/i.test(n)) return "#D3F565";
+  if (/^Founders$/.test(n)) return "#19285C";
+  if (/^Other common$/.test(n)) return "#A9B0B2";
+  if (/secondary/i.test(n)) return "#f08a83";
   if (/Series B/i.test(n) || n === ST.B.investor) return "#a23b2a";
   if (/Series A/i.test(n) || n === ST.A.investor) return "#5b4a8b";
   if (/^Seed/i.test(n) || n === ST.Seed.investor) return "#2f7f7a";
@@ -674,7 +674,7 @@ function drawFund() {
   const mx = Math.max(f.gross, +FD.size);
   const bar = (l, v, c) => `<div class="hrow"><span>${l}</span><div class="track"><div style="width:${(v / mx) * 100}%;background:${c}"></div></div><span class="v">${money(v)}</span></div>`;
   document.getElementById("res").innerHTML = `<p class="quiet" style="margin:0">Investors get back</p><div class="big">${f.tvpi.toFixed(2)}×</div><p class="quiet">their money, after fees and carry</p>
-  <div style="margin:18px 0">${bar("Committed", +FD.size, "#cfb87c")}${bar("Paid in fees", f.fees, "#8a96a1")}${bar("Returned to investors", f.net, "#3f6e8c")}${bar("Carry to the GP", f.carry, "#a6432b")}</div>
+  <div style="margin:18px 0">${bar("Committed", +FD.size, "#467DFF")}${bar("Paid in fees", f.fees, "#A9B0B2")}${bar("Returned to investors", f.net, "#303A3E")}${bar("Carry to the GP", f.carry, "#EA342A")}</div>
   <p>Only ${money(f.investable)} of the ${money(+FD.size)} goes into companies. To give investors their money back, those companies have to return ${(FD.size / f.investable).toFixed(2)}× what was put in.</p>`;
 }
 
@@ -683,7 +683,7 @@ function drawFund() {
 // A guest's photo if we have one (photo: a file in photos/ or a URL the guest sent), otherwise their initials.
 function guestPic(g, i) {
   const ini = g.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  const circle = `<span class="gpic" style="background:${["#86692a", "#3f6e8c", "#a6432b", "#6b7a45", "#6c3f6e", "#2f5d5d", "#94526b", "#5a6470"][i % 8]}" aria-hidden="true">${esc(ini)}</span>`;
+  const circle = `<span class="gpic" style="background:${["#19285C", "#303A3E", "#EA342A", "#354214", "#450A10", "#5b6468", "#7d8a3a", "#5b6468"][i % 8]}" aria-hidden="true">${esc(ini)}</span>`;
   // If the photo can't load (moved, or blocked here), fall back to the initials.
   if (g.photo) return `<span class="gpicw"><img class="gpic" src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.parentNode.innerHTML=this.parentNode.dataset.fb" ></span>`.replace('class="gpicw"', `class="gpicw" data-fb="${esc(circle)}"`);
   return circle;
@@ -995,7 +995,7 @@ const VIEWS = { home, schedule, syllabus: syllabusView, people: peopleView, gues
       const names = []; FR.forEach((f) => Object.keys(f.g).forEach((k) => { if (!names.includes(k)) names.push(k); }));
       const order = ["Abigail", "Bernard", "Charlie", "Employees’ options", "Unallocated pool", "Angels (SAFEs)", "Seed lead", "Series A lead", "Series B lead"];
       names.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
-      const pal = { Abigail: "#cfb87c", Bernard: "#86692a", Charlie: "#b3a37a", "Employees’ options": "#6b7a45", "Unallocated pool": "#cfd6c0", "Angels (SAFEs)": "#c97b5a", "Seed lead": "#3f6e8c", "Series A lead": "#6c3f6e", "Series B lead": "#a6432b" };
+      const pal = { Abigail: "#467DFF", Bernard: "#19285C", Charlie: "#9DB8FF", "Employees’ options": "#354214", "Unallocated pool": "#d6d9d6", "Angels (SAFEs)": "#f08a83", "Seed lead": "#303A3E", "Series A lead": "#450A10", "Series B lead": "#EA342A" };
       COL = {}; names.forEach((n, k) => (COL[n] = colorFor(n, k)));
       document.getElementById("mvbar").innerHTML = names.map((n) => `<div class="mvseg" data-n="${esc(n)}" style="width:0;background:${COL[n]};color:${inkOn(COL[n])}" title="${esc(n)}"><span></span></div>`).join("");
       document.getElementById("mvrows").innerHTML = names.map((n) => `<div class="mvrow" data-n="${esc(n)}"><i style="background:${COL[n]}"></i><span>${esc(n)}</span><b>0%</b></div>`).join("");

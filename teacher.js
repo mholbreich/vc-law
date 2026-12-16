@@ -1,7 +1,7 @@
 /* Teacher's notes. Shown only after the teacher password is entered (a light gate; the text is readable in the site's code). */
 (function () {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const C = ["#2b5f8a", "#d9d4c7", "#b5651d", "#5e8c61"];
+  const C = ["#19285C", "#d6d8d6", "#EA342A", "#354214"];
   // pie: { t: title, s: [[label, pct], ...], src: source text, url }
   const PRES = [];
   const show = (html) => { PRES.push(html); return `<button type="button" class="tshow" data-show="${PRES.length - 1}">Show to class</button>`; };
@@ -10,7 +10,7 @@
     const stops = p.s.map(([, v], i) => { const from = a; a += v; return `${C[i % C.length]} ${from}% ${a}%`; }).join(",");
     return `<figure class="tpie"><div class="tpd" style="background:conic-gradient(${stops})"></div><figcaption><b>${esc(p.t)}</b>${p.s.map(([l, v], i) => `<span><i style="background:${C[i % C.length]}"></i>${esc(l)}: ${v}%</span>`).join("")}<small>Source: ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a>` : esc(p.src)}</small></figcaption></figure>`;
   };
-  const BC = ["#2b5f8a", "#5e8c61", "#b5651d", "#7d6b4f"];
+  const BC = ["#19285C", "#354214", "#EA342A", "#303A3E"];
   const bars = (g) => `<figure class="tbars"><b>${esc(g.t)}</b>${g.rows.map(([l, v]) => `<div class="tbr"><span class="tbl">${esc(l)}</span><span class="tbt">${v.map((x, i) => `<i style="width:${x}%;background:${BC[i % 4]}">${x}%</i>`).join("")}</span></div>`).join("")}<small>Share of the grant that vests in years 1, 2, 3 and 4.${g.src ? " " + esc(g.src) : ""}</small></figure>`;
   const block = (b) => `<div class="tblk"><h3>${esc(b.h)}</h3>${(b.p || []).map((x) => `<p>${x}</p>`).join("")}${b.ask ? `<p class="task"><b>Ask the room.</b> ${b.ask} ${show(`<h2>${esc(b.h)}</h2><p>${b.ask}</p>`)}</p>` : ""}${b.bars ? b.bars.map((g) => `${bars(g)}${show(`<h2>${esc(b.h)}</h2>${bars(g)}`)}`).join("") : ""}${b.pies ? `<div class="tpies">${b.pies.map((x) => `<div>${pie(x)}${show(`<h2>${esc(x.t)}</h2>${pie(x)}`)}</div>`).join("")}</div>${show(`<h2>${esc(b.h)}</h2><div class="tpies">${b.pies.map(pie).join("")}</div>`).replace("Show to class", "Show all charts")}` : ""}</div>`;
 
