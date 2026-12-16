@@ -703,12 +703,28 @@ function guestPic(g, i) {
 }
 const gdTabs = (on) => `<div class="seg" role="tablist" aria-label="Guests and dinners">${[["guests", "Guests"], ["dinners", "Dinners"]].map(([k, l]) => `<a role="tab" aria-selected="${k === on}" class="${k === on ? "on" : ""}" href="#${k}">${l}</a>`).join("")}</div>`;
 function guestsView() {
-  return `<div class="narrow">${gdTabs("guests")}<h1>Guests</h1>
+  const cls = (g) => { const m = /Class (\d+)/.exec(g.when || ""); return m ? +m[1] : 99; };
+  const order = window.GUESTS.map((g, gi) => [g, gi]).sort((x, y) => cls(x[0]) - cls(y[0]) || x[1] - y[1]);
+  const ini = (g) => g.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const day = (g) => { const m = /(Mon|Tues|Wednes|Thurs|Fri)day, ([A-Z][a-z]{2} \d+)/.exec(g.when || ""); return m ? m[0] : ""; };
+  const card = ([g, gi], k) => {
+    const n = cls(g), fb = `<span class="gcini">${esc(ini(g))}</span>`;
+    const pic = g.photo ? `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">` : fb;
+    return `<article class="gcard c${(k % 4) + 1}">
+    <div class="gcmain"><div class="gcpic">${pic}</div>
+      <h2 class="gcname">${ed("G." + gi + ".name", g.name)}${g.maybe ? ` <span class="gcmaybe">maybe</span>` : ""}</h2>
+      <hr>
+      <div class="gcfoot"><div>${g.org ? `<b>${ed("G." + gi + ".org", g.org)}</b>` : ""}<span class="gcwhen">${day(g) ? `${esc(day(g))}, 6 pm · dinner 7:30` : "Date to come"}</span></div></div>
+      <p class="gcbio">${ed("G." + gi + ".bio", g.bio)}</p>${g.with ? `<p class="gcbio">Same session as ${esc(g.with)}.</p>` : ""}${g.li ? `<a class="gcli" href="${esc(g.li)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
+    </div>
+    <div class="gcband" aria-hidden="true"><span class="gcpill">${n < 99 ? "Guest" : "Invited"}</span><span class="gcnum">${n < 99 ? n : "?"}</span></div>
+  </article>`;
+  };
+  return `<div class="narrow gwide">${gdTabs("guests")}<h1>Guests</h1>
   <p class="sub">The people joining us for The Lived Experience of Venture Capital.</p>
   <div class="gdcall"><p><b>Every guest stays for dinner.</b> Small dinners of about six students, right after class.</p><a class="btn" href="#dinners">Pick your dinners →</a></div>
-  <p class="quiet">Nobody is confirmed yet. Dates will be posted once they are.</p>
-  <ul class="list guests">${window.GUESTS.map((g, gi) => `<li class="grow">${guestPic(g, gi)}<div><div class="gname">${ed("G." + gi + ".name", g.name)}${g.maybe ? ` <span class="sugg">maybe</span>` : ""}${g.org ? `<span class="gorg">${ed("G." + gi + ".org", g.org)}</span>` : ""}${g.when ? `<span class="gorg">${esc(g.when)}</span>` : ""}</div>
-    <p>${ed("G." + gi + ".bio", g.bio)}</p>${g.with ? `<p class="quiet">Same session as ${esc(g.with)}.</p>` : ""}${g.li ? `<a class="li" href="${esc(g.li)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div></li>`).join("")}</ul></div>`;
+  <p class="quiet">Confirmed guests come first, in class order. The number on each card is the class. More dates are posted as guests confirm.</p>
+  <div class="gcards">${order.map(card).join("")}</div></div>`;
 }
 
 /* ---------- Dinners: tap to rank ----------
