@@ -217,7 +217,8 @@ function toolLocked(k) {
   return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, a week before the class that uses them. ${esc(TOOLNAME[k])} opens on ${esc(toolOpenDay(k))}, a week before Class ${w.n}.</p>
   <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens ${esc(toolOpenDay(t))}, a week before Class ${x.n}`}</span></li>`; }).join("")}</ul></div>`;
 }
-const tabs = (on) => `<div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
+const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
+const tabs = (on) => `<section class="thero gcard c${(TOOLS.findIndex(([k]) => k === on) % 4) + 1}"><p class="thlab">Tools</p><h1>${esc((TOOLS.find(([k]) => k === on) || [, "Tools"])[1])}</h1><p class="thblurb">${esc(TOOLBLURB[on] || "")}</p><div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div></section>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
 const GRANT_STAGES = ["Incorporation", "Pre-seed", "Seed", "Series A", "Series B"];
 // Options granted at a stage come out of the unallocated pool and are held by named employees.
@@ -333,7 +334,7 @@ function capRows(stage) {
 }
 function captable() {
   setTimeout(drawCarta);
-  return `<h1>Tools</h1>${tabs("captable")}
+  return `${tabs("captable")}
   <p class="sub">Mostly Human AI’s cap table, holder by holder. The rounds come from the <a href="#dilution">Dilution</a> tab: change a number there and this updates.</p>
   <div id="carta"></div>`;
 }
@@ -427,7 +428,7 @@ function dilution() {
     c.addEventListener("change", (e) => { if (e.target.tagName === "SELECT") { save(); drawDil(); } });
     paintDil();
   });
-  return `<h1>Tools</h1>${tabs("dilution")}
+  return `${tabs("dilution")}
   <p class="sub">Walk Mostly Human AI through each stage, from incorporation to a Series B. Change any number and every later stage updates.</p>
   <div id="dil"></div>
   <details><summary>How the numbers are calculated</summary><p>The pre-seed SAFEs follow the YC post-money form and convert at the Seed round into Seed Preferred. Each SAFE owns its amount divided by its cap, measured against every share, option and converting SAFE, but not the new pool added in the round. A SAFE with a discount converts at the cap price or the discounted Seed price, whichever is lower.</p><p>In each priced round, the new option pool is counted in the pre-money, so it dilutes the existing holders, not the new investor. That is why the effective pre-money is lower than the headline number. The Series B secondary moves existing shares to the buyer and does not change the share count.</p></details>`;
@@ -491,7 +492,7 @@ function waterfallView() {
     drawWF(); flowInit();
   });
   const holders = computeCap(ST).last.holders.map((h) => h.name).concat("Employees (granted options)");
-  return `<h1>Tools</h1>${tabs("waterfall")}
+  return `${tabs("waterfall")}
   <p class="sub">Pick a sale price and see who gets paid. This uses the rounds from the Dilution tab.</p>
   <div class="tool"><form class="ctl" id="ctl" onsubmit="return false">
     <fieldset><legend>The sale</legend><label class="f w">Sale price<input type="range" id="exs" min="0" max="1000" step="1" value="${exitToSlider(ST.wf.exit)}" aria-label="Sale price"></label>${inp("wf.exit", ST.wf.exit, "M", "Sale price")}${inp("wf.debt", ST.wf.debt, "M", "Debt repaid")}${inp("wf.fees", ST.wf.fees, "%", "Deal fees")}${inp("wf.poolGranted", ST.wf.poolGranted, "%", "Options granted")}
@@ -546,7 +547,7 @@ function drawWF() {
 /* ---------- Term sheets ---------- */
 let TSEL = store.get("vcl-tsel", "a");
 function termsheets() {
-  let seed; try { seed = computeCap(ST).seed; } catch (e) { return `<h1>Tools</h1>${tabs("termsheets")}${BAD}`; }
+  let seed; try { seed = computeCap(ST).seed; } catch (e) { return `${tabs("termsheets")}${BAD}`; }
   const base = { holders: seed.holders, pool: seed.pool };
   const exits = [40e6, 120e6, 400e6];
   const isF = (n) => ST.founders.some((f) => f.name === n);
@@ -569,7 +570,7 @@ function termsheets() {
     document.getElementById("tsw").addEventListener("click", (e) => { const b = e.target.closest("[data-ts]"); if (b) { TSEL = b.dataset.ts; store.set("vcl-tsel", TSEL); route(); } });
   });
   const row = (label, f, vals) => `<tr><th scope="row">${label}</th>${calc.map((x, i) => `<td class="n"${vals && best(vals, i) ? ' style="font-weight:700"' : ""}>${f(x)}</td>`).join("")}</tr>`;
-  return `<h1>Tools</h1>${tabs("termsheets")}
+  return `${tabs("termsheets")}
   <p class="sub">Three Series A offers for Mostly Human AI. The highest price isn’t always the best deal once you count the option pool and the preference.</p>
   <div id="tsw"><div class="seg" role="tablist" aria-label="Offer">${TS.map((t) => `<button type="button" role="tab" aria-selected="${t === c.t}" class="${t === c.t ? "on" : ""}" data-ts="${esc(t.id)}">${esc(short(t))}</button>`).join("")}</div>
   <div class="tool"><div><h2 style="margin-top:0">${esc(c.t.name.replace(/^[^:]*:\s*/, "").replace(/^./, (m) => m.toUpperCase()))}</h2>
@@ -632,7 +633,7 @@ function tax() {
   if (TXTAB === "exercise") body = `<div class="tool"><div class="ctl"><p class="quiet" style="margin:0 0 8px">Exercising takes cash twice: the strike price, and any tax due when you exercise. When you exercise changes both, and the tax on the sale.</p>
     <fieldset><legend>The options</legend><label class="f w">Type<select id="i-xIso"><option value="1" ${TX.xIso ? "selected" : ""}>ISO</option><option value="0" ${TX.xIso ? "" : "selected"}>NSO</option></select></label>${inp("oN", TX.oN, "n", "Options")}${inp("oStrike", TX.oStrike, "n", "Strike price ($)")}${inp("oFmvGrant", TX.oFmvGrant, "n", "409A value at grant ($)")}${inp("oFmvEx", TX.oFmvEx, "n", "409A value today ($)")}${inp("oSale", TX.oSale, "n", "Price in a sale ($)", "w")}</fieldset>
     <fieldset><legend>Rates</legend>${inp("oOrd", TX.oOrd, "%", "Income tax rate")}${inp("oCap", TX.oCap, "%", "Capital gains rate")}${inp("oAmt", TX.oAmt, "%", "AMT rate", "w")}</fieldset>${nav}</div><div class="res" id="xres"></div></div>`;
-  return `<h1>Tools</h1>${tabs("tax")}
+  return `${tabs("tax")}
   <p class="sub">The federal tax questions founders and employees ask most: QSBS on a sale, the 83(b) election, and how stock options are taxed.</p>
   <div id="txw"><div class="seg" role="tablist" aria-label="Tax topic">${TXTABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === TXTAB}" class="${k === TXTAB ? "on" : ""}" data-tx="${k}">${l}</button>`).join("")}</div>
   <form id="txc" onsubmit="return false">${body}</form>${TXTAB === "options" || TXTAB === "exercise" ? AMT_HELP : ""}</div>
@@ -683,7 +684,7 @@ const FD_DEFAULT = { size: 100e6, feeRate: 0.02, feeYears: 10, carry: 0.2, gross
 let FD = store.get("vcl-fund-v1", Object.assign({}, FD_DEFAULT));
 function fundView() {
   setTimeout(() => { const c = document.getElementById("ctl"); bind(c, FD, () => { store.set("vcl-fund-v1", FD); drawFund(); }); drawFund(); });
-  return `<h1>Tools</h1>${tabs("fund")}
+  return `${tabs("fund")}
   <p class="sub">How fees and carry turn a fund’s gross returns into what its investors actually get back.</p>
   <div class="tool"><form class="ctl" id="ctl" onsubmit="return false"><fieldset><legend>The fund</legend>${inp("size", FD.size, "M", "Fund size", "w")}${inp("feeRate", FD.feeRate, "%", "Yearly fee")}${inp("feeYears", FD.feeYears, "n", "Years of fees")}${inp("carry", FD.carry, "%", "Carry")}${inp("grossMoic", FD.grossMoic, "n", "Gross multiple")}</fieldset></form><div class="res" id="res"></div></div>
   <p class="quiet">Kept simple: flat fees on commitments, no recycling, no hurdle, and carry only after investors get all their money back.</p>`;
@@ -1013,7 +1014,7 @@ const VIEWS = { home, schedule, syllabus: syllabusView, people: peopleView, gues
       });
       show(0, true);
     });
-    return `<h1>Tools</h1>${tabs("movie")}
+    return `${tabs("movie")}
     <p class="sub">Watch who owns Mostly Human AI change, round by round. It uses the numbers from the Cap table and Dilution tabs, so change them there and come back.</p>
     <div id="mv" class="movie">
       <div class="mvhead"><button type="button" id="mvplay" class="mvplay">▶ Play</button><div class="mvsteps" id="mvsteps"></div></div>
@@ -1149,7 +1150,7 @@ function safex() {
         <p>Marcus’s discount means he pays ${pct(1 - SX.mDisc, 0)} of the Seed price. So his ${money(SX.mInv)} buys as many shares as ${money(worth)} would buy for the Seed investor. Without the discount he’d get ${pct(noDiscF, 2)}.</p></div>
     </div>`;
   }
-  return `<h1>Tools</h1>${tabs("safex")}
+  return `${tabs("safex")}
   <p class="sub">The two ways a SAFE turns into shares, as two pies. Ruth’s SAFE converts at its cap. Marcus’s converts at a discount to the Seed price. Change the numbers to see the slices move.</p>
   <div id="sx"><form class="ctl" onsubmit="return false" style="margin-bottom:18px"><fieldset><legend>Ruth: cap</legend>${fld("rInv", "M", "Invested")}${fld("rCap", "M", "Post-money cap")}</fieldset>
   <fieldset><legend>Marcus: discount</legend>${fld("mInv", "M", "Invested")}${fld("mDisc", "%", "Discount")}</fieldset>
