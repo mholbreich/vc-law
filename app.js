@@ -761,7 +761,7 @@ function drawDinners() {
   const when = (d) => d.date ? new Date(d.date.replace(/^\w+,\s*/, "") + ", 2027").getTime() || 9e15 : 9e15;
   h += `<div class="dncards">${DS.list.slice().sort((a, b) => when(a) - when(b)).map((d) => {
     const k = DS.picks.indexOf(d.guest), hot = DS.counts[d.guest] || 0;
-    return `<button type="button" class="dncard ${k >= 0 ? "on" : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
+    return `<button type="button" class="dncard ${k >= 0 ? "on r" + (((k) % 4) + 1) : ""} ${DS.last === d.guest ? (k >= 0 ? "pop" : "unpop") : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
       ${k >= 0 ? `<span class="dnrank">${k + 1}</span>` : ""}${gp(d.guest)}
       <span class="dnd">${esc(d.date ? d.date + ", " + C.dinnerTime : "Date to come")}</span><span class="dnt">Dinner with ${esc(d.guest)}</span><span class="dnorg">${esc(org(d.guest))}</span>${info(d.guest).blurb ? `<span class="dnb">${esc(info(d.guest).blurb)}</span>` : ""}<span class="dnm">${esc(d.seats + " seats")}</span>
       ${hot ? `<span class="dnm">${hot} picked this first</span>` : ""}</button>`; }).join("")}</div>`;
@@ -777,7 +777,7 @@ function drawDinners() {
   el.querySelectorAll(".dncard").forEach((b) => b.addEventListener("click", () => {
     const g = b.dataset.g, k = DS.picks.indexOf(g);
     if (k >= 0) DS.picks.splice(k, 1); else if (DS.picks.length < DMAX) DS.picks.push(g);
-    DS.sent = null; dnSave(); drawDinners();
+    DS.last = g; DS.sent = null; dnSave(); drawDinners(); DS.last = null;
   }));
   const nm = document.getElementById("dnname"), em = document.getElementById("dnemail");
   nm.addEventListener("input", () => { DS.name = nm.value; dnSave(); });

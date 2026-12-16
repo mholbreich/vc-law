@@ -390,6 +390,31 @@ footer{border-top:0}
 .tw:hover,.tw:focus-visible{background:#3a464b;color:#EFEFEC}
 .tw:hover .go{text-decoration:underline;text-underline-offset:4px}
 .tnext{align-self:center;padding-left:6px}
+/* Dinner picks: each rank takes a color pair; the picked card pops and the rank is stamped on */
+.dncard{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .2s ease,box-shadow .2s ease;overflow:hidden;isolation:isolate}
+.dncard.on{box-shadow:none}
+.dncard.on.r1{--acc:var(--red);--acc-ink:var(--wax)}
+.dncard.on.r2{--acc:var(--hl);--acc-ink:var(--olive)}
+.dncard.on.r3{--acc:var(--blue);--acc-ink:var(--sig)}
+.dncard.on.r4{--acc:var(--carbon);--acc-ink:#EFEFEC}
+.dncard.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.dncard.on.pop{background:var(--bg)}
+.dncard.on .dnorg,.dncard.on .dnd,.dncard.on .dnm,.dncard.on .dnb{color:inherit!important;opacity:.85}
+.dncard.on.r1 .dnrank{background:var(--wax)!important;color:var(--red)!important}
+.dncard.on.r2 .dnrank{background:var(--olive)!important;color:var(--hl)!important}
+.dncard.on.r3 .dnrank{background:var(--sig)!important;color:#9DB8FF!important}
+.dncard.on.r4 .dnrank{background:var(--hl)!important;color:var(--olive)!important}
+.dnrank{width:40px!important;height:40px!important;font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:600}
+.dncard.on .dnpics .gpic{box-shadow:0 0 0 3px currentColor}
+.dncard.pop{animation:dnPop .5s cubic-bezier(.2,1.6,.4,1) both}
+.dncard.pop::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--acc);animation:dnFill .45s ease-out both;clip-path:circle(0 at 50% 50%)}
+.dncard.pop .dnrank{animation:dnStamp .55s cubic-bezier(.2,1.7,.4,1) .08s both}
+.dncard.unpop{animation:dnUnpop .35s ease both}
+@keyframes dnPop{0%{transform:scale(.94)}55%{transform:scale(1.04) rotate(-.6deg)}100%{transform:none}}
+@keyframes dnFill{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(150% at 50% 30%)}}
+@keyframes dnStamp{0%{transform:scale(2.4) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(6deg);opacity:1}100%{transform:none}}
+@keyframes dnUnpop{0%{transform:scale(.97)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.dncard.pop,.dncard.pop .dnrank,.dncard.unpop,.dncard.pop::before{animation:none}}
 </style>
 </head>
 <body>
@@ -399,17 +424,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216n"></script>
-<script src="sim.js?v=1216n"></script>
-<script src="assign.js?v=1216n"></script>
-<script src="inbox.js?v=1216n"></script>
-<script src="inbox-more.js?v=1216n"></script>
-<script src="people.js?v=1216n"></script>
-<script src="avatars.js?v=1216n"></script>
-<script src="glossary.js?v=1216n"></script>
-<script src="teacher-hypos.js?v=1216n" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216n" onerror="this.remove()"></script>
-<script src="story.js?v=1216n"></script>
-<script src="app.js?v=1216n"></script>
+<script src="data.js?v=1216o"></script>
+<script src="sim.js?v=1216o"></script>
+<script src="assign.js?v=1216o"></script>
+<script src="inbox.js?v=1216o"></script>
+<script src="inbox-more.js?v=1216o"></script>
+<script src="people.js?v=1216o"></script>
+<script src="avatars.js?v=1216o"></script>
+<script src="glossary.js?v=1216o"></script>
+<script src="teacher-hypos.js?v=1216o" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216o" onerror="this.remove()"></script>
+<script src="story.js?v=1216o"></script>
+<script src="app.js?v=1216o"></script>
 </body>
 </html>
