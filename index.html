@@ -393,13 +393,16 @@ footer{border-top:0}
 /* Dinner picks: each rank takes a color pair; the picked card pops and the rank is stamped on */
 .dncard{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .2s ease,box-shadow .2s ease;overflow:hidden;isolation:isolate}
 .dncard.on{box-shadow:none}
-.dncard.on.r1{--acc:var(--red);--acc-ink:var(--wax)}
+.dncard.on.r1{--acc:var(--red);--acc-ink:#10110F}
 .dncard.on.r2{--acc:var(--hl);--acc-ink:var(--olive)}
-.dncard.on.r3{--acc:var(--blue);--acc-ink:var(--sig)}
+.dncard.on.r3{--acc:var(--blue);--acc-ink:#10110F}
 .dncard.on.r4{--acc:var(--carbon);--acc-ink:#EFEFEC}
 .dncard.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .dncard.on.pop{background:var(--bg)}
-.dncard.on .dnorg,.dncard.on .dnd,.dncard.on .dnm,.dncard.on .dnb{color:inherit!important;opacity:.85}
+.dncard.on .dnorg,.dncard.on .dnd,.dncard.on .dnm,.dncard.on .dnb,.dncard.on .dnt{color:inherit!important;opacity:1}
+.dncard.on .dnt{font-weight:700}
+.dncard.pop>*{animation:dnText .45s ease both}
+@keyframes dnText{0%,40%{opacity:0}100%{opacity:1}}
 .dncard.on.r1 .dnrank{background:var(--wax)!important;color:var(--red)!important}
 .dncard.on.r2 .dnrank{background:var(--olive)!important;color:var(--hl)!important}
 .dncard.on.r3 .dnrank{background:var(--sig)!important;color:#9DB8FF!important}
@@ -424,17 +427,17 @@ footer{border-top:0}
 </div></header>
 <main id="main"></main>
 <footer><a href="#syllabus">Syllabus, grading and policies</a> · Office hours by appointment: <a href="mailto:matthew.holbreich@colorado.edu">matthew.holbreich@colorado.edu</a><br>Colorado Law · Spring 2027. The company in this course is fictional, and the numbers in the case and tools are examples for class. <a class="tdoor" href="#teacher">Teacher</a></footer>
-<script src="data.js?v=1216o"></script>
-<script src="sim.js?v=1216o"></script>
-<script src="assign.js?v=1216o"></script>
-<script src="inbox.js?v=1216o"></script>
-<script src="inbox-more.js?v=1216o"></script>
-<script src="people.js?v=1216o"></script>
-<script src="avatars.js?v=1216o"></script>
-<script src="glossary.js?v=1216o"></script>
-<script src="teacher-hypos.js?v=1216o" onerror="this.remove()"></script>
-<script src="teacher.js?v=1216o" onerror="this.remove()"></script>
-<script src="story.js?v=1216o"></script>
-<script src="app.js?v=1216o"></script>
+<script src="data.js?v=1216p"></script>
+<script src="sim.js?v=1216p"></script>
+<script src="assign.js?v=1216p"></script>
+<script src="inbox.js?v=1216p"></script>
+<script src="inbox-more.js?v=1216p"></script>
+<script src="people.js?v=1216p"></script>
+<script src="avatars.js?v=1216p"></script>
+<script src="glossary.js?v=1216p"></script>
+<script src="teacher-hypos.js?v=1216p" onerror="this.remove()"></script>
+<script src="teacher.js?v=1216p" onerror="this.remove()"></script>
+<script src="story.js?v=1216p"></script>
+<script src="app.js?v=1216p"></script>
 </body>
 </html>
