@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The power law · Class 1 · Venture Capital Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Same brand as the course site: Paper White ground, Ink Black type, serif headlines, GCVC-style color pairs. */
+:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#4d575b;--line:#d3d6d4;--card:#fff;
+  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#C9CFD1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1600px;height:900px;background:var(--paper);border-radius:22px;padding:44px 64px 30px;display:none;flex-direction:column;transform-origin:center}
+.slide.on{display:flex}
+.kick{display:flex;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:52px;max-width:30ch}
+.lede{font-size:23px;line-height:1.38;color:var(--carbon);margin:12px 0 0;max-width:64ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:44px;margin-top:24px;min-height:0}
+.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:24px 30px 20px;display:flex;flex-direction:column;min-height:0}
+.ct{font-size:20px;font-weight:700;margin:0 0 2px}.cs{font-size:16px;color:var(--mute);margin:0 0 10px}
+.disc{border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.disc .lab{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.disc ol{margin:0;padding-left:1.15em;font-size:22px;line-height:1.36;display:flex;flex-direction:column;gap:12px}
+.disc .note{margin-top:auto;font-size:17px;line-height:1.4;opacity:.9}
+.p1{background:var(--wax);color:#F2C3BE}.p1 .lab{color:var(--red)}
+.p2{background:var(--olive);color:#E2EDC2}.p2 .lab{color:var(--lime)}
+.p3{background:var(--sig);color:#CCD8F7}.p3 .lab{color:#9DB9FF}
+.p4{background:var(--carbon);color:#C9CFD1}.p4 .lab{color:var(--paper)}
+.src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
+.src a{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.pg{font-size:15px;color:var(--mute);white-space:nowrap}
+/* Paired share bars: share of the group v. share of the result */
+.prs{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.pr .pl{font-size:18px;font-weight:600;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:4px 0}
+.pb>span{font-size:16px;color:var(--mute);text-align:right}
+.bar{display:flex;height:34px;gap:2px}
+.bar i{display:flex;align-items:center;font-style:normal;font-size:17px;font-weight:700;padding:0 10px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
+.bar i.f{background:var(--blue);color:#fff}.bar i.h{background:var(--red);color:#fff}.bar i.r{background:var(--rest);justify-content:flex-end}
+.bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
+.bar .ol{align-self:center;font-size:17px;font-weight:700;margin-left:10px;white-space:nowrap}
+/* Columns */
+.cols{flex:1 1 0;display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--carbon);padding-top:30px;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.col .v{font-size:17px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
+.col .stk{display:flex;flex-direction:column;gap:2px;min-height:4px}
+.col .stk b{display:block;border-radius:4px 4px 0 0;background:var(--blue)}
+.col .stk b+b{border-radius:0}
+.col .stk b.r{background:var(--rest)}.col .stk b.h{background:var(--red)}
+.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:16px;color:var(--mute);line-height:1.25}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
+.stat{display:flex;gap:40px;margin:4px 0 12px}.stat div{font-size:17px;color:var(--mute);max-width:15em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:46px;color:var(--ink);line-height:1.05}
+.callout{background:var(--paper);border-left:5px solid var(--red);padding:10px 14px;font-size:18px;line-height:1.38;border-radius:0 8px 8px 0;margin-top:12px}
+[data-step]{transition:opacity .35s}
+.hide{opacity:0;pointer-events:none}
+/* Title slide */
+.title{background:var(--blue);color:var(--sig);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
+.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
+.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
+.title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
+/* Tooltip, controls, gate */
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
+#nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
+#nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
+#gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
+@media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
+  .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+</style>
+</head>
+<body>
+<div id="tbar">Teacher view. Students can open these slides after class on Thursday, January 14.</div>
+<div id="gate"><div><h1>These slides open after class</h1><p>The Class 1 slides appear here after class on Thursday, January 14, 2027.</p><p><a href="../#week-1">Back to Class 1</a></p></div></div>
+<div id="deck"></div>
+<div id="tip" role="tooltip"></div>
+<div id="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+<script>
+/* ---------- Data. Every figure is from the source cited on its slide. ---------- */
+const S = {
+  nvca: ["PitchBook-NVCA Venture Monitor, Q3 2026", "https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf"],
+  cb: ["Crunchbase News, global funding H1 2026", "https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/"],
+  hb: ["a16z, “The Babe Ruth Effect,” on Horsley Bridge funds since 1985", "https://a16z.com/performance-data-and-the-babe-ruth-effect-in-venture-capital/"],
+  corr: ["Correlation Ventures, “Venture Capital: We’re Still Not Normal”", "https://medium.com/correlation-ventures/venture-capital-were-still-not-normal-9d07d354db88"],
+  pbd2: ["PitchBook, Q2 2026 Defense Tech Report", "https://pitchbook.com/news/reports/q2-2026-defense-tech-report-go-big-or-go-early-in-the-sectors-barbell-market"],
+  fort: ["Fortune, Nov. 21, 2026, citing PitchBook", "https://fortune.com/2026/11/21/defense-tech-bubble-yolo-tourist-investors-2021/"],
+  cbd: ["Crunchbase News, June 2, 2026, defense tech funding", "https://news.crunchbase.com/defense-tech/startup-venture-funding-all-time-record-ai-anduril/"],
+  hjks: ["Harris, Jenkinson, Kaplan & Stucke, “Has Persistence Persisted in Private Equity?” (NBER w28109)", "https://nber.org/papers/w28109"],
+  cbr: ["Chicago Booth Review summary", "https://www.chicagobooth.edu/review/in-private-equity-does-past-predict-future"],
+  fool: ["The Motley Fool, Magnificent Seven share of the S&P 500 (Dec. 2026, Stock Analysis data)", "https://www.fool.com/research/magnificent-seven-sp-500/"],
+  kauff: ["Kauffman Foundation, “We Have Met the Enemy… and He Is Us” (2012)", "https://www.kauffman.org/reports/we-have-met-the-enemy-and-he-is-us/"]
+};
+
+/* Paired bars. rows: {l: label, a: [groupLabel, focusShare, focusText, restText], b: [resultLabel, share, text, restText], h: true for red} */
+function pairs(rows) {
+  const bar = (pct, ft, rt, h, tip) => {
+    const small = pct < 9;
+    if (small) return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"} out" style="flex:0 0 ${Math.max(pct, .5)}%"></i><i class="r rs" style="flex:1">${ft}</i></div>`;
+    return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"}" style="flex:0 0 ${pct}%">${ft}</i>${pct < 99.5 ? `<i class="r" style="flex:1">${rt || ""}</i>` : ""}</div>`;
+  };
+  return `<div class="prs">${rows.map((r) => `<div class="pr"${r.step ? ` data-step="${r.step}"` : ""}><div class="pl">${r.l}</div>
+    <div class="pb"><span>${r.a[0]}</span>${bar(r.a[1], r.a[2], r.a[3], r.h, r.a[4] || "")}</div>
+    <div class="pb"><span>${r.b[0]}</span>${bar(r.b[1], r.b[2], r.b[3], r.h, r.b[4] || "")}</div></div>`).join("")}</div>`;
+}
+/* Columns. d: [{x, v, parts:[[value, cls, tip]], lab}] */
+function cols(d, max, fmt) {
+  return `<div class="cols">${d.map((c) => `<div class="col"${c.step ? ` data-step="${c.step}"` : ""} data-tip="${c.tip || ""}"><div class="v">${c.lab || fmt(c.v)}</div><div class="stk" style="height:${(c.v / max) * 86}%">${(c.parts || [[c.v, c.cls || ""]]).map(([v, cls]) => `<b class="${cls || ""}" style="flex:${v} 1 0"></b>`).join("")}</div></div>`).join("")}</div><div class="xl">${d.map((c) => `<span${c.step ? ` data-step="${c.step}"` : ""}>${c.x}</span>`).join("")}</div>`;
+}
+const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
+const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note">${note}</p>` : ""}</aside>`;
+const B = "#467DFF", RED = "#EA342A", REST = "#C9CFD1";
+
+const SLIDES = [
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>The power law</h1><p class="lede">Almost a law of nature. A few outcomes pay for everything, in deals, companies, funds and exits.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
+
+  { k: "From 80/20 to the power law", h: "You already know 80/20. Venture is far steeper.",
+    lede: "Click to build: the familiar Pareto rule first, then venture deals, then where 2026’s money went.",
+    chart: `<p class="ct">A small share of the group, a large share of the result</p><p class="cs">Blue is “the few.” Red marks a single company or firm. Gray is everyone else.</p>` + pairs([
+      { l: "The Pareto principle (a rule of thumb)", a: ["Share of causes", 20, "Top 20%", "The other 80%", "Rule of thumb: 20% of causes"], b: ["Share of results", 80, "80% of results", "20%", "Rule of thumb: 80% of results"] },
+      { step: 1, l: "Venture deals: Horsley Bridge funds since 1985", a: ["Share of deals", 6, "~6% of investments", "", "About 6% of investments (4.5% of dollars invested)"], b: ["Share of returns", 60, "~60% of all returns", "~40%", "Produced about 60% of total returns"] },
+      { step: 2, h: 1, l: "Venture capital in H1 2026: two companies", a: ["Share of companies", 0.04, "2 of 5,000+ funded companies", "", "OpenAI and Anthropic, out of more than 5,000 startups funded in Q2 alone"], b: ["Share of dollars", 43, "43%: $217B of $510B", "Every other startup: 57%", "OpenAI and Anthropic raised $217B of $510B in global H1 2026 funding"] }
+    ]),
+    disc: ["p3", ["Where have you seen 80/20 in your own life or work?", "If returns were 80/20, how would you build a portfolio? What changes at 6/60?", "Is the bottom row the same phenomenon as the middle row, or something different?"], "Pareto’s 80/20 is itself a power law. Venture sits much further out on the same curve."],
+    src: src("hb", "cb") },
+
+  { k: "Deals", h: "Most deals lose. One can return the whole fund.",
+    lede: "More than a third of invested dollars come back below cost. So each fund needs an outlier, and the smaller its stake, the bigger the outlier must be.",
+    chart: `<div class="stat" style="margin-bottom:22px"><div><b>~37%</b>of invested dollars returned less than 1x</div><div><b>&lt;4%</b>of invested dollars returned 10x or more</div><div><b>~70x</b>average home run in the great funds</div></div>
+      <p class="ct">Exit value one company needs to return a $100M fund by itself</p><p class="cs">Illustrative math: $100M ÷ the fund’s ownership at exit</p>` + cols([
+      { x: "20% owned", v: 500, tip: "$100M ÷ 20% = $500M exit" }, { x: "10% owned", v: 1000, tip: "$100M ÷ 10% = $1B exit" },
+      { x: "5% owned", v: 2000, tip: "$100M ÷ 5% = $2B exit" }, { x: "2% owned", v: 5000, cls: "h", tip: "$100M ÷ 2% = $5B exit" }
+    ], 5000, (v) => v >= 1000 ? "$" + (v / 1000) + "B" : "$" + v + "M") + `<p class="callout">2026’s real version: SpaceX agreed to buy Cursor for $60B. A 1% stake at that price is $600M, six times a $100M fund.</p>`,
+    disc: ["p1", ["As counsel to the fund, which terms protect against the 37%? Which help capture the outlier?", "Why do VCs fight so hard over pro rata rights and dilution?", "Who loses when a VC needs a $5B outcome and the founder would happily sell for $300M?"]],
+    src: src("corr", "hb", "cb") },
+
+  { k: "Companies", h: "A few companies take most of the money.",
+    lede: "The same shape shows up in every cut of 2026’s venture market. Click to add each one.",
+    chart: `<p class="ct">Venture investment in 2026: share of the group v. share of the dollars</p>` + pairs([
+      { l: "Mega deals: U.S. rounds of $100M or more, Q3", a: ["Share of deals", 5, "~5% of deals", "", "About 5% of Q3 deal count"], b: ["Share of dollars", 75, "75% of dollars", "25%", "75% of Q3 deal value"] },
+      { step: 1, l: "AI: U.S. companies, 2026 through Q3", a: ["Share of deals", 45, "~45% of deals", "", "About 44% to 46% of deal count each quarter"], b: ["Share of dollars", 82.7, "82.7%: $426.7B", "", "$426.7B of $515.8B in U.S. deal value"] },
+      { step: 2, h: 1, l: "Defense tech: Anduril’s $5B Series H, Q2", a: ["Share of deals", 0.4, "1 of 249 deals", "", "One round out of 249 defense tech deals in Q2"], b: ["Share of dollars", 30, "~30% of $16.4B", "The other 248 deals: ~70%", "$5B of $16.4B in Q2 defense tech deal value"] }
+    ]) + `<p class="callout">Defense tech then hit a record $37.9B in Q3. Top 10 U.S. deals took a record 68% of all venture dollars through Q3.</p>`,
+    disc: ["p2", ["Is a $65B private round (Anthropic, Q2) still “venture capital”? Who writes those checks, and what rights do they get?", "What happens to a non-AI, non-defense startup trying to raise in this market?", "A defense startup may have one customer: the government. How does that change the risk?"]],
+    src: src("nvca", "pbd2", "fort") },
+
+  { k: "Funds", h: "Fund money concentrates, and winners keep winning.",
+    lede: "U.S. venture funds raised $108.5B through Q3 2026. The average fund was $165.4M; the median was $10M.",
+    chart: `<p class="ct">U.S. venture fundraising, 2026 through Q3</p><p class="cs">$108.5B across 699 funds</p>` + pairs([
+      { l: "Funds of $500M or more", a: ["Share of funds", 6, "6% of funds", "", "6% of funds closed"], b: ["Share of dollars", 78.1, "78.1% of dollars", "", "78.1% of capital raised"] },
+      { step: 1, h: 1, l: "One firm: Andreessen Horowitz", a: ["Share of firms", 0.2, "1 firm", "", "One firm"], b: ["Share of dollars", 22, "$23.8B, 22%", "Every other firm: 78%", "$23.8B of $108.5B"] }
+    ]) + `<div class="stat" style="margin-top:18px" data-step="2"><div><b>48%</b>chance a venture firm’s next fund is top quartile when its last one was</div><div><b>25%</b>what pure chance would give</div><div><b>15%</b>chance after a bottom-quartile fund</div></div>`,
+    disc: ["p3", ["Why would an LP give a16z a share of $23.8B rather than back a first-time fund?", "Why does venture show persistence when public stock pickers don’t: skill, brand, or access to the best deals?", "When the GP has the leverage, what happens to the LPA?"]],
+    src: src("nvca", "hjks") },
+
+  { k: "Exits and beyond", h: "Exits, and even the S&P 500, follow the same law.",
+    lede: "One IPO was about three-quarters of 2026’s record U.S. venture exit value. Seven companies are a third of the stock market.",
+    chart: `<p class="ct">Share of the group v. share of the value</p>` + pairs([
+      { h: 1, l: "SpaceX’s listing in U.S. venture exits, 2026 through Q3", a: ["Share of exits", 0.2, "1 company", "", "One company"], b: ["Share of value", 74, "~$1.7T of $2.29T, ~74%", "All other exits", "About $1.7T of $2,291.1B in U.S. venture exit value"] },
+      { step: 1, h: 1, l: "Cursor’s $60B sale to SpaceX, Q3 exits", a: ["Share of exits", 0.2, "1 company", "", "One acquisition"], b: ["Share of value", 53.1, "53.1% of Q3 exit value", "All others: $53B", "$60B of about $113B in Q3 exit value"] },
+      { step: 2, l: "The Magnificent Seven in the S&P 500, Dec. 2026", a: ["Share of companies", 1.4, "7 of 500 companies (1.4%)", "", "7 of about 500 companies"], b: ["Share of value", 32.6, "32.6% of index value", "The other ~493: 67.4%", "32.6% of S&P 500 market cap"] }
+    ]),
+    disc: ["p4", ["Was 2026 a good year for venture? For the LPs that didn’t own SpaceX?", "The power law explains the documents: pro rata, liquidation preferences, anti-dilution, allocation fights. Pick one. Whose interest does it serve?", "If it is a law of nature, can anyone beat it, or only position for it?"]],
+    src: src("nvca", "fool") }
+];
+
+/* ---------- Render ---------- */
+const deck = document.getElementById("deck");
+deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  `<section class="slide"><p class="kick"><span>Class 1 · The power law · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede">${s.lede}</p>
+   <div class="body"><div class="chart">${s.chart}</div>${disc(...s.disc)}</div>
+   <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
+const els = [...deck.querySelectorAll(".slide")];
+const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
+let cur = 0, step = 0;
+function show() {
+  els.forEach((el, i) => el.classList.toggle("on", i === cur));
+  els[cur].querySelectorAll("[data-step]").forEach((x) => x.classList.toggle("hide", +x.dataset.step > step));
+  history.replaceState(null, "", "#" + (cur + 1) + (step ? "." + step : ""));
+  fit();
+}
+function go(d) {
+  if (d > 0) { if (step < steps(els[cur])) step++; else if (cur < els.length - 1) { cur++; step = 0; } }
+  else { if (step > 0) step--; else if (cur > 0) { cur--; step = steps(els[cur]); } }
+  show();
+}
+function fit() { const s = Math.min(innerWidth / 1640, innerHeight / 940); els.forEach((el) => (el.style.transform = `scale(${s})`)); }
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === "Home") { cur = 0; step = 0; show(); } else if (e.key === "End") { cur = els.length - 1; step = steps(els[cur]); show(); }
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+});
+deck.addEventListener("click", (e) => { if (e.target.closest("a")) return; go(e.clientX < innerWidth / 4 ? -1 : 1); });
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+const tip = document.getElementById("tip");
+deck.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); const s = t && t.dataset.tip; if (!s || t.classList.contains("hide")) { tip.style.display = "none"; return; } tip.textContent = s; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+deck.addEventListener("mouseleave", () => (tip.style.display = "none"));
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/); if (m) { cur = Math.min(+m[1] - 1, els.length - 1); step = Math.min(+(m[2] || 0), steps(els[cur])); }
+
+/* ---------- Release gate: teacher always; students after class ends. A light gate, like the rest of the site. ---------- */
+const RELEASE = new Date("2027-01-14T19:00:00-07:00");
+const TEACHER = "839bfa11a1c2e7421c2d477afc9d2c644ed72c8d377620802d6600a40b1350b5";
+let isT = false; try { isT = localStorage.getItem("vcl-teacher") === TEACHER; } catch (e) {}
+if (isT && new Date() < RELEASE) document.getElementById("tbar").style.display = "block";
+if (!isT && new Date() < RELEASE) { document.getElementById("gate").style.display = "flex"; deck.remove(); document.getElementById("nav").remove(); }
+else show();
+</script>
+</body>
+</html>
