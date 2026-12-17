@@ -119,7 +119,10 @@ function syllabusView() {
   <p>Other university policies: CU Boulder required syllabus statements, ${esc(C.policiesLink)}.</p></div>`;
 }
 /* Class slide decks. Teacher sees them any time; students see them after that class ends. A light gate: the files are public in the repo. */
-const DECKS = { 1: [{ t: "The power law", f: "slides/class-1-power-law.html", d: "Six slides: from 80/20 to the power law in deals, companies, funds, exits and the S&P 500, with 2026 data." }] };
+const DECKS = {
+  1: [{ t: "The power law", f: "slides/class-1-power-law.html", d: "Six slides: from 80/20 to the power law in deals, companies, funds, exits and the S&P 500, with 2026 data." }],
+  2: [{ t: "Founder stock basics", f: "slides/class-2-founder-stock.html", d: "Six slides: what founders pay, vesting and the cliff, transfer limits and the 83(b), acceleration, and the custom terms founders ask for." }]
+};
 const deckOpen = (w) => !!(window.teacherOn && window.teacherOn()) || new Date() >= new Date(w.date + ", 2027 19:00");
 const deckTiles = (w) => (DECKS[w.n] || []).filter(() => deckOpen(w)).map((d) => `<a class="tw" href="${d.f}" target="_blank" rel="noopener"><span class="quiet">Slides${new Date() < new Date(w.date + ", 2027 19:00") ? " · Only you can see this until class ends" : ""}</span><b>${esc(d.t)}</b><span class="quiet">${esc(d.d)}</span><span class="go">Open the slides →</span></a>`).join("");
 function weekView(n) {
