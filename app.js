@@ -51,16 +51,20 @@ function schedReads(w) {
   const law = rs.filter(([, r]) => /authority|rule|Delaware|statute/i.test(r.kind || "")), rest = rs.filter((x) => !law.includes(x));
   return `<details class="srd"><summary><span>Readings · ${rest.length}</span>${law.length ? `<span>The law · ${law.length}</span>` : ""}</summary><div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div></details>`;
 }
+/* Confirmed guests for a class (from GUESTS[].when), shown as name, title and bio link; otherwise TBD. */
+const classGuests = (w) => (window.GUESTS || []).filter((g) => { const m = /Class (\d+)/.exec(g.when || ""); return m && +m[1] === w.n; });
+const guestLine = (w, plain) => { const gs = classGuests(w); if (!gs.length) return "TBD";
+  return gs.map((g) => plain ? `${esc(g.name)}, ${esc(g.title || g.org || "")}` : `<b>${esc(g.name)}</b>${g.title || g.org ? `, ${esc(g.title || g.org)}` : ""}${g.li ? ` <a class="gbio" href="${esc(g.li)}" target="_blank" rel="noopener">Bio ↗</a>` : ""}`).join(plain ? "; " : "<br>"); };
 function schedRow(w, glance) {
   const i = WEEKS.indexOf(w);
-  if (glance) return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a><p class="quiet">Guest: ${esc(w.guest)}</p></div></li>`;
+  if (glance) return `<li><div class="dt">${esc(w.date)}<small>Class ${w.n}</small></div><div><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a><p class="quiet">Guest: ${guestLine(w, true)}</p></div></li>`;
   const [mon, day] = String(w.date).split(" ");
   const mc = { Jan: 1, Feb: 2, Mar: 3, Apr: 4 }[mon] || 4;
-  const faces = w.guestName ? window.GUESTS.filter((g) => g.photo && w.guestName.includes(g.name)).map((g) => `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.remove()">`).join("") : "";
+  const faces = classGuests(w).filter((g) => g.photo).length ? classGuests(w).filter((g) => g.photo).map((g) => `<img src="${esc(g.photo)}" alt="" loading="lazy" onerror="this.remove()">`).join("") : "";
   return `<li class="sc gcard c${mc}"><a class="scdate" href="#week-${w.n}"><span class="scmon">${esc(mon)}</span><span class="scday">${esc(day)}</span><span class="scn">Class ${w.n}</span></a>
   <div class="scbody"><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + i + ".dateNote", w.dateNote)}</p>` : ""}
     <p class="scp"><span class="sck">Practice</span>${ed("W." + i + ".focus", w.focus)}</p>
-    <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + i + ".guest", w.guest)}${!w.guestName && w.proposedGuests ? ` <span class="quiet">(proposed: ${esc(w.proposedGuests)})</span>` : ""}</span></p>
+    <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${guestLine(w)}</span></p>
     ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${schedReads(w)}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
@@ -101,7 +105,7 @@ function syllabusView() {
   const rows = WEEKS.map((w) => {
     const rd = w.readings.filter((id) => R[id] && R[id].status !== "suggested").map((id) => esc(R[id].t));
     const lw = w.readings.filter((id) => R[id] && R[id].status === "suggested" && /authority|rule|Delaware/i.test(R[id].kind || "")).map((id) => esc(R[id].t));
-    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${w.guestName ? esc(w.guestName) + ". " : ""}${esc(w.guest)}</span><br>Before class: ${esc(w.prep)}${w.n === 1 ? `<br>In class: a short values survey on the course site (pick five values, then cut to three), which we review together.` : ""}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
+    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${guestLine(w, true)}</span><br>Before class: ${esc(w.prep)}${w.n === 1 ? `<br>In class: a short values survey on the course site (pick five values, then cut to three), which we review together.` : ""}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
   });
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<tr><td></td><td>Mar 18</td><td>Spring break, no class</td></tr>`);
   return `<div class="narrow syl"><p class="noprint">${pdfLink()}</p><h1>Venture Capital Law</h1>
@@ -128,7 +132,7 @@ function weekView(n) {
   return `<div class="narrow wk"><p class="quiet"><a href="#schedule">Schedule</a> · Class ${w.n} · Thursday, ${esc(w.date)}, ${esc(C.classTime)}</p>
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
-  <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${w.guestName ? `<b>${esc(w.guestName)}</b>. ` : ""}${ed("W." + WEEKS.indexOf(w) + ".guest", w.guest)}.${w.guestName ? "" : w.proposedGuests ? ` Proposed: ${esc(w.proposedGuests)}.` : " Guest to be announced."}</p></div></div>
+  <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${guestLine(w)}</p></div></div>
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
   ${n === 1 ? `<a class="tw" href="#values"><span class="quiet">In class</span><b>The values survey</b><span class="quiet">Pick five values, then cut to three. We look at the whole class’s answers together.</span></a>` : ""}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
