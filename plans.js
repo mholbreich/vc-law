@@ -131,16 +131,17 @@ window.PLANS = {
       [55, "Guest: M&A partner", "Ask what gets fought over in the last week before signing."],
       [10, "Close and next week", "Next week: liquidity. Read chapter 11. The Cap table movie tool opens."],
     ] },
-  12: { rows: [
+  12: { note: "Megan and Jamie speak from 6:00 to 7:00, so the first half runs longer. Dinner is at 7:30.",
+    rows: [
       [5, "Open", "An employee wants to sell shares before an IPO. Should the company let them?"],
       [10, "The case: “Who got paid”", "Recap the chapter."],
       [15, "Secondaries and tender offers", "Transfer restrictions, ROFR, the tender offer rules. Cap table tool: “Charlie’s secondary in the Series B.”"],
       [10, "The whole story in one picture", "Play the Cap table movie from incorporation to the Series B."],
       [10, "The IPO, briefly", "Registration rights, the S-1, lockups."],
-      [20, "Hypotheticals", "Eli and the marketplace; tender or secondary; registration rights at the IPO."],
+      [30, "Hypotheticals", "Eli and the marketplace; tender or secondary; registration rights at the IPO."],
       [10, "Break", ""],
-      [55, "Guest: capital markets or secondaries lawyer", "Ask how the secondary market has changed, and who it helps."],
-      [15, "Close and next week", "Next week: the ideas behind venture. Each student comes with one thinker and one deal term their idea explains."],
+      [55, "Guests: Megan Baier and Jamie Anderson", "Megan is co-CEO and chair of Wilson Sonsini and has led many IPOs; Jamie is chief legal officer of Midi Health. Ask Megan how IPOs and secondaries have changed; ask Jamie what a company GC handles that outside counsel doesn’t see. Off the record."],
+      [5, "Close and next week", "Next week: the ideas behind venture. Each student comes with one thinker and one deal term their idea explains."],
     ] },
   13: { note: "This is the student-led class. Assign thinkers two weeks ahead so groups can prepare.",
     rows: [
