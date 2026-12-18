@@ -1287,7 +1287,7 @@ function glossaryView() {
 const ALIAS = { readings: "library", documents: "library", exercises: "case" };
 const SECTION = { values: "schedule", "values-results": "schedule", dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", tax: "tools", fund: "tools" };
 function route() {
-  let h = (location.hash || "#home").slice(1); h = ALIAS[h] || h;
+  let h = (location.hash || (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) ? "#teacher" : "#home")).slice(1); h = ALIAS[h] || h;
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);
   const key = wk || ib ? "schedule" : VIEWS[h] ? h : "home";
   if (key !== "dinners") stopDinners();

@@ -105,7 +105,10 @@
 
   const hypo = (h, i) => `<details class="thy"><summary><b>${i + 1}. ${esc(h.t)}</b></summary><p>${h.f}</p><p class="task"><b>Ask.</b> ${h.q}</p><p><b>Draw out.</b> ${h.a}</p>${show(`<h2>${esc(h.t)}</h2><p>${h.f}</p><p class="pq">${h.q}</p>`)}</details>`;
   const HASH = "839bfa11a1c2e7421c2d477afc9d2c644ed72c8d377620802d6600a40b1350b5";
-  const ok = () => { try { return localStorage.getItem("vcl-teacher") === HASH; } catch (e) { return false; } };
+  // Matthew's private Claude copy (anywhere but the public GitHub site) opens without the password.
+  const PRIVATE = /^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname);
+  window.teacherPrivate = PRIVATE;
+  const ok = () => { if (PRIVATE) return true; try { return localStorage.getItem("vcl-teacher") === HASH; } catch (e) { return false; } };
   window.teacherUnlock = async function (pw) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw.trim()));
     const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -119,9 +122,10 @@
   window.teacherPage = function () {
     if (!ok()) return `<div class="narrow"><h1>Teacher</h1><p>Teacher’s notes for each class. Enter the password.</p>${form}</div>`;
     const W = window.WEEKS || [];
-    return `<div class="narrow"><h1>Teacher’s notes</h1><p class="quiet">Every class in one place. The same notes also appear at the top of each class page while you’re signed in. <a href="#" onclick="teacherLock();return false">Lock</a></p>
-    <p class="tjump">${W.map((w) => `<a href="#tn-${w.n}">${w.n}</a>`).join(" ")}</p>
-    ${W.map((w) => `<div id="tn-${w.n}" class="tclass"><h2><a href="#week-${w.n}">Class ${w.n} · ${esc(w.date)}</a>: ${esc(w.title)}</h2>${window.teacherNotes(w.n) || `<p class="quiet">No notes yet.</p>`}</div>`).join("")}</div>`;
+    const SL = window.SLIDES || {}, PL = window.PLANS || {};
+    return `<div class="narrow gwide"><h1>Teaching materials</h1><p class="sub">Every class: the timed plan, slides, notes and hypotheticals. Pick a class.${PRIVATE ? "" : ` <a href="#" onclick="teacherLock();return false">Lock</a>`}</p>
+    <div class="tgrid">${W.map((w) => `<a class="tcl" href="#teacher" onclick="document.getElementById('tn-${w.n}').scrollIntoView({behavior:'smooth'});return false"><span class="tcd">${esc(w.date)}</span><span class="tcn">Class ${w.n}</span><b>${esc(w.title)}</b><span class="tch">${PL[w.n] ? `<i>Plan</i>` : ""}${(SL[w.n] || []).length ? `<i class="s">Slides</i>` : ""}${(window.INBOX || {})[w.n] ? `<i>Inbox</i>` : ""}</span></a>`).join("")}</div>
+    ${W.map((w) => `<div id="tn-${w.n}" class="tclass"><h2><a href="#week-${w.n}">Class ${w.n} · ${esc(w.date)}</a>: ${esc(w.title)}</h2>${(SL[w.n] || []).length || (window.INBOX || {})[w.n] ? `<p class="tlinks">${(SL[w.n] || []).map(([t, u]) => `<a class="btn" href="${esc(u)}">Slides: ${esc(t)} →</a>`).join("")}${(window.INBOX || {})[w.n] ? `<a class="ghost" href="#inbox-${w.n}">Practice inbox and model answers</a>` : ""}<a class="ghost" href="#teacher" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ All classes</a></p>` : ""}${window.teacherNotes(w.n) || `<p class="quiet">No notes yet.</p>`}</div>`).join("")}</div>`;
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-show]");
@@ -138,7 +142,7 @@
   const closeP = () => { const d = document.querySelector(".tpres"); if (!d) return; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); d.remove(); };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeP(); });
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) { const d = document.querySelector(".tpres"); if (d) d.remove(); } });
-  if (ok()) { const nav = document.getElementById("nav"); if (nav) nav.insertAdjacentHTML("beforeend", `<a href="#teacher" data-s="teacher">Teacher</a>`); }
+  if (ok()) { const nav = document.getElementById("nav"); if (nav) nav.insertAdjacentHTML(PRIVATE ? "afterbegin" : "beforeend", `<a href="#teacher" data-s="teacher">${PRIVATE ? "Teaching" : "Teacher"}</a>`); }
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, "0")}`; };
   const runShow = (pl) => { let at = 16 * 60 + 30; const total = pl.rows.reduce((a, r) => a + r[0], 0);
     return `<div class="trun"><h3>Run of show <span>4:30 to ${clock(16 * 60 + 30 + total)} pm · ${total} minutes</span></h3><ol>${pl.rows.map(([m, what, how]) => { const s = at; at += m;

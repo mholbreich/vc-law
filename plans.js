@@ -163,3 +163,9 @@ window.PLANS = {
       [20, "Wrap the course", "Back to the Class 1 values results. Has anything changed? What each student takes away, in one sentence. Course evaluations and the final."],
     ] },
 };
+
+/* Slide decks, by class. Files live in slides/. */
+window.SLIDES = {
+  1: [["The power law", "slides/class-1-power-law.html"]],
+  2: [["Founder stock basics", "slides/class-2-founder-stock.html"]],
+};
