@@ -985,15 +985,20 @@ function inboxView(n) {
     const el = document.getElementById("ibx"); if (!el) { clearInterval(INBOX_TIMER); return; }
     const got = arrived(), na = nextAt();
     if (S.open && !got.some((m) => m.id === S.open)) S.open = "";
-    const list = got.slice().reverse().map((m) => `<button type="button" class="ibm ${m.id === S.open ? "on" : ""} ${S.sent[m.id] ? "done" : ""}" data-open="${m.id}">${window.avatarSvg ? window.avatarSvg(m.from, 36) : ""}<span class="ibmt"><b>${esc(m.from)}</b><span>${esc(m.subject)}</span><small>${S.sent[m.id] ? "Replied" : "New"}</small></span></button>`).join("");
+    const clk = (m) => { if (!S.start) return ""; const d = new Date(S.start + m.at * 60000); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
+    const prev = (m) => esc(m.body.replace(/^(Hi|Hey|Hello|Diane|Dear)[^\n]*\n+/i, "").replace(/\s+/g, " ").slice(0, 80)) + "…";
+    S.read = S.read || {};
+    const list = got.slice().reverse().map((m) => `<button type="button" class="ibm ${m.id === S.open ? "on" : ""} ${S.sent[m.id] ? "done" : ""} ${S.read[m.id] ? "" : "unread"}" data-open="${m.id}">${window.avatarSvg ? window.avatarSvg(m.from, 36) : ""}<span class="ibmt"><span class="ibmr"><b>${esc(m.from)}</b><small>${S.sent[m.id] ? "↩ " : ""}${clk(m)}</small></span><span class="ibms">${esc(m.subject)}</span><span class="ibmp">${prev(m)}</span></span></button>`).join("");
+    const unread = got.filter((m) => !S.read[m.id]).length, nsent = Object.keys(S.sent).length;
     let status = "";
     if (!S.start && !S.all) status = `<p>Press Start when your instructor says go. Emails will arrive over the next ${Math.max(...box.mail.map((m) => m.at))} minutes or so.</p><p><button type="button" id="ibstart">Start</button></p>`;
     else if (na !== null) { const sec = Math.max(0, Math.round((na - elapsed()) * 60)); status = `<p class="quiet">Next email in ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</p>`; }
     const m = got.find((x) => x.id === S.open);
+    if (m && !S.read[m.id]) { S.read[m.id] = 1; save2(); }
     let pane = `<p class="quiet">${got.length ? "Pick an email on the left." : "No email yet."}</p>`;
     if (m) {
       const r = S.sent[m.id];
-      pane = `<div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.subject)}</b><span>From ${esc(m.from)}, ${esc(m.role)}</span></div></div><div class="ibbody">${para(m.body)}</div>`;
+      pane = `<h2 class="ibsubj">${esc(m.subject)}</h2><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.from)}</b><span>${esc(m.role)} · To: You · ${clk(m)}</span></div>${!r ? `<button type="button" class="ghost ibreply" onclick="document.getElementById('ibtext').focus()">↩ Reply</button>` : ""}</div><div class="ibbody">${para(m.body)}</div>`;
       if (!r) pane += `<label class="f w">Your reply<textarea id="ibtext" rows="9" placeholder="Write your reply as you would send it.">${esc(S.draft && S.draft[m.id] || "")}</textarea></label><p><button type="button" id="ibsend">Send</button></p>`;
       else pane += `<div class="ibsent"><span class="quiet">You replied</span>${para(r.text)}</div>
         <div class="ibcheck"><b>Check your reply</b><ul>${(window.CHECK || []).concat(box.skill ? [box.skill] : []).map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>
@@ -1001,7 +1006,8 @@ function inboxView(n) {
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
     }
-    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="inbox"><div class="iblist"></div><div class="ibpane">${pane}</div></div>`;
+    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="mail"><div class="mtop"><span class="mapp">Hart &amp; Lowell Mail</span><span class="msearch">Search mail</span><span class="mme">${window.avatarSvg ? window.avatarSvg("You", 28) : "You"}</span></div><div class="inbox"><nav class="mfold"><span class="mnew">New message</span><span class="on">Inbox <i class="mun"></i></span><span>Sent <i class="msn"></i></span><span>Drafts</span><span>Archive</span></nav><div class="iblist"></div><div class="ibpane">${pane}</div></div></div>`;
+    const mu = el.querySelector(".mun"), ms = el.querySelector(".msn"); if (mu) mu.textContent = unread || ""; if (ms) ms.textContent = nsent || "";
     el.querySelector(".ibstatus").innerHTML = status;
     el.querySelector(".iblist").innerHTML = list || '<p class="quiet">Inbox empty.</p>';
   }
@@ -1024,7 +1030,8 @@ function inboxView(n) {
   });
   return `<div class="wide"><p class="quiet"><a href="#week-${n}">Class ${n}: ${esc(w.title)}</a> · Practice inbox</p>
   <h1>Practice inbox</h1><p class="sub">${esc(box.intro)}</p>
-  <p class="quiet">Practice only. Your replies stay on this device and aren’t sent to anyone. <a href="#people">Who’s who</a> · <button type="button" class="linkish" id="iball">Show all emails now</button> · <button type="button" class="linkish" id="ibreset">Start over</button></p>
+  <div class="ibbar"><button type="button" id="iball">Show all emails now</button><button type="button" class="ghost" id="ibreset">↺ Start over</button><a href="#people">Who’s who</a></div>
+  <p class="quiet">Practice only. Your replies stay on this device and aren’t sent to anyone.</p>
   <div id="ibx"></div>
   ${box.debrief ? `<details class="ibdeb"><summary>Debrief questions (for class discussion)</summary><ol>${box.debrief.map((q) => `<li>${esc(q)}</li>`).join("")}</ol><p class="quiet">Suggested timing: 5 minutes to set up, 20 in the inbox (in pairs), 10 to debrief with two volunteer replies on screen.</p></details>` : ""}</div>`;
 }
