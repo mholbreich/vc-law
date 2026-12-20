@@ -170,8 +170,8 @@ const SLIDES = [
 
   { k: "The client", h: "You represent the company.",
     lede: "Not the founders. Say so on day one.",
-    chart: P([["The company", "Is the client"], ["The founders", "Are its first constituents"], ["Each founder", "May need their own lawyer", 3, true]]),
-    disc: ["p1", ["What are your first three questions?", "Bernard calls you alone. Now what?"]],
+    chart: P([["The company", "Is the client"], ["The founders", "Are its first constituents"], ["Work through the CEO", "One point of contact", 3, true]]),
+    disc: ["p1", ["What are your first three questions?", "A founder calls you alone. Now what?"]],
     src: "" },
 
   { k: "The entity", h: "Form a Delaware C corp.",
@@ -181,9 +181,9 @@ const SLIDES = [
     src: src("cartade", "mondaq") },
 
   { k: "The cap table", h: "Who owns what, on day one.",
-    lede: "Three founders and a pool.",
-    chart: DUO([["4M", "Abigail"], ["4M", "Bernard"], ["1.5M", "Charlie"], ["1M", "the pool", true]], "Authorize more shares than you issue, so there’s room to grow."),
-    disc: ["p3", ["What justifies 4 / 4 / 1.5?", "Why set aside a pool now?"]],
+    lede: "Founders, a pool, and room to grow.",
+    chart: P([["Founders","Common stock, split by agreement"],["The pool","Reserved for future employees"],["Authorized","More than you issue, to leave room",3,true]]),
+    disc: ["p3", ["How should founders split the stock?", "Why set aside a pool now?"]],
     src: src("gund") },
 
   { k: "The board", h: "The board runs the company.",
@@ -194,14 +194,14 @@ const SLIDES = [
 
   { k: "The price", h: "Founders pay almost nothing.",
     lede: "The company is worth almost nothing on day one.",
-    chart: DUO([["$0.0001", "a share"], ["$400", "for 4M shares", true]], "Buy now, while it’s cheap. The price only goes up."),
-    disc: ["p1", ["Why does the price matter so much?", "What if Abigail pays with her code?"]],
+    chart: DUO([["$0.0001", "a typical price a share"], ["$400", "for 4 million shares", true]], "Buy now, while it’s cheap. The price only goes up."),
+    disc: ["p1", ["Why does the price matter so much?", "Can a founder pay with code instead of cash?"]],
     src: src("irc") },
 
   { k: "Vesting", h: "Founders vest too.",
     lede: "Four years, one-year cliff. Unvested shares can be bought back.",
     chart: `${vest()}`,
-    disc: ["p2", ["Why would founders agree to vest?", "What happens if Charlie leaves in month 6?"]],
+    disc: ["p2", ["Why would founders agree to vest?", "A founder leaves in month 6. What do they keep?"]],
     src: src("gund") },
 
   { k: "The 83(b)", h: "File the 83(b). 30 days.",
@@ -219,19 +219,19 @@ const SLIDES = [
   { k: "Acceleration", h: "What happens to vesting in a sale?",
     lede: "Single trigger or double trigger.",
     chart: VS(["Single trigger", "r", ["Vests on the sale", "Buyers dislike it", "Rare"]], ["Double trigger", "b", ["Sale, then fired", "Protects the founder", "Market"]]),
-    disc: ["p1", ["Why does a buyer care?", "What did you tell Abigail?"]],
+    disc: ["p1", ["Why does a buyer care?", "Which should a founder ask for?"]],
     src: "" },
 
   { k: "IP", h: "The company has to own the IP.",
     lede: "Every founder signs it over.",
     chart: P([["Every founder", "Assigns inventions to the company"], ["Before stock issues", "No IP, no stock"], ["Watch for", "Universities and old employers", 3, true]]),
-    disc: ["p2", ["What did Abigail build at CU?", "Why would an investor walk away over this?"]],
+    disc: ["p2", ["A founder built it in a university lab. Now what?", "Why would an investor walk away over this?"]],
     src: "" },
 
   { k: "Keep it standard", h: "Standard terms save fights.",
     lede: "Custom terms cost money later.",
     chart: P([["Milestone vesting", "Who decides when it’s hit?"], ["Online templates", "Hidden traps"], ["Standard terms", "What investors expect", 3, true]]),
-    disc: ["p3", ["Charlie signed a template. What now?", "What’s wrong with milestone vesting?"], "Next: practice inbox."],
+    disc: ["p3", ["A founder signed an online template. Now what?", "What’s wrong with milestone vesting?"], "Next: practice inbox."],
     src: src("carta") }
 ];
 /* ---------- Render ---------- */

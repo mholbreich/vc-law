@@ -19,7 +19,7 @@ window.PLANS = {
     ] },
   2: { note: "55 minutes of teaching, then 25 in the inbox, before Erick arrives at 6:00. Most of the teaching goes to the first cap table and founder stock basics. Tax waits for Class 9 except the 83(b) and a QSBS teaser. IP is just “get it signed.” The three hypotheticals below are spares if a segment runs short.",
     rows: [
-      [5, "Open: who is your client?", ["Cold call: your first three questions?", "You represent the company, not the founders", "Engagement letter, conflict waiver, own advice (slide 2)"]],
+      [5, "Open: who is your client?", ["Cold call: your first three questions?", "You represent the company, not the founders", "Engagement letter; work through the CEO (slide 2)"]],
       [5, "The case: “Paper”", ["What did the founders get wrong before calling you?"]],
       [5, "Where and what: Delaware C corp or LLC", ["Delaware C corp, not Texas, not an LLC (slide 3)", "QSBS teaser: C corps only"]],
       [10, "The first cap table", ["Slide 4, then the Cap table tool", "4M / 4M / 1.5M: what justifies it?", "Pool: 1M reserved, 250K to Dana", "Authorized v. issued", "Slide 5: the board, all three founders"]],
