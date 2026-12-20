@@ -174,7 +174,7 @@ window.PLANS = {
 
 /* Slide decks, by class. Files live in slides/. */
 window.SLIDES = {
-  1: [["The power law", "slides/class-1-power-law.html"]],
+  1: [["How venture works", "slides/class-1-power-law.html"]],
   2: [["Founder stock basics", "slides/class-2-founder-stock.html"]],
   3: [["The SAFE", "slides/class-3-safe.html"]],
 };

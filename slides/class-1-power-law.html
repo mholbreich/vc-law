@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>The power law · Class 1 · Venture Capital Law</title>
+<title>How venture works · Class 1 · Venture Capital Law</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
-/* Same brand as the course site: Paper White ground, Ink Black type, serif headlines, GCVC-style color pairs. */
-:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#4d575b;--line:#d3d6d4;--card:#fff;
-  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#C9CFD1}
+/* Same brand as the course site. Every colored surface uses one brand pair (background / ink):
+   red #EA342A / ink #10110F · lime #D3F565 / olive #354214 · blue #467DFF / ink #10110F · carbon #303A3E / paper #EFEFEC
+   wax #450A10 / red #EA342A · sig navy #19285C / blue #467DFF · olive #354214 / lime #D3F565.
+   Charts: blue = focus, red = the one highlight, copy grey #A9B0B2 = everything else. */
+:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#303A3E;--line:#A9B0B2;--card:#fff;
+  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#A9B0B2}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
 #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
@@ -19,59 +22,76 @@ html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-fa
 .slide.on{display:flex}
 .kick{display:flex;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:52px;max-width:30ch}
-.lede{font-size:23px;line-height:1.38;color:var(--carbon);margin:12px 0 0;max-width:64ch}
-.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:44px;margin-top:24px;min-height:0}
-.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:24px 30px 20px;display:flex;flex-direction:column;min-height:0}
-.ct{font-size:20px;font-weight:700;margin:0 0 2px}.cs{font-size:16px;color:var(--mute);margin:0 0 10px}
-.disc{border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:14px}
-.disc .lab{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.disc ol{margin:0;padding-left:1.15em;font-size:26px;line-height:1.28;display:flex;flex-direction:column;gap:14px}
-.disc .note{margin-top:auto;font-size:18px;line-height:1.4;opacity:.9}
-.p1{background:var(--wax);color:#F2C3BE}.p1 .lab{color:var(--red)}
-.p2{background:var(--olive);color:#E2EDC2}.p2 .lab{color:var(--lime)}
-.p3{background:var(--sig);color:#CCD8F7}.p3 .lab{color:#9DB9FF}
-.p4{background:var(--carbon);color:#C9CFD1}.p4 .lab{color:var(--paper)}
+h2{font-size:56px}
+.lede{font-size:27px;line-height:1.35;color:var(--carbon);margin:12px 0 0;max-width:60ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:40px;margin-top:26px;min-height:0}
+.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:26px 32px 22px;display:flex;flex-direction:column;min-height:0}
+.chart a,.callout a{color:var(--sig);text-decoration-color:var(--blue);text-underline-offset:3px}
+.ct{font-size:23px;font-weight:700;margin:0 0 4px}.cs{font-size:18px;color:var(--mute);margin:0 0 12px}
+.disc{border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.disc .lab{font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:inherit}
+.disc ol{margin:0;padding-left:1.15em;font-size:29px;font-weight:500;line-height:1.28;display:flex;flex-direction:column;gap:24px}
+.disc .note{margin:auto 0 0;font-size:21px;line-height:1.38}
+.disc a{color:inherit}
+.p1{background:var(--wax);color:var(--red)}
+.p2{background:var(--olive);color:var(--lime)}
+.p3{background:var(--sig);color:var(--blue)}
+.p4{background:var(--carbon);color:var(--paper)}
 .src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
 .src a{color:var(--mute)}
 .foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
 .pg{font-size:15px;color:var(--mute);white-space:nowrap}
 /* Paired share bars: share of the group v. share of the result */
-.prs{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
-.pr .pl{font-size:18px;font-weight:600;margin-bottom:4px}
-.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:4px 0}
-.pb>span{font-size:16px;color:var(--mute);text-align:right}
-.bar{display:flex;height:34px;gap:2px}
-.bar i{display:flex;align-items:center;font-style:normal;font-size:17px;font-weight:700;padding:0 10px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
-.bar i.f{background:var(--blue);color:#fff}.bar i.h{background:var(--red);color:#fff}.bar i.r{background:var(--rest);justify-content:flex-end}
+.prs{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}
+.pr .pl{font-size:21px;font-weight:700;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:5px 0}
+.pb>span{font-size:18px;color:var(--mute);text-align:right}
+.bar{display:flex;height:40px;gap:2px}
+.bar i{display:flex;align-items:center;font-style:normal;font-size:19px;font-weight:700;padding:0 12px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
+.bar i.f{background:var(--blue);color:var(--ink)}.bar i.h{background:var(--red);color:var(--ink)}.bar i.r{background:var(--rest);color:var(--ink);justify-content:flex-end}
 .bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
-.bar .ol{align-self:center;font-size:17px;font-weight:700;margin-left:10px;white-space:nowrap}
+.bar .ol{align-self:center;font-size:19px;font-weight:700;margin-left:10px;white-space:nowrap}
 /* Columns */
 .cols{flex:1 1 0;display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--carbon);padding-top:30px;min-height:0}
 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
-.col .v{font-size:17px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
+.col .v{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
 .col .stk{display:flex;flex-direction:column;gap:2px;min-height:4px}
 .col .stk b{display:block;border-radius:4px 4px 0 0;background:var(--blue)}
 .col .stk b+b{border-radius:0}
 .col .stk b.r{background:var(--rest)}.col .stk b.h{background:var(--red)}
-.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:16px;color:var(--mute);line-height:1.25}
-.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:18px;color:var(--mute);line-height:1.25}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:17px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
-.stat{display:flex;gap:40px;margin:4px 0 12px}.stat div{font-size:17px;color:var(--mute);max-width:15em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:46px;color:var(--ink);line-height:1.05}
-.callout{background:var(--paper);border-left:5px solid var(--red);padding:10px 14px;font-size:18px;line-height:1.38;border-radius:0 8px 8px 0;margin-top:12px}
+.stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
+.callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
 [data-step]{transition:opacity .35s}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
+.cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
+.cards>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:6px;color:var(--ink)}
+.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--ink)}
+/* Two labeled columns of cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pill{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.pill.b{background:var(--blue);color:var(--ink)}.pill.r{background:var(--red);color:var(--ink)}
+.vc{background:var(--paper);border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.vc.r{border-left-color:var(--red)}
+.vc b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
+.vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
+.vest text{font:17px "Hanken Grotesk",sans-serif;fill:var(--mute)}.vest .lbl{font-size:18px;font-weight:700;fill:var(--ink)}
+table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
-/* Title slide */
-.title{background:var(--blue);color:var(--sig);justify-content:center}
-.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
-.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
-.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
+/* Title slide: blue / ink */
+.title{background:var(--blue);color:var(--ink);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--ink)}
+.title .lede{color:var(--ink);font-size:34px;max-width:30ch}
+.title .kick{color:var(--ink);position:absolute;top:56px;left:72px;right:72px}
 .title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
 /* Tooltip, controls, gate */
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
 #nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
 #nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
-#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--ink);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
 #gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
 #gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
 @media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
@@ -125,116 +145,227 @@ function cols(d, max, fmt) {
 const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
 const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
-const B = "#467DFF", RED = "#EA342A", REST = "#C9CFD1";
+const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
 
 /* Nasdaq top 20. [name, $T, 1 = venture-backed, 2 = Anthropic] */
 const NQ = [["Apple",4.91,1],["Alphabet",3.47,1],["Nvidia",3.39,1],["Microsoft",3.36,1],["Amazon",2.86,1],["Anthropic",2.12,2],["SpaceX",2.09,1],["Broadcom",1.87,0],["Meta",1.82,1],["Tesla",1.55,1],["Walmart",0.96,0],["Micron",0.91,0],["AMD",0.85,0],["ASML",0.55,0],["Cisco",0.52,1],["Palantir",0.49,1],["Costco",0.46,0],["Palo Alto Networks",0.40,1],["Intel",0.31,1],["Texas Instruments",0.27,0]];
 function nq() {
-  return `<div style="display:grid;grid-template-columns:200px 1fr 70px;gap:2px 12px;align-items:center;font-size:16px">${NQ.map(([n, v, k]) => `<span style="text-align:right">${n}</span><span style="display:block;height:15px;border-radius:3px;width:${(v / 4.91) * 100}%;background:${k === 2 ? RED : k ? B : REST}" data-tip="${n}: about $${v.toFixed(2)}T${k ? ", venture-backed" : ""}"></span><span style="font-variant-numeric:tabular-nums">$${v.toFixed(2)}T</span>`).join("")}</div>`;
+  return `<div style="display:grid;grid-template-columns:210px 1fr 76px;gap:2px 12px;align-items:center;font-size:17px">${NQ.map(([n, v, k]) => `<span style="text-align:right">${n}</span><span style="display:block;height:16px;border-radius:3px;width:${(v / 4.91) * 100}%;background:${k === 2 ? RED : k ? B : REST}" data-tip="${n}: about $${v.toFixed(2)}T${k ? ", venture-backed" : ""}"></span><span style="font-variant-numeric:tabular-nums">$${v.toFixed(2)}T</span>`).join("")}</div>`;
 }
 /* Winner v. runner-up. [title, [winner, $B, text], [runner, $B, text], note] */
 function duel(rows) {
-  return rows.map(([t, w, r, note], i) => `<div${i ? ` data-step="${i}"` : ""} style="margin-bottom:22px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b style="font-size:20px">${t}</b><span style="font-size:16px;color:#5a6366">${note}</span></div>
-    ${[[w, B], [r, REST]].map(([[n, v, txt], c]) => `<div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:4px 0"><span style="text-align:right;font-size:17px">${n}</span><span style="display:flex;align-items:center;gap:10px"><i style="display:block;height:26px;border-radius:4px;background:${c};width:${Math.max((v / w[1]) * 78, 0.4)}%"></i><span style="font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums">${txt}</span></span></div>`).join("")}</div>`).join("");
+  return rows.map(([t, w, r, note], i) => `<div${i ? ` data-step="${i}"` : ""} style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px"><b style="font-size:23px">${t}</b><span style="font-size:19px;font-weight:600;color:var(--carbon)">${note}</span></div>
+    ${[[w, B], [r, REST]].map(([[n, v, txt], c]) => `<div style="display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;margin:5px 0"><span style="text-align:right;font-size:19px">${n}</span><span style="display:flex;align-items:center;gap:10px"><i style="display:block;height:30px;border-radius:4px;background:${c};width:${Math.max((v / w[1]) * 74, 0.4)}%"></i><span style="font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums">${txt}</span></span></div>`).join("")}</div>`).join("");
 }
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>The power law</h1><p class="lede">Almost a law of nature. A few outcomes pay for everything, in deals, companies, funds and exits.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>How venture works</h1><p class="lede">Values, incentives, the ecosystem, and four laws of venture.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
+
+  { k: "Values", h: "Start with what you value.",
+    lede: "Groups of four. Pick five values, then cut to three.",
+    chart: `<div class="cards">
+      <div><b>1. Introduce yourself</b>Name, year, one thing about you.</div>
+      <div><b>2. Pick five</b>From the 30 cards on the site.</div>
+      <div><b>3. Cut to three</b>The hard part.</div>
+      <div class="hot" data-step="1"><b>4. Compare</b>Then see the whole room on the screen.</div></div>
+      <p class="callout" data-step="1">Live: <a href="../index.html#values-results" target="_blank" rel="noopener">the class’s results</a></p>`,
+    disc: ["p2", ["What was hardest to cut?", "Where did your group agree?", "Which values does venture reward? Which does it test?"]] },
+
+  { k: "Life choices", h: "A career is a concentrated, illiquid bet.",
+    lede: "Like a venture investment: big, uncertain, and years to play out.",
+    chart: `<div class="cards">
+      <div><b>Firm or company</b>Advise many, or bet on one.</div>
+      <div><b>Salary or equity</b>Certain now, or maybe much more later.</div>
+      <div><b>Denver or the coasts</b>Life, or the center of the market.</div>
+      <div class="hot" data-step="1"><b>A few choices</b>shape most of a life. A power law, again.</div></div>`,
+    disc: ["p3", ["What are you optimizing for?", "Which choice is hardest to undo?", "What would you tell yourself in five years?"]] },
+
+  { k: "Why venture?", h: "Show me the incentive.",
+    lede: "Munger: “Show me the incentive and I will show you the outcome.”",
+    chart: `<table class="ask"><tr><th>Path</th><th>How you get paid</th><th>How long it takes</th></tr>
+      <tr><td>Venture capital</td><td>2% fees, 20% carry</td><td>Ten years, maybe never</td></tr>
+      <tr data-step="1"><td>Hedge funds</td><td>Fees and annual performance</td><td>Every year</td></tr>
+      <tr data-step="1"><td>Private equity</td><td>Fees and carry, with leverage</td><td>Five to seven years</td></tr>
+      <tr data-step="2"><td>VC lawyer</td><td>Hours, deals, sometimes equity</td><td>Every deal, for years</td></tr></table>`,
+    disc: ["p1", ["Why would anyone wait ten years to get paid?", "What kind of person does each path attract?", "Why be a VC lawyer and not an M&A lawyer?"]] },
+
+  { k: "Incentives", h: "Every player wants something different.",
+    lede: "Every clause in a term sheet protects someone’s incentive.",
+    chart: `<table class="ask"><tr><th>Player</th><th>Wants</th></tr>
+      <tr><td>LPs</td><td>Top-quartile funds, beating public markets</td></tr>
+      <tr><td>GPs</td><td>Fees to live on, carry from outliers</td></tr>
+      <tr data-step="1"><td>Founders</td><td>Capital, control, a huge outcome</td></tr>
+      <tr data-step="1"><td>Employees</td><td>Options worth something, and liquidity</td></tr>
+      <tr data-step="2"><td>Lawyers</td><td>Deals, relationships, clients who grow</td></tr></table>`,
+    disc: ["p4", ["Where do these incentives clash?", "Who usually wins the clash?", "As funds grow, do fees become the business?"]] },
 
   { k: "What is venture capital?", h: "What is venture capital?",
-    lede: "It is two things at once: a kind of business, and a kind of capital that business needs.",
-    chart: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">${[
-      ["The business", B, [
-        ["Built to be large", "The plan is a company worth billions, not a good small business."],
-        ["Not cash flowing at first", "It burns cash for years before it makes money, if it ever does."],
-        ["Heavy R&D up front", "Early money goes into research and product before there is anything to sell."]]],
-      ["The capital", RED, [
-        ["A long illiquid wait", "Investors may wait ten years or more for any return. Funds are built to last that long."],
-        ["No large cash obligations", "Equity, not debt: no interest or repayment due while the company burns cash."],
-        ["So not a bank loan", "A bank needs steady payments and collateral. This business has neither, yet."]]]
-    ].map(([h, c, items]) => `<div><div style="font:700 15px Hanken Grotesk,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${c};margin-bottom:10px">${h}</div>${items.map(([t, d]) => `<div style="background:#F4F5F2;border-left:4px solid ${c};border-radius:10px;padding:14px 18px;margin-bottom:10px"><div style="font:600 23px Newsreader,serif;margin-bottom:4px">${t}</div><div style="font-size:16.5px;line-height:1.4;color:#3d4649">${d}</div></div>`).join("")}</div>`).join("")}</div>
-      <p class="callout" data-step="1">This is changing with AI. Some AI startups reach real revenue within months with small teams. The frontier labs go the other way and spend billions on compute before they earn it back.</p>`,
-    disc: ["p2", ["A restaurant, a SaaS startup, an AI lab: which is a venture business? Which could live on a bank loan?", "If an AI company is cash flowing in year one, does it still need venture capital? Why might it take it anyway?", "What does a ten-year wait mean for the fund’s own investors, the LPs?"]] },
-  { k: "From 80/20 to the power law", h: "You already know 80/20. Venture is far steeper.",
-    lede: "Click to build: the familiar Pareto rule first, then venture deals, then where 2026’s money went.",
-    chart: `<p class="ct">A small share of the group, a large share of the result</p><p class="cs">Blue is “the few.” Red marks a single company or firm. Gray is everyone else.</p>` + pairs([
-      { l: "The Pareto principle (a rule of thumb)", a: ["Share of causes", 20, "Top 20%", "The other 80%", "Rule of thumb: 20% of causes"], b: ["Share of results", 80, "80% of results", "20%", "Rule of thumb: 80% of results"] },
-      { step: 1, l: "Venture deals: Horsley Bridge funds since 1985", a: ["Share of deals", 6, "~6% of investments", "", "About 6% of investments (4.5% of dollars invested)"], b: ["Share of returns", 60, "~60% of all returns", "~40%", "Produced about 60% of total returns"] },
-      { step: 2, h: 1, l: "Venture capital in H1 2026: two companies", a: ["Share of companies", 0.04, "2 of 5,000+ funded companies", "", "OpenAI and Anthropic, out of more than 5,000 startups funded in Q2 alone"], b: ["Share of dollars", 43, "43%: $217B of $510B", "Every other startup: 57%", "OpenAI and Anthropic raised $217B of $510B in global H1 2026 funding"] }
+    lede: "A kind of business, and the kind of money it needs.",
+    chart: `<div class="two">${[
+      ["The business", "b", [
+        ["Built to be large", "Worth billions, not a nice small business."],
+        ["Burns cash first", "Years before profit, if ever."],
+        ["Heavy R&D up front", "Product before anything to sell."]]],
+      ["The capital", "r", [
+        ["A long, illiquid wait", "Ten years or more. Funds last that long."],
+        ["Equity, not debt", "No interest or repayment while it burns cash."],
+        ["Not a bank loan", "No steady payments, no collateral. Yet."]]]
+    ].map(([h, c, items]) => `<div><span class="pill ${c}">${h}</span>${items.map(([t, d]) => `<div class="vc ${c}"><b>${t}</b><span>${d}</span></div>`).join("")}</div>`).join("")}</div>
+      <p class="callout" data-step="1">AI cuts both ways: some startups earn in months, frontier labs spend billions first.</p>`,
+    disc: ["p2", ["Restaurant, SaaS startup, AI lab: which needs venture capital?", "An AI startup has cash flow in year one. Why take VC?", "What does a ten-year wait mean for the LPs?"]] },
+
+  { k: "The ecosystem", h: "Young, social, not corporate.",
+    lede: "Who you deal with every day, and what it’s like.",
+    chart: `<div class="cards">
+      <div><b>Young</b>A young industry. It attracts young people.</div>
+      <div><b>Informal</b>Generally cool. Not a corporate culture.</div>
+      <div><b>Social</b>A give-first community: givers, not takers.</div>
+      <div data-step="1"><b>Some egos</b>Founders with a chip on their shoulder.</div>
+      <div data-step="1"><b>Pattern matching</b>Fast decisions, and blind spots.</div>
+      <div class="hot" data-step="2"><b>A quiet status game</b>Brand-name funds, the hot deal.</div></div>`,
+    disc: ["p2", ["Who are the players you’d talk to all day?", "Why does a young, social world run on reputation?", "What does pattern matching get wrong?"]] },
+
+  { k: "Independent thinking", h: "Venture prizes independent thought. And it herds.",
+    lede: "Returns come from being right when the consensus is wrong.",
+    chart: `<div class="cards">
+      <div style="grid-column:1/-1"><b>Thiel’s question</b>“What important truth do very few people agree with you on?”</div>
+      <div data-step="1"><b>Contrarian and right</b>If everyone agrees, the price is already high.</div>
+      <div class="hot" data-step="2"><b>And yet, herds</b>Everyone chases the same sector. Today: AI.</div></div>`,
+    disc: ["p3", ["What do you believe that most people don’t?", "If everyone prizes independence, why does venture herd?", "When is following the herd the right call?"]] },
+
+  { k: "Four laws of venture", h: "Four laws of venture.",
+    lede: "My rules for doing well in this world, as an investor or a lawyer.",
+    chart: `<div class="cards">
+      <div><b>1. The power law</b>A few outcomes pay for everything.</div>
+      <div data-step="1"><b>2. Access</b>Through brand and community.</div>
+      <div data-step="2"><b>3. Be interesting</b>Read, think, care about something.</div>
+      <div class="hot" data-step="3"><b>4. Give first</b>Connections, time, advice. Ask for nothing.</div></div>`,
+    disc: ["p1", ["Which law surprises you?", "Which one can you start on this week?", "How do the last three earn you the first?"]] },
+
+  { k: "Law 1: power law · From 80/20 to the power law", h: "You know 80/20. Venture is far steeper.",
+    lede: "Pareto first, then venture deals, then 2026’s money.",
+    chart: `<p class="ct">A few take most of the result</p><p class="cs">Blue: the few. Red: one company. Gray: everyone else.</p>` + pairs([
+      { l: "Pareto rule of thumb", a: ["Causes", 20, "Top 20%", "Other 80%", "Rule of thumb: 20% of causes"], b: ["Results", 80, "80% of results", "20%", "Rule of thumb: 80% of results"] },
+      { step: 1, l: "Venture deals: Horsley Bridge funds since 1985", a: ["Deals", 6, "~6% of deals", "", "About 6% of investments (4.5% of dollars invested)"], b: ["Returns", 60, "~60% of returns", "~40%", "Produced about 60% of total returns"] },
+      { step: 2, h: 1, l: "Venture capital, H1 2026: OpenAI and Anthropic", a: ["Companies", 0.04, "2 of 5,000+ funded", "", "OpenAI and Anthropic, out of more than 5,000 startups funded in Q2 alone"], b: ["Dollars", 43, "43%: $217B of $510B", "Everyone else: 57%", "OpenAI and Anthropic raised $217B of $510B in global H1 2026 funding"] }
     ]),
-    disc: ["p3", ["Where have you seen 80/20 in your own life or work?", "If returns were 80/20, how would you build a portfolio? What changes at 6/60?", "Is the bottom row the same phenomenon as the middle row, or something different?"], "Pareto’s 80/20 is itself a power law. Venture sits much further out on the same curve."],
+    disc: ["p3", ["Where have you seen 80/20 in your own life?", "How would you build a portfolio at 6/60?", "Is the bottom row the same thing as the middle row?"], "80/20 is a power law too. Venture sits further out."],
     src: src("hb", "cb") },
 
-  { k: "Deals", h: "Most deals lose. One can return the whole fund.",
-    lede: "More than a third of invested dollars come back below cost. So each fund needs an outlier, and the smaller its stake, the bigger the outlier must be.",
-    chart: `<div class="stat" style="margin-bottom:22px"><div><b>~37%</b>of invested dollars returned less than 1x</div><div><b>&lt;4%</b>of invested dollars returned 10x or more</div><div><b>~70x</b>average home run in the great funds</div></div>
-      <p class="ct">Exit value one company needs to return a $100M fund by itself</p><p class="cs">Illustrative math: $100M ÷ the fund’s ownership at exit</p>` + cols([
+  { k: "Law 1: power law · Deals", h: "Most deals lose. One can return the fund.",
+    lede: "The smaller the stake, the bigger the outlier must be.",
+    chart: `<div class="stat" style="margin-bottom:20px"><div><b>~37%</b>of dollars returned under 1x</div><div><b>&lt;4%</b>of dollars returned 10x+</div><div><b>~70x</b>average home run, great funds</div></div>
+      <p class="ct">Exit one company needs to return a $100M fund</p><p class="cs">Illustrative: $100M ÷ ownership at exit</p>` + cols([
       { x: "20% owned", v: 500, tip: "$100M ÷ 20% = $500M exit" }, { x: "10% owned", v: 1000, tip: "$100M ÷ 10% = $1B exit" },
       { x: "5% owned", v: 2000, tip: "$100M ÷ 5% = $2B exit" }, { x: "2% owned", v: 5000, cls: "h", tip: "$100M ÷ 2% = $5B exit" }
-    ], 5000, (v) => v >= 1000 ? "$" + (v / 1000) + "B" : "$" + v + "M") + `<p class="callout">2026’s real version: SpaceX agreed to buy Cursor for $60B. A 1% stake at that price is $600M, six times a $100M fund.</p>`,
-    disc: ["p1", ["As counsel to the fund, which terms protect against the 37%? Which help capture the outlier?", "Why do VCs fight so hard over pro rata rights and dilution?", "Who loses when a VC needs a $5B outcome and the founder would happily sell for $300M?"], `<span style="display:block;font:italic 400 22px/1.35 Newsreader,serif;opacity:1">“It turns out that not only does the performance of VC firms follow the power-law curve but so does the distribution of deals within a given fund.”</span><span style="display:block;margin-top:8px">Scott Kupor, Secrets of Sand Hill Road</span>`],
+    ], 5000, (v) => v >= 1000 ? "$" + (v / 1000) + "B" : "$" + v + "M") + `<p class="callout">2026: SpaceX buys Cursor for $60B. A 1% stake is $600M, 6x a $100M fund.</p>`,
+    disc: ["p1", ["Which terms guard against the 37%? Which capture the outlier?", "Why do VCs fight over pro rata and dilution?", "The VC needs $5B. The founder would sell for $300M. Who loses?"], `<span style="display:block;font:italic 500 21px/1.3 Newsreader,serif">“…not only does the performance of VC firms follow the power-law curve but so does the distribution of deals within a given fund.”</span><span style="display:block;margin-top:6px">Scott Kupor, Secrets of Sand Hill Road</span>`],
     src: src("corr", "hb", "cb") },
 
-  { k: "Companies", h: "A few companies take most of the money.",
-    lede: "The same shape shows up in every cut of 2026’s venture market. Click to add each one.",
-    chart: `<p class="ct">Venture investment in 2026: share of the group v. share of the dollars</p>` + pairs([
-      { l: "Mega deals: U.S. rounds of $100M or more, Q3", a: ["Share of deals", 5, "~5% of deals", "", "About 5% of Q3 deal count"], b: ["Share of dollars", 75, "75% of dollars", "25%", "75% of Q3 deal value"] },
-      { step: 1, l: "AI: U.S. companies, 2026 through Q3", a: ["Share of deals", 45, "~45% of deals", "", "About 44% to 46% of deal count each quarter"], b: ["Share of dollars", 82.7, "82.7%: $426.7B", "", "$426.7B of $515.8B in U.S. deal value"] },
-      { step: 2, h: 1, l: "Defense tech: Anduril’s $5B Series H, Q2", a: ["Share of deals", 0.4, "1 of 249 deals", "", "One round out of 249 defense tech deals in Q2"], b: ["Share of dollars", 30, "~30% of $16.4B", "The other 248 deals: ~70%", "$5B of $16.4B in Q2 defense tech deal value"] }
-    ]) + `<p class="callout">Defense tech then hit a record $37.9B in Q3. Top 10 U.S. deals took a record 68% of all venture dollars through Q3.</p>`,
-    disc: ["p2", ["Is a $65B private round (Anthropic, Q2) still “venture capital”? Who writes those checks, and what rights do they get?", "What happens to a non-AI, non-defense startup trying to raise in this market?", "A defense startup may have one customer: the government. How does that change the risk?"]],
+  { k: "Law 1: power law · Companies", h: "A few companies take most of the money.",
+    lede: "Same shape in every cut of 2026.",
+    chart: `<p class="ct">Share of deals v. share of dollars, 2026</p>` + pairs([
+      { l: "U.S. rounds of $100M or more, Q3", a: ["Deals", 5, "~5%", "", "About 5% of Q3 deal count"], b: ["Dollars", 75, "75%", "25%", "75% of Q3 deal value"] },
+      { step: 1, l: "AI, U.S., through Q3", a: ["Deals", 45, "~45%", "", "About 44% to 46% of deal count each quarter"], b: ["Dollars", 82.7, "82.7%: $426.7B", "", "$426.7B of $515.8B in U.S. deal value"] },
+      { step: 2, h: 1, l: "Defense tech: Anduril’s $5B Series H, Q2", a: ["Deals", 0.4, "1 of 249", "", "One round out of 249 defense tech deals in Q2"], b: ["Dollars", 30, "~30% of $16.4B", "Other 248: ~70%", "$5B of $16.4B in Q2 defense tech deal value"] }
+    ]) + `<p class="callout">Q3: defense tech hit a record $37.9B. Top 10 U.S. deals: a record 68% of dollars.</p>`,
+    disc: ["p2", ["Anthropic raised $65B privately. Is that still venture capital?", "How does a non-AI startup raise in this market?", "One customer, the government: how does that change the risk?"]],
     src: src("nvca", "pbd2", "fort") },
 
-  { k: "Markets", h: "Venture markets are close to winner take all.",
-    lede: "Two companies chase the same market with the same idea. One ends up worth many times the other. Click to add each pair.",
-    chart: `<p class="ct">Market value, winner v. runner-up</p><p class="cs">Each pair is drawn to its own scale. Blue is the winner.</p>` + duel([
-      ["Ride sharing", ["Uber", 122.16, "$122B"], ["Lyft", 5.64, "$5.6B"], "Uber is ~22x Lyft"],
-      ["Home sharing", ["Airbnb", 110.02, "$110B"], ["Expedia Group", 27.85, "$28B, all of Expedia, Vrbo included"], "Airbnb is ~4x all of Expedia"],
-      ["Search", ["Alphabet", 3470, "$3.47T"], ["Yahoo", 5, "$5B, Apollo’s 2021 price (with AOL)"], "Alphabet is ~700x Yahoo"]
-    ]) + `<p class="callout" data-step="2">Yahoo was worth about $125B at its 2000 peak, and Expedia paid $3.9B for Vrbo’s parent, HomeAway, in 2015. Being early was not enough.</p>`,
-    disc: ["p4", ["Why do these markets tip to one winner? Network effects, brand, capital, or something else?", "If the winner takes almost everything, what does a VC do when it already backs the number two?", "Lyft raised billions in venture money. Was that a mistake, or the price of a lottery ticket?"]],
+  { k: "Law 1: power law · Markets", h: "Close to winner take all.",
+    lede: "Same idea, same market. One is worth many times the other.",
+    chart: `<p class="ct">Market value, winner v. runner-up</p><p class="cs">Each pair on its own scale. Blue: the winner.</p>` + duel([
+      ["Ride sharing", ["Uber", 122.16, "$122B"], ["Lyft", 5.64, "$5.6B"], "~22x"],
+      ["Home sharing", ["Airbnb", 110.02, "$110B"], ["Expedia Group", 27.85, "$28B, all of Expedia"], "~4x"],
+      ["Search", ["Alphabet", 3470, "$3.47T"], ["Yahoo", 5, "$5B (Apollo, 2021, with AOL)"], "~700x"]
+    ]) + `<p class="callout" data-step="2">Yahoo peaked near $125B in 2000. Expedia paid $3.9B for HomeAway (Vrbo) in 2015. Early wasn’t enough.</p>`,
+    disc: ["p4", ["Why do these markets tip to one winner?", "Your fund backs number two. Now what?", "Was Lyft’s venture money a mistake, or a lottery ticket?"]],
     src: src("cmc", "lyft", "yhoo") },
 
-  { k: "Funds", h: "Fund money concentrates, and winners keep winning.",
-    lede: "U.S. venture funds raised $108.5B through Q3 2026. The average fund was $165.4M; the median was $10M.",
-    chart: `<p class="ct">U.S. venture fundraising, 2026 through Q3</p><p class="cs">$108.5B across 699 funds</p>` + pairs([
-      { l: "Funds of $500M or more", a: ["Share of funds", 6, "6% of funds", "", "6% of funds closed"], b: ["Share of dollars", 78.1, "78.1% of dollars", "", "78.1% of capital raised"] },
-      { step: 1, h: 1, l: "One firm: Andreessen Horowitz", a: ["Share of firms", 0.2, "1 firm", "", "One firm"], b: ["Share of dollars", 22, "$23.8B, 22%", "Every other firm: 78%", "$23.8B of $108.5B"] }
-    ]) + `<div class="stat" style="margin-top:18px" data-step="2"><div><b>48%</b>chance a venture firm’s next fund is top quartile when its last one was</div><div><b>25%</b>what pure chance would give</div><div><b>15%</b>chance after a bottom-quartile fund</div></div>`,
-    disc: ["p3", ["Why would an LP give a16z a share of $23.8B rather than back a first-time fund?", "Why does venture show persistence when public stock pickers don’t: skill, brand, or access to the best deals?", "When the GP has the leverage, what happens to the LPA?"]],
-    src: src("nvca", "hjks") },
-
-  { k: "Exits and beyond", h: "Exits, and even the S&P 500, follow the same law.",
-    lede: "One IPO was about three-quarters of 2026’s record U.S. venture exit value. Seven companies are a third of the stock market.",
-    chart: `<p class="ct">Share of the group v. share of the value</p>` + pairs([
-      { h: 1, l: "SpaceX’s listing in U.S. venture exits, 2026 through Q3", a: ["Share of exits", 0.2, "1 company", "", "One company"], b: ["Share of value", 74, "~$1.7T of $2.29T, ~74%", "All other exits", "About $1.7T of $2,291.1B in U.S. venture exit value"] },
-      { step: 1, h: 1, l: "Cursor’s $60B sale to SpaceX, Q3 exits", a: ["Share of exits", 0.2, "1 company", "", "One acquisition"], b: ["Share of value", 53.1, "53.1% of Q3 exit value", "All others: $53B", "$60B of about $113B in Q3 exit value"] },
-      { step: 2, l: "The Magnificent Seven in the S&P 500, Dec. 2026", a: ["Share of companies", 1.4, "7 of 500 companies (1.4%)", "", "7 of about 500 companies"], b: ["Share of value", 32.6, "32.6% of index value", "The other ~493: 67.4%", "32.6% of S&P 500 market cap"] }
-    ]),
-    disc: ["p4", ["Was 2026 a good year for venture? For the LPs that didn’t own SpaceX?", "The power law explains the documents: pro rata, liquidation preferences, anti-dilution, allocation fights. Pick one. Whose interest does it serve?", "If it is a law of nature, can anyone beat it, or only position for it?"]],
-    src: src("nvca", "fool") },
-  { k: "Public markets", h: "Venture built most of the Nasdaq.",
-    lede: "13 of the 20 largest Nasdaq companies were venture-backed. They are worth about $27.3T: 82% of the top 20 and roughly 57% of the whole exchange.",
-    chart: `<p class="ct">The 20 largest Nasdaq companies by market cap, Dec. 2026</p><p class="cs">Blue: venture-backed. Red: Anthropic, venture-backed, listed Nov. 19. Gray: not venture-backed.</p>` + nq(),
-    disc: ["p1", ["Apple, Microsoft and Intel each took a few million dollars of venture money. What did those early VCs actually buy?", "Anthropic went from a $965B private round in May to about $2.1T public in December. Who captured that gain?", "Broadcom, ASML and Micron got big without classic VC. What other paths are there?"], "Venture-backed means a venture firm invested before the IPO. Broadcom today is the old Avago, a private equity buyout. AMD and Micron started with angel and private money. Alphabet counts once."],
+  { k: "Law 1: power law · Public markets", h: "Venture built most of the Nasdaq.",
+    lede: "13 of the top 20 were venture-backed: $27.3T, 82% of the top 20’s value.",
+    chart: `<p class="ct">The 20 largest Nasdaq companies, Dec. 2026</p><p class="cs">Blue: venture-backed. Red: Anthropic, listed Nov. 19. Gray: not venture-backed.</p>` + nq(),
+    disc: ["p1", ["Apple and Microsoft took a few million in VC. What did VCs buy?", "Anthropic: $965B private in May, ~$2.1T public in December. Who gained?", "Broadcom, ASML, Micron grew without VC. What other paths?"], "VC-backed: a VC invested pre-IPO. Broadcom: old Avago, a PE buyout. AMD, Micron: angels."],
     src: src("mcap", "ant", "ndq") },
-  { k: "Public markets", h: "Venture-backed v. everyone else.",
-    lede: "A sliver of the Nasdaq’s companies holds most of its value. Across all U.S. public companies, venture-backed ones punch far above their numbers.",
+
+  { k: "Law 1: power law · Public markets", h: "Venture-backed v. everyone else.",
+    lede: "Few companies, most of the value, most of the R&D.",
     chart: `<p class="ct">Share of the companies v. share of the value</p>` + pairs([
-      { h: 1, l: "The Nasdaq, Dec. 2026: the 13 venture-backed companies in its top 20", a: ["Share of companies", 0.3, "13 of ~4,000 listings (0.3%)", "", "13 of about 4,000 Nasdaq listings"], b: ["Share of value", 57, "~57%: $27.3T of ~$48T", "Every other listing: ~43%", "$27.3T of about $48T in Nasdaq value"] },
-      { step: 1, l: "All U.S. public companies founded in the last 50 years", a: ["Share of companies", 50, "About half were VC-backed", "The rest", "About half by number (Gornall and Strebulaev)"], b: ["Share of U.S. market cap", 41, "41% of all U.S. market cap", "Everyone else: 59%", "41% of total U.S. market capitalization"] },
-      { step: 2, l: "And where the research happens", a: ["Share of U.S. market cap", 41, "41% of market cap", "59%", "VC-backed: 41% of market cap"], b: ["Share of R&D", 62, "62% of public-company R&D", "38%", "VC-backed: 62% of U.S. public-company R&D spending"] }
-    ]) + `<p class="callout">57% is a floor. Many of the other ~4,000 Nasdaq listings, especially in biotech and software, were venture-backed too.</p>`,
-    disc: ["p3", ["Why do venture-backed companies spend so much more on R&D than their share of the market?", "If half of young public companies were venture-backed, what does that say about how new companies reach the public markets?", "Is the Nasdaq a scoreboard for venture? What does it miss?"]],
+      { h: 1, l: "Nasdaq, Dec. 2026: the 13 venture-backed top-20 companies", a: ["Companies", 0.3, "13 of ~4,000 (0.3%)", "", "13 of about 4,000 Nasdaq listings"], b: ["Value", 57, "~57%: $27.3T of ~$48T", "Every other listing: ~43%", "$27.3T of about $48T in Nasdaq value"] },
+      { step: 1, l: "U.S. public companies founded in the last 50 years", a: ["Companies", 50, "About half VC-backed", "The rest", "About half by number (Gornall and Strebulaev)"], b: ["Market cap", 41, "41% of U.S. market cap", "59%", "41% of total U.S. market capitalization"] },
+      { step: 2, l: "And the research", a: ["Market cap", 41, "41%", "59%", "VC-backed: 41% of market cap"], b: ["R&D", 62, "62% of R&D", "38%", "VC-backed: 62% of U.S. public-company R&D spending"] }
+    ]) + `<p class="callout">57% is a floor. Many other listings, in biotech and software, were VC-backed too.</p>`,
+    disc: ["p3", ["Why do VC-backed companies spend so much on R&D?", "Half of young public companies were VC-backed. What does that tell you?", "Is the Nasdaq a scoreboard for venture? What does it miss?"]],
     src: src("mcap", "gs", ["Wikipedia, Nasdaq (about 4,025 listings, Jan. 2026)"]) },
 
-];
+  { k: "Law 2: access", h: "Access comes through brand and community.",
+    lede: "The best deals are oversubscribed. The founder picks who gets in.",
+    chart: `<div class="cards">
+      <div><b>Brand: the firm</b>Cooley, Fenwick, Wilson, DLA, or a boutique.</div>
+      <div><b>Brand: the person</b>Founders pick a partner, not a firm.</div>
+      <div data-step="1"><b>Community</b>Better people spend time with better people.</div>
+      <div class="hot" data-step="2"><b>For lawyers</b>Your first firm is your first access decision.</div></div>`,
+    disc: ["p4", ["Are you building your firm’s brand or your own?", "Which communities could you join now?", "Why do clients follow a partner who moves firms?"]] },
 
+  { k: "Law 2: access · funds", h: "Fund money concentrates. Winners keep winning.",
+    lede: "$108.5B raised through Q3 2026. Average fund $165.4M, median $10M.",
+    chart: `<p class="ct">U.S. venture fundraising, 2026 through Q3</p><p class="cs">$108.5B across 699 funds</p>` + pairs([
+      { l: "Funds of $500M or more", a: ["Funds", 6, "6% of funds", "", "6% of funds closed"], b: ["Dollars", 78.1, "78.1% of dollars", "", "78.1% of capital raised"] },
+      { step: 1, h: 1, l: "One firm: Andreessen Horowitz", a: ["Firms", 0.2, "1 firm", "", "One firm"], b: ["Dollars", 22, "$23.8B, 22%", "Everyone else: 78%", "$23.8B of $108.5B"] }
+    ]) + `<div class="stat" style="margin-top:18px" data-step="2"><div><b>48%</b>next fund top quartile, after a top-quartile fund</div><div><b>25%</b>pure chance</div><div><b>15%</b>after a bottom-quartile fund</div></div>`,
+    disc: ["p3", ["Why would an LP pick a16z over a first-time fund?", "Why do VC winners persist when stock pickers don’t?", "When the GP has the leverage, what happens to the LPA?"]],
+    src: src("nvca", "hjks") },
+
+  { k: "Law 3: be interesting", h: "Be interesting.",
+    lede: "Venture prizes interesting people. It becomes your brand.",
+    chart: `<div class="cards">
+      <div><b>Read</b>Widely, and outside your field.</div>
+      <div><b>Think for yourself</b>Hold an independent view.</div>
+      <div data-step="1"><b>Know things</b>Technology, markets, people.</div>
+      <div class="hot" data-step="2"><b>Care about something</b>Conviction is interesting.</div></div>
+      <p class="callout" data-step="2">Collison: culture, more than law, explains why some places work. How much of venture is law?</p>`,
+    disc: ["p2", ["Who is the most interesting person you know? Why?", "Many countries copied Delaware law and the SAFE. Why no Silicon Valley?", "What are you reading right now?"]] },
+
+  { k: "Law 4: give first", h: "Give before you take.",
+    lede: "Venture runs on givers, not takers.",
+    chart: `<div class="cards">
+      <div><b>Connections</b>Make the intro. Expect nothing.</div>
+      <div><b>Time</b>Take the call with the first-time founder.</div>
+      <div data-step="1"><b>Advice</b>Help without sending a bill.</div>
+      <div class="hot" data-step="2"><b>It comes back</b>A small, repeat-play world remembers.</div></div>`,
+    disc: ["p3", ["When has someone given first to you?", "How does a lawyer give first without giving away the work?", "Where is the line between giving and being used?"]] },
+
+  { k: "The VC lawyer", h: "Read it.",
+    lede: "The first rule of a VC lawyer. AI makes it harder, not easier.",
+    chart: `<div class="cards">
+      <div><b>Read the documents</b>Not the summary. The charter.</div>
+      <div><b>The full ratchet</b>is on page 14. Someone has to find it.</div>
+      <div class="hot" data-step="1" style="grid-column:1/-1"><b>AI summaries</b>are free, fast, confident, and sometimes wrong.</div></div>`,
+    disc: ["p1", ["Who has signed something they didn’t read?", "What would it have cost if it mattered?", "When can you trust an AI summary?"]] },
+
+  { k: "The VC lawyer", h: "What does Tuesday look like?",
+    lede: "The day-to-day of a VC lawyer.",
+    chart: `<table class="ask"><colgroup><col style="width:52%"><col></colgroup><tr><th>Company side</th><th>Fund side</th></tr>
+      <tr><td style="font-weight:400">Financings and cap tables</td><td>Fund formation and LPAs</td></tr>
+      <tr><td style="font-weight:400">Board consents</td><td>Reviewing the fund’s investments</td></tr>
+      <tr data-step="1"><td style="font-weight:400">Quick founder calls: hiring, equity, “what does this term mean?”</td><td>LP side letters</td></tr>
+      <tr data-step="2"><td style="font-weight:400">The late-night signing</td><td>The fund’s next fund</td></tr></table>`,
+    disc: ["p4", ["Which day sounds more like you?", "What surprised you about the work?", "What would you tell yourself as a law student?"]] },
+
+  { k: "This course", h: "How the course works.",
+    lede: "One company, Mostly Human AI, from formation to exit.",
+    chart: `<table class="ask"><colgroup><col style="width:55%"><col></colgroup><tr><th>Arc</th><th>Every class</th></tr>
+      <tr><td style="font-weight:400">Formation and founder stock</td><td>55 min of teaching</td></tr>
+      <tr><td style="font-weight:400">SAFEs, employee equity, the Series A</td><td>25 min in the practice inbox</td></tr>
+      <tr data-step="1"><td style="font-weight:400">Governance, funds, tax, debt</td><td>A guest at 6:00</td></tr>
+      <tr data-step="1"><td style="font-weight:400">M&A, liquidity, ideas, legal AI</td><td>Tools, readings, dinners</td></tr></table>`,
+    disc: ["p2", ["What do you want to be able to do by April?", "Which class are you most curious about?", "What should a VC lawyer know cold?"]] }
+];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");
 /* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
-  `<section class="slide"><p class="kick"><span>Class 1 · The power law · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
+  `<section class="slide"><p class="kick"><span>Class 1 · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
    <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
