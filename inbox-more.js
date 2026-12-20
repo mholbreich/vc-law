@@ -7,7 +7,7 @@ Object.assign(window.INBOX, {
    "What does the family office offer actually cost the founders?",
    "What did Priya want from you, and did you give it to her?"
   ],
-  "intro": "You are a first-year associate at Hart & Lowell. Mostly Human AI is about to become a client. Before anyone signs anything, the founders want to understand who they'd be raising money from.",
+  "intro": "You are a second-year associate at Hart & Lowell. Mostly Human AI is about to become a client. Before anyone signs anything, the founders want to understand who they'd be raising money from.",
   "mail": [
    {
     "id": "p",

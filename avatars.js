@@ -4,6 +4,7 @@
     "Diane Okafor":   { bg: "#dfe8f1", skin: "#8d5524", hair: "#2b2b2b", style: "short", shirt: "#23395d", glasses: true, earrings: "#cfb87c", gray: true },
     "Priya Raman":    { bg: "#e5f1ec", skin: "#b9784a", hair: "#1e1a17", style: "long", shirt: "#2f7f78", smile: 2 },
     "You":            { bg: "#efe7d2", silhouette: true },
+    "Noah Bennett":   { bg: "#e3eef0", skin: "#e8b98f", hair: "#5a3b22", style: "messy", shirt: "#467DFF", glasses: true, smile: 2 },
     "Luis Ortega":    { bg: "#e8eef6", skin: "#c48a5c", hair: "#1c1c1c", style: "short", shirt: "#7aa6c9", beard: "#1c1c1c" },
     "Bernard Walsh":  { bg: "#fbe8d6", skin: "#f1c9a0", hair: "#7a4a24", style: "messy", shirt: "#e07a2f", smile: 3 },
     "Abigail Reyes":  { bg: "#e6efe3", skin: "#d6a06f", hair: "#3b2416", style: "bun", shirt: "#3f6b4a", glasses: true },

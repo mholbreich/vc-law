@@ -223,7 +223,7 @@ const caseTabs = (on) => `<div class="seg" role="tablist" aria-label="Case">${[[
 function peopleView() {
   const P = window.PEOPLE || [];
   return `<div class="narrow gwide">${caseTabs("people")}<h1>The people</h1>
-  <p class="sub">Everyone you will hear from in the case and the practice inboxes. You are the first-year associate at Hart & Lowell.</p>
+  <p class="sub">Everyone you will hear from in the case and the practice inboxes. You are a second-year associate at Hart & Lowell.</p>
   ${P.map((g, pi) => `<section class="libsec gcard c${(pi % 4) + 1}"><h2 class="libh"><span>${esc(g.group)}</span><span class="libn">${g.people.length}</span></h2><p class="pnote">${esc(g.note)}</p><div class="cast">${g.people.map((p) => `<details class="person"><summary>${window.avatarSvg ? window.avatarSvg(p.name, 64) : ""}<div class="pinfo"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><span class="quiet">${esc(p.line)}</span></div></summary>
     <dl><dt>What they’re like</dt><dd>${esc(p.like)}</dd><dt>What they want</dt><dd>${esc(p.wants)}</dd>${p.habits ? `<dt>Habits that make work for you</dt><dd>${esc(p.habits)}</dd>` : ""}${p.irks ? `<dt>What irritates them</dt><dd>${esc(p.irks)}</dd>` : ""}${p.says ? `<dt>Things they say</dt><dd>${esc(p.says)}</dd>` : ""}<dt>How they write</dt><dd>${esc(p.writes)}</dd><dt>Where they show up</dt><dd>${esc(p.classes)}</dd></dl></details>`).join("")}</div></section>`).join("")}</div>`;
 }
@@ -997,9 +997,8 @@ function inboxView(n) {
       if (!r) pane += `<label class="f w">Your reply<textarea id="ibtext" rows="9" placeholder="Write your reply as you would send it.">${esc(S.draft && S.draft[m.id] || "")}</textarea></label><p><button type="button" id="ibsend">Send</button></p>`;
       else pane += `<div class="ibsent"><span class="quiet">You replied</span>${para(r.text)}</div>
         <div class="ibcheck"><b>Check your reply</b><ul>${(window.CHECK || []).concat(box.skill ? [box.skill] : []).map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>
-        <details><summary>What a strong reply does</summary><ul>${m.good.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></details>
+        <div class="ibscore"><b>Score your reply: tick each point you covered</b><ul>${m.good.map((g, i) => `<li><label><input type="checkbox" data-sc="${i}" ${(S.score && S.score[m.id] || [])[i] ? "checked" : ""}> ${esc(g)}</label></li>`).join("")}</ul><p class="ibtally">${(S.score && S.score[m.id] || []).filter(Boolean).length} of ${m.good.length} points</p></div>
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
-        <details class="ibnext"><summary>What comes back next, if your reply covered those points</summary><p class="quiet" style="margin:8px 0">This reply is written in advance. It assumes a strong answer, not your exact words.</p><div class="ibbody ibfollow"><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.follow.from, 36) : ""}<div class="ibhead"><b>Re: ${esc(m.subject)}</b><span>From ${esc(m.follow.from)}</span></div></div>${para(m.follow.body)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
     }
     if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="inbox"><div class="iblist"></div><div class="ibpane">${pane}</div></div>`;
@@ -1009,15 +1008,16 @@ function inboxView(n) {
   setTimeout(() => {
     const el = document.getElementById("ibx");
     el.addEventListener("input", (e) => { if (e.target.id === "ibtext") { S.draft = S.draft || {}; S.draft[S.open] = e.target.value; save2(); } });
+    el.addEventListener("change", (e) => { const i = e.target.dataset && e.target.dataset.sc; if (i === undefined) return; S.score = S.score || {}; const a = S.score[S.open] = S.score[S.open] || []; a[+i] = e.target.checked; save2(); const t = el.querySelector(".ibtally"); if (t) t.textContent = `${a.filter(Boolean).length} of ${el.querySelectorAll("[data-sc]").length} points`; });
     el.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
       if (t.dataset.open) { S.open = t.dataset.open; save2(); draw(); }
       if (t.id === "ibstart") { S.start = Date.now(); const first = box.mail.find((x) => x.at === 0); if (first) S.open = first.id; save2(); draw(); }
       if (t.id === "ibsend") { const v = (document.getElementById("ibtext").value || "").trim(); if (!v) return; S.sent[S.open] = { text: v, at: Date.now() }; save2(); draw(); }
-      if (t.id === "ibredo") { delete S.sent[S.open]; save2(); draw(); }
+      if (t.id === "ibredo") { delete S.sent[S.open]; if (S.score) delete S.score[S.open]; save2(); draw(); }
     });
     document.getElementById("iball").addEventListener("click", () => { S.all = true; save2(); draw(); });
-    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.all = false; save2(); draw(); });
+    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; save2(); draw(); });
     clearInterval(INBOX_TIMER);
     INBOX_TIMER = setInterval(() => { if (!document.getElementById("ibx")) { clearInterval(INBOX_TIMER); return; } if (S.start && !S.all && nextAt() !== null || S.start && !S.all) draw(false); }, 1000);
     draw();
