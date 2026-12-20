@@ -247,7 +247,7 @@ const DEFAULT = {
   grants: [{ name: "Dana (first engineer)", n: 250000, at: "Incorporation" }, { name: "Eli (head of product)", n: 200000, at: "Pre-seed" },
     { name: "Farah (VP Sales)", n: 350000, at: "Seed" }, { name: "Gabe (engineer)", n: 150000, at: "Seed" },
     { name: "Hana (CFO)", n: 400000, at: "Series A" }, { name: "Other employees (15)", n: 900000, at: "Series A" }, { name: "Other employees (25)", n: 1200000, at: "Series B" }],
-  safes: [{ name: "Angel 1", inv: 3e5, cap: 8e6, disc: 0 }, { name: "Angel 2", inv: 2e5, cap: 10e6, disc: 0.2 }],
+  safes: [{ name: "Angel 1", inv: 3e5, cap: 8e6, disc: 0 }, { name: "Angel 2", inv: 2e5, cap: 8e6, disc: 0 }],
   Seed: { investor: "Seed lead", pre: 14e6, inv: 3e6, poolPost: 0.10 },
   A: { investor: "Series A lead", pre: 48e6, inv: 12e6, poolPost: 0.12 },
   B: { investor: "Series B lead", pre: 9e9, inv: 1e9, poolPost: 0.10, seller: "Charlie", sec: 5e5 },
@@ -1218,15 +1218,15 @@ function safex() {
       <div class="piebox"><h3>At the cap</h3>${pie(capF, colorFor("Ruth", 0), "Ruth")}
         <p class="pmath">${money(SX.rInv)} ÷ ${money(SX.rCap)} cap = <b>${pct(capF, 2)}</b></p>
         <p>Ruth’s post-money SAFE buys a fixed slice. Divide what she put in by the cap, and that’s her share of the company just before the Seed money comes in. She knows it the day she signs.</p></div>
-      <div class="piebox"><h3>With the discount</h3>${pie(discF, colorFor("Marcus", 1), "Marcus")}
+      <div class="piebox"><h3>With the discount</h3>${pie(discF, colorFor("Marcus", 1), "Discount SAFE")}
         <p class="pmath">${money(SX.mInv)} ÷ ${pct(1 - SX.mDisc, 0)} = <b>${money(worth)}</b> of Seed stock, or <b>${pct(discF, 2)}</b> of a ${money(post)} company</p>
-        <p>Marcus’s discount means he pays ${pct(1 - SX.mDisc, 0)} of the Seed price. So his ${money(SX.mInv)} buys as many shares as ${money(worth)} would buy for the Seed investor. Without the discount he’d get ${pct(noDiscF, 2)}.</p></div>
+        <p>A discount means the investor pays ${pct(1 - SX.mDisc, 0)} of the Seed price. So ${money(SX.mInv)} buys as many shares as ${money(worth)} would buy for the Seed investor. Without the discount it would get ${pct(noDiscF, 2)}.</p></div>
     </div>`;
   }
   return `${tabs("safex")}
-  <p class="sub">The two ways a SAFE turns into shares, as two pies. Ruth’s SAFE converts at its cap. Marcus’s converts at a discount to the Seed price. Change the numbers to see the slices move.</p>
+  <p class="sub">The two ways a SAFE turns into shares, as two pies. Ruth’s SAFE converts at its cap. The other kind converts at a discount to the Seed price (Ruth and Marcus both took caps, but some angels ask for a discount). Change the numbers to see the slices move.</p>
   <div id="sx"><form class="ctl" onsubmit="return false" style="margin-bottom:18px"><fieldset><legend>Ruth: cap</legend>${fld("rInv", "M", "Invested")}${fld("rCap", "M", "Post-money cap")}</fieldset>
-  <fieldset><legend>Marcus: discount</legend>${fld("mInv", "M", "Invested")}${fld("mDisc", "%", "Discount")}</fieldset>
+  <fieldset><legend>A discount SAFE</legend>${fld("mInv", "M", "Invested")}${fld("mDisc", "%", "Discount")}</fieldset>
   <fieldset><legend>Seed round</legend>${fld("pre", "M", "Pre-money")}${fld("inv", "M", "Invested")}</fieldset></form>
   <div id="sxout"></div></div>
   <p class="quiet">Simplified to show the idea. A real SAFE with both a cap and a discount converts at whichever gives the investor more shares, and the exact share counts depend on the pool and the other SAFEs. The Dilution tab does the full math.</p>`;
