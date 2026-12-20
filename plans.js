@@ -56,7 +56,7 @@ window.PLANS = {
       [55, "Guest: executive compensation or employment lawyer", ["Executive comp or employment lawyer", "Fallback: negotiate an extended exercise period"]],
       [5, "Close and next week", ["Next week: the Series A", "Read the NVCA Model Term Sheet, the one-page sample and Kupor chapters 9 and 11"]]
     ] },
-  5: { note: "With a guest: teach slides 2 to 18 before the break and use the inbox as homework. Without one: slides, then the inbox in class, then the hypotheticals.",
+  5: { note: "Ron Zori speaks from 6:00 to 7:00. Dinner is at 7:30. Teach slides 2 to 18 before the break; the inbox is homework if time runs short.",
     rows: [
       [5, "Open", ["Three term sheets: which would you sign, before any math?"]],
       [5, "The case: “Three term sheets”", ["Recap the chapter"]],
@@ -64,7 +64,7 @@ window.PLANS = {
       [30, "Slides 8 to 18: the preferred’s economics", ["Preference, participation, deemed liquidation", "Dividends, anti-dilution, conversion, pay-to-play, redemption, fees", "Term sheets tool: three offers at $600M, $2B, $6B", "Hold v. trade"]],
       [20, "Practice inbox", ["Bernard: $1.2B pre", "Diane: the comparison table", "Charlie: the down round", "Stop at 5:55; the rest is homework"]],
       [10, "Break", []],
-      [50, "Guest: venture financing partner", ["How a term sheet really gets negotiated", "The term founders regret most", "No guest: hypotheticals, then a mock negotiation of Investor 2’s sheet"]],
+      [50, "Guest: Ron Zori (Lerer Hippeau)", ["How a term sheet really gets negotiated", "The term founders regret most", "Fallback: hypotheticals, then a mock negotiation of Investor 2’s sheet"]],
       [5, "Close and next week", ["Next week: governance and rights", "Read Kupor chapter 10 and the governance half of the term sheet"]]
     ] },
   6: { rows: [
