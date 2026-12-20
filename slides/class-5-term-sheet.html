@@ -70,6 +70,14 @@ h2{font-size:56px}
 .flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
 .flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
 .eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
+.cl{display:flex;flex-direction:column;justify-content:center;gap:26px;flex:1;width:100%;padding:0 6px}
+.clq{background:var(--paper);border-left:6px solid var(--blue);border-radius:6px;padding:18px 24px}
+.clk{display:block;font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.clq blockquote{margin:8px 0 0;font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1.28;color:var(--ink)}
+.cln{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cln>div{font-size:24px;line-height:1.3;color:var(--carbon)}
+.cln>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:var(--ink);margin-bottom:4px}
+.cln>.hot b{color:var(--red)}
 .pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
 .pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
 .pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
@@ -125,7 +133,8 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 <script>
 /* ---------- Data. Every figure is from the source cited on its slide. ---------- */
 const S = {
-  nvca: ["NVCA Model Term Sheet", "https://nvca.org/model-legal-documents/"],
+  nvca: ["NVCA Model Term Sheet (Dec. 2026)", "https://nvca.org/document/nvca-model-term-sheet-december-2026-2/"],
+  coi: ["NVCA Model Certificate of Incorporation (Fall 2026)", "https://nvca.org/document/certificate-of-incorporation-fall-2026/"],
   vd: ["Kupor, Secrets of Sand Hill Road, chs. 9 and 11", "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/"]
 };
 
@@ -167,60 +176,109 @@ const R = (s) => `style="text-align:right"${s ? " " + s : ""}`;
 const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
 const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
 const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
+const CL = (term, quote, pts) => `<div class="cl"><div class="clq"><span class="clk">${term}</span><blockquote>“${quote}”</blockquote></div><div class="cln">${pts.map(([k, v, hot], i) => `<div${hot ? ' class="hot"' : ""} data-step="${i + 1}"><b>${k}</b>${v}</div>`).join("")}</div></div>`;
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">What matters when you negotiate the money.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">The NVCA term sheet, term by term, and what to negotiate.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
 
-  { k: "The term sheet", h: "Negotiate the term sheet, not the documents.",
-    lede: "Once it’s signed, every point is “what we agreed.”",
-    chart: P([["Mostly non-binding", "But the deal is set here"], ["Binding", "The no-shop: your leverage ends"], ["Fight now", "Not in the drafts", 3, true]]),
-    disc: ["p1", ["What’s worth fighting over now?", "Why does the no-shop change everything?"]],
-    src: src("nvca", "vd") },
+  { k: "The form", h: "The NVCA term sheet is two pages.",
+    lede: "Most terms are set by reference to the NVCA charter and agreements.",
+    chart: CL("Preferred Rights", "customary dividend, antidilution, voting … rights, in each case, consistent with the NVCA model documents", [["Short on purpose", "The detail lives in the charter"], ["Bracketed choices", "Each bracket is a negotiation"], ["Fight now", "After signing, it’s “what we agreed”", true]]),
+    disc: ["p1", ["What does “customary” hide?", "Why fight before the documents?"]],
+    src: src("nvca") },
+
+  { k: "Binding terms", h: "Two terms bind the moment you sign.",
+    lede: "Exclusivity and confidentiality. The rest is not a commitment.",
+    chart: CL("Exclusivity/Confidentiality", "for a period of [45] days … take any action to solicit … any proposal … from any person … other than the Investors", [["Your leverage ends", "No other term sheets"], ["Negotiate", "30 days, and a sale of the company carved out"], ["Not a commitment to invest", "They can still walk", true]]),
+    disc: ["p2", ["Who does exclusivity protect?", "What if the investor walks on day 44?"]],
+    src: src("nvca") },
+
+  { k: "Amount raised", h: "Do the SAFEs count toward the round?",
+    lede: "The term sheet says whether converting SAFEs and notes are inside the round.",
+    chart: CL("Amount Raised/Investors", "$[___] [[inclusive/exclusive] of outstanding convertible securities that will convert in connection with this financing]", [["Inclusive", "SAFE money fills part of the round"], ["Exclusive", "New money on top of the SAFEs"], ["Ask", "How much new cash actually arrives?", true]]),
+    disc: ["p3", ["Why would a lead want the SAFEs inside?", "Who else gets to invest?"]],
+    src: src("nvca") },
 
   { k: "Valuation", h: "The investor negotiates ownership.",
-    lede: "Pre-money + new money = post-money.",
+    lede: "Pre-money + new money = post-money. Price = pre-money ÷ fully diluted shares.",
     chart: DUO([["$80M", "pre-money"], ["$20M", "new money"], ["20%", "the investor owns", true]], "$20M ÷ $100M post-money. The fund needs its percentage."),
-    disc: ["p2", ["Which number do founders brag about?", "Which number does the investor care about?"]],
+    disc: ["p4", ["Which number do founders brag about?", "Which number does the fund care about?"]],
     src: src("nvca", "vd") },
 
-  { k: "Price per share", h: "Fight over the share count.",
-    lede: "Price = pre-money ÷ fully diluted shares.",
-    chart: P([["Investors", "Put everything in the count"], ["The count", "Shares, options, pool, SAFEs"], ["Bigger count", "Lower price for the same headline", 3, true]]),
-    disc: ["p3", ["What belongs in the count?", "Who gains from a bigger one?"]],
-    src: src("nvca", "vd") },
+  { k: "The pool", h: "The pool sits in the pre-money.",
+    lede: "So the existing holders pay for it, not the investor.",
+    chart: CL("Pre-Money Valuation / Option Pool", "$[___] (which (x) includes an [unallocated and uncommitted] employee option pool representing [__]% of the fully diluted post-money capitalization", [["The ask", "A big percentage"], ["The cost", "A lower real price per share"], ["Your answer", "Size it to a hiring plan", true]]),
+    disc: ["p1", ["Who pays for the new pool?", "Why “unallocated and uncommitted”?"]],
+    src: src("nvca") },
 
-  { k: "The pool shuffle", h: "Size the pool to a hiring plan.",
-    lede: "A new pool in the pre-money is paid for by existing holders.",
-    chart: P([["The ask", "A big pool, in the pre-money"], ["The cost", "A lower real price"], ["Your answer", "Who you’ll hire, and when", 3, true]]),
-    disc: ["p4", ["How big should the pool be?", "What would you trade for a smaller one?"]],
-    src: src("nvca", "vd") },
+  { k: "Convertibles", h: "SAFEs in the pre-money cost the founders.",
+    lede: "The same bracket decides who absorbs the SAFE conversion.",
+    chart: CL("Pre-Money Valuation", "and (y) [includes/excludes] the Convertibles", [["Includes", "SAFEs dilute only the existing holders"], ["Excludes", "SAFEs share the dilution with the new money"], ["Investors ask for", "Includes: the headline stays high", true]]),
+    disc: ["p2", ["Why does one word move millions?", "How do you show it to a founder?"]],
+    src: src("nvca") },
 
   { k: "Liquidation preference", h: "Hold the preference at 1x.",
-    lede: "In a sale, investors get their money back first.",
-    chart: DUO([["1x", "market"], ["2x", "a warning sign", true]], "Above 1x usually means a weak hand or a bad market."),
-    disc: ["p1", ["Why should investors go first?", "When would you accept more than 1x?"]],
-    src: src("nvca", "vd") },
+    lede: "In a sale, investors get their money back before the common.",
+    chart: CL("Liquidation Preference", "1x non-participating [[senior to/pari passu with] existing preferred stock]", [["1x", "The NVCA default, and market"], ["Non-participating", "Money back or convert, the greater"], ["Senior or pari passu", "Does the new money jump the seed?", true]]),
+    disc: ["p3", ["Why should investors go first?", "Why does the seed care about seniority?"]],
+    src: src("nvca") },
 
   { k: "Participation", h: "Don’t let investors get paid twice.",
-    lede: "Money back, or share as common. Not both.",
-    chart: VS(["Non-participating", "b", ["Money back or convert", "The greater of the two", "Market"]], ["Participating", "r", ["Money back, then a share", "Paid twice", "If you must, cap it"]]),
-    disc: ["p2", ["Who pays for participation?", "At what exit does it stop mattering?"]],
-    src: src("nvca", "vd") },
+    lede: "Participating preferred takes its money back, then shares in the rest.",
+    chart: VS(["Non-participating", "b", ["The NVCA default", "Money back or convert", "Market"]], ["Participating", "r", ["Charter alternative", "Money back, then a share", "If you must, cap it"]]),
+    disc: ["p4", ["Who pays for participation?", "At what exit does a cap stop mattering?"]],
+    src: src("nvca", "coi") },
+
+  { k: "Deemed liquidation", h: "A sale counts as a liquidation.",
+    lede: "The preference is paid in a merger, not just a wind-down.",
+    chart: CL("Liquidation Preference", "A deemed liquidation event will trigger payment of the liquidation preferences unless … the Requisite Holders … elect otherwise", [["What counts", "Merger, sale of assets, exclusive license"], ["Who can waive", "The Requisite Holders"], ["Earnouts and escrow", "Don’t reduce the preference", true]]),
+    disc: ["p1", ["Who decides if the preference is waived?", "Who bears an escrow?"]],
+    src: src("nvca", "coi") },
+
+  { k: "Dividends", h: "Keep dividends non-cumulative.",
+    lede: "A cumulative dividend is a preference that grows every year.",
+    chart: CL("Charter § 1 (Dividends)", "only when, as and if declared by the Board of Directors", [["Non-cumulative", "Paid only if the board declares one"], ["Cumulative", "Accrues each year, paid at a sale"], ["Who pays", "The common, at exit", true]]),
+    disc: ["p2", ["Why do startups never pay dividends?", "When is a cumulative dividend a real cost?"]],
+    src: src("coi") },
 
   { k: "Anti-dilution", h: "Take weighted average. Refuse a ratchet.",
-    lede: "If the next round is cheaper, the investor’s price adjusts.",
-    chart: VS(["Weighted average", "b", ["Adjusts part way", "Scaled to the new round", "Market"]], ["Full ratchet", "r", ["Drops all the way", "However little is raised", "Off-market"]]),
+    lede: "If the next round is cheaper, the investor’s conversion price drops.",
+    chart: CL("Charter § 4.4.4 (Anti-dilution)", "CP2 = CP1 * (A + B) / (A + C)", [["Broad-based weighted average", "Drops part way, scaled to the new round"], ["Full ratchet", "Drops all the way, however little is raised"], ["Carve-outs", "Pool grants, conversions, deals", true]]),
     disc: ["p3", ["Why protect investors at all?", "Who pays in a down round?"]],
-    src: src("nvca", "vd") },
+    src: src("coi") },
+
+  { k: "Conversion", h: "Set the IPO threshold low.",
+    lede: "The preferred converts to common on an IPO or a vote.",
+    chart: CL("Mandatory Conversion", "automatically convert in an IPO with gross proceeds of at least $[__] million or upon the written consent of the Requisite Holders", [["High threshold", "A hidden veto on the IPO"], ["The vote", "All preferred together, or each series?"], ["Optional conversion", "Any time, one for one to start", true]]),
+    disc: ["p4", ["How can a threshold block an IPO?", "Why avoid a separate series vote?"]],
+    src: src("nvca") },
+
+  { k: "Pay-to-play", h: "Pay-to-play: invest or lose your preferred.",
+    lede: "An optional charter term. Rare in good markets, common in hard ones.",
+    chart: P([["The rule", "Investors who skip a later round convert to common"], ["Helps", "The company raise in a downturn"], ["Investors push back", "Especially smaller funds", 3, true]]),
+    disc: ["p1", ["Who wants pay-to-play, and when?", "Why does it matter to the founders?"]],
+    src: src("coi") },
+
+  { k: "Redemption", h: "Refuse redemption.",
+    lede: "The NVCA charter’s default: the preferred is not redeemable.",
+    chart: CL("Charter § 6 (Redemption)", "the Preferred Stock is not redeemable at the option of the holder or the Corporation", [["Redemption", "The investor can demand its money back"], ["Effect", "Equity starts to look like debt"], ["Answer", "Keep the default", true]]),
+    disc: ["p2", ["Why would an investor want it?", "What happens if the company can’t pay?"]],
+    src: src("coi") },
+
+  { k: "Counsel and expenses", h: "Cap the investor’s legal fees.",
+    lede: "The company pays the investor’s lawyer at closing.",
+    chart: CL("Counsel and Expenses", "the Company to pay reasonable fees and expenses of one counsel to the Investors[ not to exceed $[___]]", [["One counsel", "Not one per fund"], ["A cap", "Fill in the bracket"], ["Who drafts", "The NVCA form says company counsel", true]]),
+    disc: ["p3", ["Why does the company pay at all?", "Why does who drafts matter?"]],
+    src: src("nvca") },
 
   { k: "Real price", h: "A lower price can be the better deal.",
-    lede: "Terms move more money than the headline.",
+    lede: "Pool, preference, participation and anti-dilution move more money than the headline.",
     chart: P([["Compare", "Whole term sheets"], ["Run the exits", "Low, middle, high"], ["Show the founder", "Dollars, not adjectives", 3, true]]),
     disc: ["p4", ["When is a lower price better?", "How do you show a founder?"]],
     src: src("nvca", "vd") },
 
   { k: "Leverage", h: "Know what you’ll trade.",
-    lede: "Every term has a price. Decide yours before the call.",
-    chart: P([["Hold", "1x, non-participating, weighted average"], ["Trade", "Price, pool size, fees"], ["Leverage", "Another term sheet", 3, true]]),
+    lede: "Every bracket has a price. Decide yours before the call.",
+    chart: P([["Hold", "1x, non-participating, weighted average, no redemption"], ["Trade", "Price, pool size, fees, exclusivity days"], ["Leverage", "Another term sheet", 3, true]]),
     disc: ["p1", ["Where does leverage come from?", "What’s your walk-away?"]],
     src: src("nvca", "vd") },
 ];
