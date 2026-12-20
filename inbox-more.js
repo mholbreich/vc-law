@@ -140,12 +140,12 @@ Object.assign(window.INBOX, {
     "subject": "Am I a \"Major Investor\"?",
     "body": "Hello,\n\nI'm a small investor in Mostly Human AI from the seed. I received a signature page for an Investors' Rights Agreement. Am I a \"Major Investor\"? I'd like to keep receiving financials and keep my pro rata in future rounds. That's all I ask.\n\nThank you,\nRuth Feldman",
     "good": [
-     "Check the definition of Major Investor (a share threshold) and answer her",
+     "Check the definition of Major Investor ($5 million of Series A) and answer her",
      "Explain what Major Investors get (information and pro rata rights) and what others get",
      "Be clear you represent the company",
      "Kind and short, matching her tone"
     ],
-    "model": "Dear Ruth,\n\nThanks for asking. I represent the company, so I can tell you what the agreement says, but not advise you on your own choices.\n\nUnder the draft, a \"Major Investor\" holds at least [threshold] shares of preferred stock. Based on your SAFE converting at the Series A, you'd hold [your number], which is below that, so you wouldn't receive the regular financial reports or the right to buy into future rounds under this agreement.\n\nIf those rights matter to you, the company can consider a side letter. I'll pass your request to Bernard.\n\nBest regards,\n[You]",
+    "model": "Dear Ruth,\n\nThanks for asking. I represent the company, so I can tell you what the agreement says, but not advise you on your own choices.\n\nUnder the term sheet and the draft, a \"Major Investor\" holds at least $5 million of Series A Preferred. Your SAFE converted into Seed Preferred in the seed round, and you aren't buying Series A, so you wouldn't qualify and wouldn't receive the regular financial reports or the right to buy into future rounds under this agreement.\n\nIf those rights matter to you, the company can consider a side letter. I'll pass your request to Bernard.\n\nBest regards,\n[You]",
     "follow": {
      "from": "Ruth Feldman",
      "body": "Thank you. That's very clear. I'd appreciate it if Bernard would consider it.\n\nRuth"

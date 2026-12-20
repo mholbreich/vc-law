@@ -69,7 +69,7 @@ window.PLANS = {
     ] },
   6: { rows: [
       [5, "Open", ["Who controls the company after the Series A? Write a name."]],
-      [10, "The case: “The fine print”", ["Recap the chapter"]],
+      [10, "The case: “Who decides”", ["Recap the chapter"]],
       [20, "The board and the vetoes", ["2-2-1 and who picks the independent", "Protective provisions", "Charter or stockholder agreement"]],
       [15, "Investor rights", ["Drag-along", "Information rights and Major Investors", "Pro rata · ROFR and co-sale · registration rights"]],
       [10, "What a director owes", ["Duties run to the company, not the fund", "Company counsel represents the company"]],
