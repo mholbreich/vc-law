@@ -171,6 +171,20 @@
     ${W.map((w) => `<div id="tn-${w.n}" class="tclass"><h2><a href="#week-${w.n}">Class ${w.n} · ${esc(w.date)}</a>: ${esc(w.title)}</h2>${(SL[w.n] || []).length || (window.INBOX || {})[w.n] ? `<p class="tlinks">${(SL[w.n] || []).map(([t, u]) => `<a class="btn" href="${esc(u)}">Slides: ${esc(t)} →</a>`).join("")}${(window.INBOX || {})[w.n] ? `<a class="btn ibbtn" href="#inbox-${w.n}">Practice inbox and model answers →</a>` : ""}<a class="ghost" href="#teacher" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ All classes</a></p>` : ""}${window.teacherNotes(w.n) || `<p class="quiet">No notes yet.</p>`}</div>`).join("")}</div>`;
   };
   document.addEventListener("click", (e) => {
+    const pb = e.target.closest && e.target.closest(".trprint"); if (!pb) return;
+    e.preventDefault();
+    const run = pb.closest(".trun"), box = pb.closest(".tclass"), h = box ? box.querySelector("h2") : document.querySelector("main h1");
+    const c = run.cloneNode(true); c.querySelectorAll(".trprint").forEach((x) => x.remove());
+    const w = window.open("", "_blank"); if (!w) return;
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Run of show</title><style>
+      body{font-family:"Hanken Grotesk",Helvetica,Arial,sans-serif;color:#10110F;margin:28px;font-size:12pt}
+      h1{font-family:Georgia,serif;font-weight:500;font-size:20pt;margin:0 0 4px}h3{font-size:11pt;font-weight:500;color:#4d575b;margin:0 0 14px}h3 span{margin-left:8px}
+      ol{list-style:none;margin:0;padding:0}ol>li{display:grid;grid-template-columns:60px 54px 1fr;gap:10px;padding:7px 0;border-top:1px solid #ccc;break-inside:avoid}
+      .tt0{font-family:Georgia,serif;font-size:13pt}.tm{color:#4d575b;font-size:10pt}b{font-size:12.5pt}ul{margin:3px 0 0;padding-left:18px}ul li{margin:1px 0}
+      .brk,.gst{background:#f0f0ee}.tnote{margin-top:12px;font-size:10pt;color:#4d575b}</style></head><body><h1>${h ? h.textContent : ""}</h1>${c.innerHTML}<script>onload=()=>print()<\/script></body></html>`);
+    w.document.close();
+  });
+  document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-show]");
     if (b) {
       e.preventDefault();
@@ -188,8 +202,8 @@
   if (ok()) { const nav = document.getElementById("nav"); if (nav) nav.insertAdjacentHTML(PRIVATE ? "afterbegin" : "beforeend", `<a href="#teacher" data-s="teacher">${PRIVATE ? "Teaching" : "Teacher"}</a>`); }
   const clock = (m) => { const h = Math.floor(m / 60), mm = m % 60; return `${h > 12 ? h - 12 : h}:${String(mm).padStart(2, "0")}`; };
   const runShow = (pl) => { let at = 16 * 60 + 30; const total = pl.rows.reduce((a, r) => a + r[0], 0);
-    return `<div class="trun"><h3>Run of show <span>4:30 to ${clock(16 * 60 + 30 + total)} pm · ${total} minutes</span></h3><ol>${pl.rows.map(([m, what, how]) => { const s = at; at += m;
-      return `<li class="${/^Break/.test(what) ? "brk" : /^Guest/.test(what) ? "gst" : ""}"><span class="tt0">${clock(s)}</span><span class="tm">${m} min</span><div><b>${esc(what)}</b>${how ? `<p>${esc(how)}</p>` : ""}</div></li>`; }).join("")}</ol>${pl.note ? `<p class="tnote">${esc(pl.note)}</p>` : ""}</div>`; };
+    return `<div class="trun"><h3>Run of show <span>4:30 to ${clock(16 * 60 + 30 + total)} pm · ${total} minutes <button type="button" class="trprint">Print</button></span></h3><ol>${pl.rows.map(([m, what, how]) => { const s = at; at += m;
+      return `<li class="${/^Break/.test(what) ? "brk" : /^Guest/.test(what) ? "gst" : ""}"><span class="tt0">${clock(s)}</span><span class="tm">${m} min</span><div><b>${esc(what)}</b>${Array.isArray(how) ? (how.length ? `<ul>${how.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") : how ? `<p>${esc(how)}</p>` : ""}</div></li>`; }).join("")}</ol>${pl.note ? `<p class="tnote">${esc(pl.note)}</p>` : ""}</div>`; };
   window.teacherNotes = function (n) {
     if (!ok()) return "";
     const t = N[n] || { blocks: [] }, hy = (window.HYPOS || {})[n] || [], pl = (window.PLANS || {})[n];
