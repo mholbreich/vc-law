@@ -49,7 +49,7 @@ window.PLANS = {
       [5, "The case: “The first hires”", ["Dana, Eli and Farah"]],
       [10, "Fully diluted: what “1%” really means", ["Counts everything that could be stock", "1% of outstanding v. fully diluted", "Which number did Dana’s offer use?", "Cap table tool: Fully diluted column"]],
       [15, "Vesting, the cliff and back-weighting", ["4 years, 1-year cliff", "Back-weighting", "Who has had equity?"]],
-      [10, "ISO, NSO, RSU, and the 409A", ["ISO v. NSO v. RSU", "409A and the strike price", "Dana’s exercise example", "Tax tool: two scenarios"]],
+      [10, "The 409A, ISO v. NSO, and QSBS", ["The 409A: what it is, the safe harbor, refresh after a round", "ISO v. NSO: advisors get NSOs", "Exercising early for QSBS: the window and the cost", "Tax tool: two scenarios"]],
       [10, "Leaving: post-termination exercise periods", ["The 90-day window", "Why: ISOs lapse to NSOs after 3 months", "Who it traps", "Extensions: 5 to 10 years"]],
       [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: pairs explain Dana’s grant in two minutes; the hypotheticals"]],
       [10, "Break", []],

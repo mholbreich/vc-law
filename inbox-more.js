@@ -681,35 +681,107 @@ Object.assign(window.INBOX, {
  }
 });
 window.INBOX[4] = {
- skill: "Explain it so a non-lawyer understands. Could Dana act on your answer?",
- intro: "The seed money is in and the company is hiring. You are company counsel. Reply to each email as it arrives.",
- debrief: [],
- mail: []
-};
-window.INBOX[4].mail.push({
- "id": "dn",
- "at": 0,
- "from": "Dana Park",
- "role": "First engineer, Mostly Human AI",
- "subject": "Sorry, a few questions!",
- "body": "Hi! Sorry to bother you!\n\nNow that I'm officially on payroll, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. My friend at Google said I should file an 83(b). What is that and is the deadline real?\n5. If I leave, do I lose everything?\n6. If we get bought, what happens to my options?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid $1.21 and I pay $0.0001?",
- "good": [
-  "Answer the factual questions about the plan in plain English",
-  "Percent = her options divided by fully diluted shares",
-  "Strike is set at fair market value when granted; it's low because she joined at incorporation",
-  "Options are a right to buy; exercising costs money and has tax effects",
-  "83(b) applies to restricted stock or early exercise, within 30 days",
-  "Leaving: unvested options end; vested options usually must be exercised within about 90 days",
-  "Acquisition depends on the plan and the deal",
-  "Personal tax choices: own adviser"
- ],
- "model": "Hi Dana,\n\nNot a bother at all. These are good questions. Here's how the company's plan works:\n\n1. 250,000 options is about [x]% of the company on a fully diluted basis.\n2. The strike is what you pay per share when you exercise. It's set at the stock's value when you were granted, and it's tiny because you joined at the very start. Not a typo!\n3. You own options, which are a right to buy shares. Buying (exercising) all 250,000 would cost about $25, but it can have tax consequences.\n4. An 83(b) election applies when you own stock that's still vesting, for example if you exercise early. If you do, the 30-day deadline is real and can't be extended.\n5. If you leave, unvested options end. Vested options usually have to be exercised within about 90 days.\n6. In a sale, it depends on the plan and the deal. Options can be assumed, cashed out or sometimes sped up.\n\nOn P.S.: yes. Investors buy preferred stock with extra rights, and your price was set years earlier.\n\nI represent the company, so for what you should do personally, please talk to a tax adviser.\n\nBest,\n[You]",
- "follow": {
+ skill: "Price it right, and explain it plainly. Did you tie each grant to the 409A, and tell each person what they can do and what it costs?",
+ intro: "The $20M seed is in, payroll has started, and Mostly Human AI is hiring. You are company counsel. Reply to each email as it arrives.",
+ debrief: [
+ "What percent did you tell Dana, and why that denominator? Is she worse off as it falls?",
+ "Bernard wanted to grant Farah at last year’s $0.18. Why couldn’t you use it, and what does a new 409A buy the company?",
+ "Why is a common share worth about $2.28 when the funds paid about $7.30?",
+ "Why does early exercise for QSBS cost Eli so much more now than a year ago? When does the QSBS window close?",
+ "Should a company tell employees to exercise?",
+ "Why does Nina get NSOs, not ISOs? What’s the tax difference?"
+],
+ mail: [
+ {
+  "id": "dn",
+  "at": 0,
   "from": "Dana Park",
-  "body": "This is SO helpful, thank you!! Printing it out. One more: what's a tax adviser? 😅 Kidding. Mostly.\n\nDana"
+  "role": "First engineer, Mostly Human AI",
+  "subject": "Sorry, a few questions!",
+  "body": "Hi! Sorry to bother you!\n\nNow that I'm officially on payroll, I realized I don't really understand my equity. My offer letter says 250,000 options. A few questions:\n\n1. Is 250,000 a lot? What percent of the company is that?\n2. What's a strike price? Mine says $0.0001. Is that a typo??\n3. Do I own the shares now, or do I have to buy them?\n4. It also says \"four-year vesting with a one-year cliff.\" What falls off the cliff?\n5. If I leave, do I lose everything?\n\nSorry, that's a lot!\n\nDana\n\nP.S. Is it normal that the VCs paid about $7.30 a share and I pay $0.0001?",
+  "good": [
+   "Be warm: no question is dumb, and answer each one in plain English",
+   "Percent: her options divided by fully diluted shares (all shares, all options, the unused pool, and the SAFEs as converted), about 1.8%. It falls as the company raises and hires, which is normal",
+   "Strike: what she pays per share to buy, set at the 409A value of common on her grant date. Tiny because she was granted at formation",
+   "Options are a right to buy, not shares. Buying all 250,000 costs about $25, but exercising can be taxed",
+   "The cliff: nothing vests for a year, then 25% at once, then monthly. If she leaves, unvested options end and vested ones usually must be bought within 90 days",
+   "P.S.: the funds bought SAFEs that will become preferred stock at about $7.30. Preferred has rights her common doesn't, and her price was set when the company was worth almost nothing",
+   "The firm represents the company, so her personal tax choices go to her own adviser"
+  ],
+  "model": "Hi Dana,\n\nNot a bother at all. These are good questions. Here's how the company's plan works:\n\n1. About 1.8% of the company. That counts every share, every option and the seed investors' SAFEs as if they had already turned into stock (\"fully diluted\"). It will shrink as we raise money and hire. That's normal, and each share should be worth more.\n2. The strike is what you pay for each share when you buy. It's set at the value of a common share on the day of your grant, and you got yours when the company was brand new. Not a typo!\n3. Not yet. An option is a right to buy. Buying (\"exercising\") all 250,000 would cost about $25, but it can trigger tax, so talk to a tax adviser before you do.\n4. Nothing vests in your first year. On your one-year date, 25% vests at once, and the rest vests monthly over the next three years.\n5. No. If you leave, the unvested part ends, but you keep what has vested. You usually have 90 days after you leave to buy those shares.\n\nOn the P.S.: yes, that's normal. The seed funds bought SAFEs that will turn into preferred stock at about $7.30 a share. Preferred gets paid back first in a sale and has rights your common stock doesn't. And your price was set when the company was worth almost nothing. Someone hired today will pay much more than you.\n\nI represent the company, so for what you should do personally, please talk to a tax adviser.\n\nBest,\n[You]",
+  "follow": {
+   "from": "Dana Park",
+   "body": "This is SO helpful, thank you!! Printing it out. One more: what's a tax adviser? 😅 Kidding. Mostly.\n\nDana"
+  }
+ },
+ {
+  "id": "fv",
+  "at": 6,
+  "from": "Bernard Walsh",
+  "role": "CEO, Mostly Human AI",
+  "subject": "Farah's grant (can we use the old price?)",
+  "body": "Hi,\n\nFarah, our new VP Sales, starts Monday. I told her 350,000 options. Can we grant them at $0.18 like Eli's? Our 409A from last spring is still under a year old, so we're covered, right?\n\nIf we need a new one, can the board (the three of us) just pick a number, like $0.50? The 409A firm wants $4K and three weeks.\n\nAlso, Farah's friend says the new number could be over $2. How can it jump from $0.18? And if the funds paid $7.30, why isn't it $7.30?\n\nBernard",
+  "good": [
+   "Lead with the answer: no grant at $0.18. Order a new 409A now and grant after it's in",
+   "The $20M seed made the old 409A stale. The safe harbor needs an independent appraisal no more than 12 months old with nothing material since, and a round is the most material thing there is",
+   "What the safe harbor buys: the IRS has to show the value was grossly unreasonable. Without it, the company has to defend its own number",
+   "A strike below fair market value is a discounted option: it can't be an ISO, Farah is taxed on the spread as it vests, plus a 20% additional tax and interest, and the company has withholding and reporting exposure",
+   "The board can't just pick $0.50 after a $20M round. The $4K appraisal is cheap insurance",
+   "Why it jumped, and why it's below $7.30: the round is the best evidence of value, so the appraiser works back from the $100M cap. Common has no preference, no special rights and can't be sold, so it's worth a fraction of the preferred, here about $2.28",
+   "Process: the board approves the grant at the 409A value on or after the report date, the offer letter says \"fair market value on the grant date\" rather than a number, and a new 409A comes every 12 months and after each round"
+  ],
+  "model": "Bernard,\n\nShort answer: no on $0.18, and no on picking a number. Let's order the new 409A today.\n\nWhy the old one doesn't work: a 409A protects us only if it's less than a year old and nothing big has happened since. A $20M round is as big as it gets. The funds just put a price on the company.\n\nWhat goes wrong if we use it: an option priced below the stock's real value can't be an ISO, and Farah gets taxed on the spread as it vests, plus a 20% penalty tax and interest. The company has its own withholding problem. A board-picked $0.50 has the same risk, with nothing to back it up. With an independent appraisal, the IRS has to prove the value was way off. That's what the $4K buys.\n\nWhy over $2, and why not $7.30: last year there was no round to price against. Now there is, so the appraiser works back from the $100M cap. But the funds will get preferred stock, which is paid first in a sale and has rights common doesn't, and common can't be sold. So common comes in at a fraction of the preferred price. I'd expect about $2.28.\n\nNext steps: I'll get the appraiser started. When the report is in, the board approves Farah's grant at that value. Her offer letter should say the strike is fair market value on the grant date, not a number. Please don't promise anyone a strike price.\n\n[You]",
+  "follow": {
+   "from": "Bernard Walsh",
+   "body": "Ugh, fine. $4K it is. Farah will love that her strike is 12x Eli's. 🙃\n\nB."
+  }
+ },
+ {
+  "id": "ex",
+  "at": 12,
+  "from": "Eli Brooks",
+  "role": "Head of product, Mostly Human AI",
+  "subject": "Should we all exercise now?",
+  "body": "Hi! 👋\n\nAt all-hands Bernard told everyone to exercise their options now \"so the QSBS clock starts,\" and said whoever waits is leaving money on the table.\n\nShould I? I have 200,000 options at $0.18, so $36K, which is most of my savings. Now that the new 409A is $2.28, is it too late? And should the company be telling people to do this?\n\nEli",
+  "good": [
+   "QSBS applies to stock, not options. The holding clock starts when he owns shares: at exercise, or at early exercise with an 83(b)",
+   "The 2025 rules: 50% of the gain excluded after 3 years, 75% after 4, 100% after 5, up to $15M",
+   "The company has to be a qualified small business when the stock is issued: no more than $75M in gross assets. After $20M raised it is. After the Series A it won't be, so shares bought later may not qualify",
+   "Cost: $36K in cash, and tax on the spread. At the new 409A that's $2.10 a share, or $420K. For ISOs that counts for AMT; for NSOs it's ordinary income now",
+   "The best time to exercise is right after the grant, when the spread is near zero. Now it costs real money",
+   "The company can offer early exercise and explain the rules, but shouldn't push people. Employees can lose the cash if the company fails",
+   "Bernard's all-hands advice is a problem. Fix it with a short, accurate note to the team, and tell everyone to see their own tax adviser"
+  ],
+  "model": "Eli,\n\nGood questions. I represent the company, so for your own decision please talk to a tax adviser. Here's how it works.\n\nQSBS only counts for stock, not options. Your clock starts when you buy the shares. Under the current rules, if you hold the stock for 3 years, half the gain is tax-free; at 4 years, 75%; at 5 years, all of it, up to $15M.\n\nThere's also a deadline nobody mentions. The company has to have $75M or less in assets when you buy the stock. Today it does. After a big round it won't, and shares you buy after that may not qualify. So there's a real reason to think about it now.\n\nThe cost: $36,000 in cash, plus tax on the gap between your $0.18 strike and the $2.28 value, which is $420,000. If your options are ISOs, that gap counts toward the alternative minimum tax. If they're NSOs, it's ordinary income now. A year ago the gap was almost zero, and exercising would have cost you $36,000 and no tax.\n\nIt's also real risk. If the company fails, the money is gone.\n\nOn your last question: the company can offer early exercise and explain the rules, but it shouldn't tell people what to do. I'll send Bernard a short note for the team that explains the trade-offs and points everyone to their own adviser.\n\n[You]",
+  "follow": {
+   "from": "Eli Brooks",
+   "body": "Ok, $420K of AMT exposure was not in my plan. 😅 Talking to a tax person this week. Thanks for the note to the team, people were freaking out.\n\nE."
+  }
+ },
+ {
+  "id": "ad",
+  "at": 18,
+  "from": "Bernard Walsh",
+  "role": "CEO, Mostly Human AI",
+  "subject": "Equity for our advisor",
+  "body": "Hi,\n\nI told Nina Shah, who ran growth at a big scheduling app, she'd get 0.5% as an advisor. She's helping with customers and says she'll introduce us to some VCs too.\n\nCan we just give her ISOs like everyone else? They seem better.\n\nAlso, do we have to file anything for all these grants?\n\nBernard",
+  "good": [
+   "ISOs are only for employees. Nina is an advisor, so she gets NSOs",
+   "The difference: an NSO is taxed as ordinary income on the spread when exercised. An ISO has no regular tax at exercise (AMT may apply), and if held 2 years from grant and 1 year from exercise, the whole gain is long-term capital gain",
+   "ISOs also have limits: $100K a year can first become exercisable, and they become NSOs 3 months after leaving",
+   "Turn 0.5% into a share count (about 68,500 shares fully diluted). Market for an advisor is usually 0.25% to 0.5%, vesting over 2 years",
+   "Paper it: a written advisor agreement with IP assignment and confidentiality, and board approval of the grant at the 409A price",
+   "Rule 701 covers grants to advisors only for real services, not for helping raise money. Equity for VC introductions is a problem, and paying for intros can raise broker-dealer issues",
+   "Every grant is a securities offering. Rule 701 exempts it if grants stay under the greatest of $1M, 15% of assets or 15% of the class in any 12 months. Plus state notice filings"
+  ],
+  "model": "Bernard,\n\nNina gets NSOs, not ISOs. ISOs are only for employees.\n\nThe difference, in short: with an NSO, she pays ordinary income tax on the gap between the strike and the stock's value when she exercises. With an ISO, there's no regular tax at exercise, and if the employee holds the shares long enough, the whole gain is taxed as capital gain. That's why ISOs seem better. But they come with limits, and advisors can't have them.\n\nFor Nina:\n• Grant a number of shares, not a percent. 0.5% is about 68,500 shares today. Market for an advisor is usually 0.25% to 0.5%, vesting over two years.\n• Sign an advisor agreement first, with IP assignment and confidentiality.\n• The board approves the grant at the new 409A price.\n\nOne thing to fix: the equity should be for her help with customers, not VC introductions. The exemption we rely on for employee and advisor grants (Rule 701) doesn't cover help raising money, and paying people for introductions to investors raises its own securities problems.\n\nFilings: every grant is technically a sale of securities. Rule 701 covers ours as long as we stay under its yearly limits, which we will. Some states want a short notice filing. I'll keep track.\n\n[You]",
+  "follow": {
+   "from": "Bernard Walsh",
+   "body": "Ok, NSOs, customers only, and a real agreement. Nina says 0.4% over two years is fine. 👍\n\nB."
+  }
  }
-});
-window.INBOX[4].debrief.push("Dana asked six questions. Which could you answer, and which did you send to her own adviser?");
+]
+};
 
 /* Founder departures joined the tax class (class 9). */
 (function () {

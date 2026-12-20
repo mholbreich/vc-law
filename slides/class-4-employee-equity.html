@@ -114,6 +114,7 @@ const S = {
   i422: ["26 U.S.C. § 422 (ISOs)", "https://www.law.cornell.edu/uscode/text/26/422"],
   r409: ["Treas. Reg. § 1.409A-1(b)(5) (stock rights; valuation)", "https://www.law.cornell.edu/cfr/text/26/1.409A-1"],
   i83: ["26 U.S.C. § 83(b)", "https://www.law.cornell.edu/uscode/text/26/83"],
+  i1202: ["26 U.S.C. § 1202 (QSBS)", "https://www.law.cornell.edu/uscode/text/26/1202"],
   r833: ["Treas. Reg. § 1.83-3(a)(2) (non-recourse notes)", "https://www.law.cornell.edu/cfr/text/26/1.83-3"],
   i7872: ["26 U.S.C. § 7872 (below-market loans)", "https://www.law.cornell.edu/uscode/text/26/7872"],
   sox: ["Exchange Act § 13(k), 15 U.S.C. § 78m(k) (Sarbanes-Oxley § 402)", "https://www.law.cornell.edu/uscode/text/15/78m"],
@@ -224,17 +225,16 @@ const SLIDES = [
     disc: ["p2", ["Why does Eli want this?", "What does he risk?", "Dana could do it for $25. Should she?"]],
     src: src("i83", "carta") },
 
-  { k: "Exercise loans", h: "Eli wants a loan. If you do it, make it real.",
-    lede: "A note for the $36,000, secured by the shares.",
-    chart: `<table class="ask"><tr><th>Issue</th><th>Rule</th></tr>
-      <tr><td>Recourse</td><td>Full recourse. A non-recourse note is treated as an option: the early exercise does nothing.</td></tr>
-      <tr data-step="1"><td>Interest</td><td>At least the IRS rate (the AFR), or imputed interest is taxed</td></tr>
-      <tr data-step="1"><td>Board</td><td>Board approves it. Bernard’s yes is not enough.</td></tr>
-      <tr data-step="2"><td>Forgiven</td><td>Taxable income to Eli</td></tr>
-      <tr data-step="2"><td>IPO</td><td>Sarbanes-Oxley bans loans to executive officers. Repay before filing.</td></tr></table>
-      <p class="callout" data-step="3">Market answer: rare at startups. Most say no.</p>`,
-    disc: ["p3", ["“Bernard already said yes.” Is that enough?", "Why does recourse matter?", "What will the investors think?"]],
-    src: src("r833", "i7872", "sox") },
+  { k: "QSBS", h: "Exercise for QSBS? Know the cost.",
+    lede: "QSBS counts stock, not options. The clock starts when you buy.",
+    chart: `<table class="ask"><tr><th>Rule</th><th>What it means for Eli</th></tr>
+      <tr><td>Hold 3 / 4 / 5 years</td><td>50% / 75% / 100% of the gain tax-free, up to $15M</td></tr>
+      <tr data-step="1"><td>$75M gross assets</td><td>Must be true when the stock is issued. True now; not after a big round.</td></tr>
+      <tr data-step="2"><td>A year ago</td><td>$36,000, no tax: the spread was about zero</td></tr>
+      <tr data-step="2"><td>Today</td><td>$36,000 plus tax on a $420,000 spread (AMT for ISOs)</td></tr></table>
+      <p class="callout" data-step="3">The company can explain and offer early exercise. It shouldn’t tell people to do it.</p>`,
+    disc: ["p3", ["Bernard told everyone to exercise now. Right call?", "When does the QSBS window close?", "Who loses if the company fails?"]],
+    src: src("i1202") },
 
   { k: "Leaving", h: "Leave, and you have 90 days to buy.",
     lede: "Unvested options end. Vested ones must be bought, fast.",
