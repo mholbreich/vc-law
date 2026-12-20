@@ -996,10 +996,10 @@ function inboxView(n) {
       pane = `<div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.subject)}</b><span>From ${esc(m.from)}, ${esc(m.role)}</span></div></div><div class="ibbody">${para(m.body)}</div>`;
       if (!r) pane += `<label class="f w">Your reply<textarea id="ibtext" rows="9" placeholder="Write your reply as you would send it.">${esc(S.draft && S.draft[m.id] || "")}</textarea></label><p><button type="button" id="ibsend">Send</button></p>`;
       else pane += `<div class="ibsent"><span class="quiet">You replied</span>${para(r.text)}</div>
-        <div class="ibbody ibfollow"><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.follow.from, 36) : ""}<div class="ibhead"><b>Re: ${esc(m.subject)}</b><span>From ${esc(m.follow.from)}</span></div></div>${para(m.follow.body)}</div>
         <div class="ibcheck"><b>Check your reply</b><ul>${(window.CHECK || []).concat(box.skill ? [box.skill] : []).map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>
         <details><summary>What a strong reply does</summary><ul>${m.good.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></details>
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
+        <details class="ibnext"><summary>What comes back next, if your reply covered those points</summary><p class="quiet" style="margin:8px 0">This reply is written in advance. It assumes a strong answer, not your exact words.</p><div class="ibbody ibfollow"><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.follow.from, 36) : ""}<div class="ibhead"><b>Re: ${esc(m.subject)}</b><span>From ${esc(m.follow.from)}</span></div></div>${para(m.follow.body)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
     }
     if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="inbox"><div class="iblist"></div><div class="ibpane">${pane}</div></div>`;
