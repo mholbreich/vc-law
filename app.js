@@ -65,7 +65,7 @@ function schedRow(w, glance) {
   <div class="scbody"><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + i + ".dateNote", w.dateNote)}</p>` : ""}
     <p class="scp"><span class="sck">Practice</span>${ed("W." + i + ".focus", w.focus)}</p>
     <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${guestLine(w)}</span></p>
-    ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${schedReads(w)}</div></li>`;
+    ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${(window.INBOX || {})[w.n] ? `<p class="scp"><span class="sck">Inbox</span><a href="#inbox-${w.n}">Practice inbox: ${window.INBOX[w.n].mail.length} emails to answer in class →</a></p>` : ""}${schedReads(w)}</div></li>`;
 }
 const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
@@ -133,6 +133,7 @@ function weekView(n) {
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${guestLine(w)}</p></div></div>
+  ${(window.INBOX || {})[n] ? `<a class="ibcta" href="#inbox-${n}"><span class="ibk">In class · Practice inbox</span><b>${window.INBOX[n].mail.length} email${window.INBOX[n].mail.length === 1 ? "" : "s"} from the partner, the client and others</b><span class="ibd">Reply to each one as you would in practice. Nothing is sent.</span><span class="ibgo">Open the inbox →</span></a>` : ""}
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
   ${n === 1 ? `<a class="tw" href="#values"><span class="quiet">In class</span><b>The values survey</b><span class="quiet">Pick five values, then cut to three. We look at the whole class’s answers together.</span></a>` : ""}
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
@@ -140,7 +141,6 @@ function weekView(n) {
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
   ${cs ? `<h2>The case</h2><h3 style="margin-top:0">${ed("K." + ck(cs) + ".title", cs.title)}</h3><p>${ed("K." + ck(cs) + ".body", cs.body)}</p>` : ""}
   ${ex.map((e) => `<div class="ask"><p><b>${esc(e.title)}</b> · ${esc(e.role)}</p><p>${esc(e.prompt)}</p></div>`).join("")}
-  ${(window.INBOX || {})[n] ? `<a class="tw" href="#inbox-${n}"><span class="quiet">In class</span><b>Practice inbox</b><span class="quiet">${window.INBOX[n].mail.length} email${window.INBOX[n].mail.length === 1 ? "" : "s"} from the partner, the client and others. Reply to each one as you would in practice.</span><span class="go">Open the inbox →</span></a>` : ""}
   ${w.scenarios && w.scenarios.length ? `<h2>Try it in the tools</h2><p class="quiet" style="margin-top:0">Each button opens a tool set up for this class. It replaces the numbers you had in that tool.</p>${scenButtons(w)}` : w.tools.length ? `<p class="quiet">Tools: ${w.tools.map((t) => `<a href="#${t}">${TOOL[t]}</a>`).join(", ")}</p>` : ""}
   <p style="margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">${prev ? `<a href="#week-${prev.n}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#week-${next.n}">${esc(next.title)} →</a>` : ""}</p></div>`;
 }
