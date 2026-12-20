@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
 /* Same brand as the course site. Every colored surface uses one brand pair (background / ink):
-   red #EA342A / ink #10110F · lime #D3F565 / olive #354214 · blue #467DFF / ink #10110F · carbon #303A3E / paper #EFEFEC
+   Brand sheet pairs (accent with its darker shade): red #EA342A / wax #450A10 · lime #D3F565 / olive #354214 · grey #A9B0B2 / carbon #303A3E · blue #467DFF / navy #19285C
    wax #450A10 / red #EA342A · sig navy #19285C / blue #467DFF · olive #354214 / lime #D3F565.
    Charts: blue = focus, red = the one highlight, copy grey #A9B0B2 = everything else. */
 :root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#303A3E;--line:#A9B0B2;--card:#fff;
@@ -36,7 +36,7 @@ h2{font-size:56px}
 .p1{background:var(--wax);color:var(--red)}
 .p2{background:var(--olive);color:var(--lime)}
 .p3{background:var(--sig);color:var(--blue)}
-.p4{background:var(--carbon);color:var(--paper)}
+.p4{background:var(--carbon);color:var(--copy)}
 .src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
 .src a{color:var(--mute)}
 .foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
@@ -48,7 +48,7 @@ h2{font-size:56px}
 .pb>span{font-size:18px;color:var(--mute);text-align:right}
 .bar{display:flex;height:40px;gap:2px}
 .bar i{display:flex;align-items:center;font-style:normal;font-size:19px;font-weight:700;padding:0 12px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
-.bar i.f{background:var(--blue);color:var(--ink)}.bar i.h{background:var(--red);color:var(--ink)}.bar i.r{background:var(--rest);color:var(--ink);justify-content:flex-end}
+.bar i.f{background:var(--blue);color:var(--sig)}.bar i.h{background:var(--red);color:var(--wax)}.bar i.r{background:var(--rest);color:var(--carbon);justify-content:flex-end}
 .bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
 .bar .ol{align-self:center;font-size:19px;font-weight:700;margin-left:10px;white-space:nowrap}
 /* Columns */
@@ -68,11 +68,11 @@ h2{font-size:56px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
 .cards>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:6px;color:var(--ink)}
-.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--ink)}
+.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--wax)}
 /* Two labeled columns of cards */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .pill{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:12px}
-.pill.b{background:var(--blue);color:var(--ink)}.pill.r{background:var(--red);color:var(--ink)}
+.pill.b{background:var(--blue);color:var(--sig)}.pill.r{background:var(--red);color:var(--wax)}
 .vc{background:var(--paper);border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:12px}
 .vc.r{border-left-color:var(--red)}
 .vc b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
@@ -82,16 +82,16 @@ table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}ta
 table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
-.title{background:var(--blue);color:var(--ink);justify-content:center}
-.title h1{font-size:150px;letter-spacing:-.03em;color:var(--ink)}
-.title .lede{color:var(--ink);font-size:34px;max-width:30ch}
-.title .kick{color:var(--ink);position:absolute;top:56px;left:72px;right:72px}
+.title{background:var(--blue);color:var(--sig);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
+.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
+.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
 .title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
 /* Tooltip, controls, gate */
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
 #nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
 #nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
-#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--ink);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--wax);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
 #gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
 #gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
 @media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
@@ -407,6 +407,6 @@ if (isT && new Date() < RELEASE) document.getElementById("tbar").style.display =
 if (!isT && new Date() < RELEASE) { document.getElementById("gate").style.display = "flex"; deck.remove(); document.getElementById("nav").remove(); }
 else show();
 </script>
-<a id="backlink" href="../index.html#teacher" style="position:fixed;bottom:18px;left:18px;z-index:99;font:600 13px Hanken Grotesk,sans-serif;color:#EFEFEC;background:rgba(48,58,62,.85);padding:6px 12px;border-radius:99px;text-decoration:none">← Teaching materials</a>
+<a id="backlink" href="../index.html#teacher" style="position:fixed;bottom:18px;left:18px;z-index:99;font:600 13px Hanken Grotesk,sans-serif;color:#A9B0B2;background:#303A3E;padding:6px 12px;border-radius:99px;text-decoration:none">← Teaching materials</a>
 </body>
 </html>
