@@ -54,7 +54,7 @@ window.HYPOS = {
       q: "Can he?",
       a: "Grants must be at fair market value. A signed term sheet is a material event that can make the old 409A stale, and a discount option risks 409A penalties for the employee (income at vesting, a 20% additional tax, interest). Get a new valuation, or grant before the term sheet with the board on notice." },
     { t: "Eli’s loan",
-      f: "Eli wants to early-exercise 200,000 options at $0.76 ($152,000) with a company loan, interest-free and non-recourse, and file an 83(b).",
+      f: "Eli wants to early-exercise 200,000 options at $0.18 ($36,000) with a company loan, interest-free and non-recourse, and file an 83(b).",
       q: "What does the board need to know before it approves?",
       a: "Non-recourse loans can make the exercise look like an option, not a purchase, for tax purposes. Below-market interest raises § 7872 issues. Sarbanes-Oxley bans loans to executive officers if the company later goes public. Use a full-recourse note at the applicable federal rate. Eli needs his own tax adviser." }
   ],

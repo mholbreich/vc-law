@@ -1,6 +1,6 @@
 /* The story of Mostly Human AI, told as a narrative that reveals itself over the semester.
    w = the class the chapter goes with. A chapter appears a week before that class.
-   Keep the numbers in step with the cap table defaults (SAFEs $20M at a $100M post-money cap, Seed $30M at $170M pre,
+   Keep the numbers in step with the cap table defaults (pre-seed SAFEs $850K at $25M, seed SAFEs $20M at $100M, priced Seed $30M at $170M pre,
    Series A $120M at $880M pre, Series B $1B at $9B pre) and with the practice inboxes. */
 window.STORY = [
   { w: 1, t: "The demo",
@@ -12,8 +12,8 @@ window.STORY = [
         "The founders want to incorporate this week. Bernard has ideas. First, he wants to be a Texas company, because he read that Elon moved his. Second, instead of ordinary vesting, what if each founder vests on milestones: Abigail when the product ships, Bernard when the money is raised, Charlie when the first thousand users sign up? It sounds fair. It is a drafting nightmare.",
         "There is a second problem nobody mentions until later. Before the lawyers were hired, Bernard found a stock agreement online and had Charlie sign it. It says his shares vest “on the seed.” No one remembers reading it closely. Someone will, eventually."] },
   { w: 3, t: "Easy money",
-    p: ["It’s an AI company, so the money is big from the start. Bernard sets out to raise $20 million on SAFEs at a $100 million post-money cap. Ruth Feldman, a retired executive who has backed a dozen startups, signs YC’s MFN SAFE for $300,000 with no cap, and asks for nothing else. Marcus Lee is different. A finance professor who “knows how these work,” he calls $100 million delusional and offers $1 million at a $20 million cap, plus options on the side, “off email.” Bernard goes to market instead, and the round fills at $100 million. Ruth takes the cap under her MFN. Then Marcus comes back, and asks for a full ratchet.",
-        "A year later Tom Brandt of Juniper Ventures leads a $30 million seed at a $170 million pre-money valuation. Tom likes Bernard. Tom likes the demo even more. The founders are suddenly worth more on paper than any of them has ever been worth in anything.",
+    p: ["The first checks come from angels. Ruth Feldman, a retired executive who has backed a dozen startups, and two of Bernard’s friends sign YC’s MFN SAFE with no cap, $600,000 in all. Then Bernard’s old boss, Leo, asks for a cap, and Bernard gives him $25 million without thinking about what the MFN means. It’s an AI company, so the real money is big: Bernard sets out to raise a $20 million seed from funds at a $100 million post-money cap. Marcus Lee, a finance professor who “knows how these work,” calls that delusional and offers $1 million at a $20 million cap, plus warrants on the side, “off email.” Bernard goes to market instead, and the round fills at $100 million. Marcus comes in anyway.",
+        "A year later Tom Brandt of Juniper Ventures leads a $30 million priced round at a $170 million pre-money valuation, and the SAFEs turn into stock. Tom likes Bernard. Tom likes the demo even more. The founders are suddenly worth more on paper than any of them has ever been worth in anything.",
         "Nobody at the company has yet worked out exactly how much of it they still own. That math is about to matter."] },
   { w: 4, t: "The first hires",
     p: ["With money in the bank, the company hires. Dana Park, a brilliant engineer two years out of school, joins as employee number one. Her offer letter says 250,000 options. She signs it in the parking lot, thrilled, and then realizes she has no idea what an option is.",

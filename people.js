@@ -110,7 +110,7 @@ window.PEOPLE = [
       { name: "Marcus Lee", role: "Angel 2",
         line: "A tenured finance professor who has started angel investing with his consulting income. This is his third check.",
         like: "Greedy, confident and not nearly as sophisticated as he thinks. He knows corporate finance theory but not how venture deals actually work, so he asks for terms he has read about in textbooks and case studies without understanding what they do or that nobody uses them. He uses jargon slightly wrong, treats his $1M as if it were a lead investment, and calls founders directly to go around their lawyers.",
-        wants: "As much as he can get: a lowball cap with options on top, an observer seat, an MFN, pro rata, full ratchet anti-dilution, and an advisor agreement that pays him 2% of the company plus a $10,000 monthly retainer for “strategic help.”",
+        wants: "As much as he can get: a lowball cap with warrants on top, an observer seat, an MFN, pro rata, full ratchet anti-dilution, and an advisor agreement that pays him 2% of the company plus a $10,000 monthly retainer for “strategic help.”",
         irks: "Being told something is “off-market.” Lawyers who explain things to him. Being told no.",
         says: "“As I teach my students…” “Quick one.” “Everyone does this.” “Off the record…” “I bring intellectual capital, not just money.”",
         writes: "Long, lecturing emails signed “Prof. Marcus Lee, PhD.” Mixes up terms (calls a SAFE “convertible equity debt”). Sends his own forms, adapted from his course materials.",

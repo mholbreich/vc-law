@@ -33,7 +33,7 @@ window.PLANS = {
     ] },
   3: { note: "Focus on the post-money valuation-cap SAFE. Students read it before class and you go through it live. The message all class: the SAFE is simple, so take the standard form and don’t negotiate it.",
     rows: [
-      [5, "Open", ["Who has signed or seen a SAFE?", "Ruth signed the MFN SAFE; Marcus wants more"]],
+      [5, "Open", ["Who has signed or seen a SAFE?", "Angels on MFN SAFEs; Marcus lowballs"]],
       [10, "Where the SAFE came from, and today’s forms", ["Convertible notes before 2013", "YC’s SAFE, 2013 (pre-money)", "Post-money SAFE, 2018", "Today: cap, discount, MFN; pro rata side letter", "Data: 91% post-money; 73% cap only"]],
       [10, "What a SAFE is", ["A right to future stock", "Not debt: no interest, no maturity", "Equity: QSBS from the SAFE date", "Simple: one number, the cap"]],
       [15, "The post-money valuation-cap SAFE, live", ["Read the form on the screen", "Purchase amount, cap, the three events", "$20M ÷ $100M = 20%", "SAFEs tool: “SAFEs, then a Seed”", "Stacking dilutes the founders"]],

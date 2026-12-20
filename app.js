@@ -247,7 +247,7 @@ const DEFAULT = {
   grants: [{ name: "Dana (first engineer)", n: 250000, at: "Incorporation" }, { name: "Eli (head of product)", n: 200000, at: "Pre-seed" },
     { name: "Farah (VP Sales)", n: 350000, at: "Seed" }, { name: "Gabe (engineer)", n: 150000, at: "Seed" },
     { name: "Hana (CFO)", n: 400000, at: "Series A" }, { name: "Other employees (15)", n: 900000, at: "Series A" }, { name: "Other employees (25)", n: 1200000, at: "Series B" }],
-  safes: [{ name: "Angel 1", inv: 3e5, cap: 100e6, disc: 0 }, { name: "Angel 2", inv: 1e6, cap: 100e6, disc: 0 }, { name: "Other SAFE investors", inv: 18.7e6, cap: 100e6, disc: 0 }],
+  safes: [{ name: "Pre-seed angels", inv: 6e5, cap: 25e6, disc: 0 }, { name: "Leo", inv: 2.5e5, cap: 25e6, disc: 0 }, { name: "Seed funds", inv: 20e6, cap: 100e6, disc: 0 }],
   Seed: { investor: "Seed lead", pre: 170e6, inv: 30e6, poolPost: 0.10 },
   A: { investor: "Series A lead", pre: 880e6, inv: 120e6, poolPost: 0.12 },
   B: { investor: "Series B lead", pre: 9e9, inv: 1e9, poolPost: 0.10, seller: "Charlie", sec: 5e5 },
@@ -1066,7 +1066,7 @@ const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": va
     const cap1 = Math.min(...ST.safes.filter((s) => s.cap > 0).map((s) => s.cap));
     const tell = [
       `Three founders split the company and set aside ${pct(cap0.g["Unallocated pool"] + (cap0.g["Employees’ options"] || 0), 0)} for future employees. Dana, the first engineer, gets the first option grant. The founders own ${pct(founders(cap0), 0)}.`,
-      `Angels and funds write SAFEs (${money(ST.safes.reduce((a, s) => a + (+s.inv || 0), 0))} in all). A SAFE isn’t stock yet. This frame shows what the angels would own if their SAFEs converted at the ${isFinite(cap1) ? money(cap1) : ""} cap. The founders are at about ${pct(founders(f[1]), 0)}.`,
+      `Angels, then funds, write SAFEs (${money(ST.safes.reduce((a, s) => a + (+s.inv || 0), 0))} in all). A SAFE isn’t stock yet. This frame shows what the angels would own if their SAFEs converted at the ${isFinite(cap1) ? money(cap1) : ""} cap. The founders are at about ${pct(founders(f[1]), 0)}.`,
       `The Seed round prices the company at ${money(ST.Seed.pre)} before the money, at ${sP(f[2])} a share. The SAFEs convert now, and the pool is topped up before the new money comes in, so the founders pay for it. Founders: ${pct(founders(f[2]), 0)}.`,
       `Series A: ${money(ST.A.inv)} at ${money(ST.A.pre)} pre-money (${sP(f[3])} a share). Everyone is diluted, the pool is refreshed again, and new hires get grants. Founders: ${pct(founders(f[3]), 0)}.`,
       `Series B: ${money(ST.B.inv)} at ${money(ST.B.pre)} pre-money. ${ST.B.sec ? `Charlie also sells ${Math.round(ST.B.sec).toLocaleString()} shares to the Series B lead.` : ""} The founders now own ${pct(founders(f[4]), 0)}, a smaller slice of a much more valuable company.`
@@ -1239,7 +1239,7 @@ function storyView() {
   const beats = [
     { w: 1, t: "The idea", who: ["Abigail Reyes", "Bernard Walsh", "Charlie Osei"], say: "Abigail builds Minion, an AI agent that books, shops and schedules, in her CU lab. Bernard wants to raise money yesterday. Charlie wants a plan.", n: "Is it venture-backable?" },
     { w: 2, t: "Formation", who: ["Diane Okafor", "Dana Park"], say: "Hart & Lowell incorporates the company in Delaware. Bernard proposes milestone vesting, and Charlie signs an online template that will come back to haunt everyone. Dana wants “some equity” for her weekend code.", n: cap ? `Founders own ${fo(stg("Incorporation"))}` : "" },
-    { w: 3, t: "The SAFEs", who: ["Ruth Feldman", "Marcus Lee"], say: "Bernard raises $20M on SAFEs at a $100M cap. Marcus lowballs at $20M and wants options; Bernard goes to market instead. Then Marcus asks for a full ratchet, and Bernard emails him “you got it.”", n: cap ? `Founders own ${fo(stg("Pre-seed"))} if the SAFEs convert` : "" },
+    { w: 3, t: "The SAFEs", who: ["Ruth Feldman", "Marcus Lee"], say: "Angels sign MFN SAFEs; Leo gets a $25M cap, and the angels take it. Marcus lowballs at $20M with warrants. Bernard goes to market and raises a $20M seed from funds at a $100M cap.", n: cap ? `Founders own ${fo(stg("Pre-seed"))} if the SAFEs convert` : "" },
     { w: 4, t: "The first hires", who: ["Dana Park", "Eli Brooks"], say: "The company hires. Dana has 250,000 options and six questions about what they mean. Eli wants to know his strike price and whether to exercise early.", n: "" },
     { w: 5, t: "Three term sheets", who: ["Lena Ortiz", "Graham Pierce"], say: "Three Series A offers. The highest price hides a 1.5x participating preference and a full ratchet. Graham sends the “customary” drafts.", n: cap ? `Seed price $${stg("Seed").pref.toFixed(2)}` : "" },
     { w: 7, t: "The fight", who: ["Abigail Reyes", "Bernard Walsh"], say: "Abigail and Bernard split over the lead investor and the product. Bernard asks you to quietly take Abigail off the board. Lena says Kestrel won’t lead into a founder fight.", n: "Who does the firm represent?" },
