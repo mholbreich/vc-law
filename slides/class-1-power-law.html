@@ -60,7 +60,7 @@ h2{font-size:52px;max-width:30ch}
 .stat{display:flex;gap:40px;margin:4px 0 12px}.stat div{font-size:17px;color:var(--mute);max-width:15em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:46px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:5px solid var(--red);padding:10px 14px;font-size:18px;line-height:1.38;border-radius:0 8px 8px 0;margin-top:12px}
 [data-step]{transition:opacity .35s}
-.hide{opacity:0;pointer-events:none}
+.hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide */
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
@@ -124,7 +124,7 @@ function cols(d, max, fmt) {
 }
 const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
-const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note">${note}</p>` : ""}</aside>`;
+const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
 const B = "#467DFF", RED = "#EA342A", REST = "#C9CFD1";
 
 /* Nasdaq top 20. [name, $T, 1 = venture-backed, 2 = Anthropic] */
@@ -231,9 +231,11 @@ const SLIDES = [
 
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");
+/* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
+const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
-  `<section class="slide"><p class="kick"><span>Class 1 · The power law · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede">${s.lede}</p>
-   <div class="body"><div class="chart">${s.chart}</div>${disc(...s.disc)}</div>
+  `<section class="slide"><p class="kick"><span>Class 1 · The power law · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
+   <div class="body"><div class="chart" data-step="1">${up(s.chart)}</div>${disc(...s.disc)}</div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
 const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
