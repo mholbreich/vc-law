@@ -43,13 +43,14 @@ window.PLANS = {
   4: { rows: [
       [5, "Open", "What would you want to know before you accept options at a startup?"],
       [10, "The case: “The first hires”", "Recap the chapter: Dana, Eli and Farah."],
+      [10, "Fully diluted: what “1%” really means", "Fully diluted counts every share that exists or could: common, preferred as converted, granted options and RSUs, warrants, and the unissued pool. Same 10,000 options: 1% of 1,000,000 outstanding, but 0.67% of 1,500,000 fully diluted. Ask: which number did Dana’s offer use? Then: the offer should state the share count and the fully diluted total as of a date, and new money and pool top-ups shrink it later. Show the Fully diluted column in the Cap table tool."],
       [15, "Vesting, the cliff and back-weighting", "Use the notes below. Ask who has ever had equity."],
       [15, "ISO, NSO, RSU, and the 409A", "Tax tool scenarios “ISO or NSO” and “What it costs to exercise.”"],
       [10, "Leaving: post-termination exercise periods", "What gets negotiated, and the lawyer’s checklist for an extension."],
-      [20, "Explain it in plain English", "Pairs: one is the employee, one the lawyer. Explain Dana’s grant in two minutes. Then the hypotheticals."],
+      [15, "Explain it in plain English", "Pairs: one is the employee, one the lawyer. Explain Dana’s grant in two minutes. Then the hypotheticals."],
       [10, "Break", ""],
       [55, "Guest: executive compensation or employment lawyer", "If no guest is confirmed: a negotiation where a departing employee asks for an extended exercise period."],
-      [10, "Close and next week", "Next week: the Series A. Read chapter 4 and skim the NVCA charter. The Term sheets and Exit waterfall tools open."],
+      [5, "Close and next week", "Next week: the Series A. Read chapter 4 and skim the NVCA charter. The Term sheets and Exit waterfall tools open."],
     ] },
   5: { rows: [
       [5, "Open", "Three term sheets on the table. Which one would you sign, before you do any math?"],
