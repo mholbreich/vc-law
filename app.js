@@ -1001,7 +1001,6 @@ function inboxView(n) {
       pane = `<h2 class="ibsubj">${esc(m.subject)}</h2><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.from)}</b><span>${esc(m.role)} · To: You · ${clk(m)}</span></div>${!r ? `<button type="button" class="ghost ibreply" onclick="document.getElementById('ibtext').focus()">↩ Reply</button>` : ""}</div><div class="ibbody">${para(m.body)}</div>`;
       if (!r) pane += `<label class="f w">Your reply<textarea id="ibtext" rows="9" placeholder="Write your reply as you would send it.">${esc(S.draft && S.draft[m.id] || "")}</textarea></label><p><button type="button" id="ibsend">Send</button></p>`;
       else pane += `<div class="ibsent"><span class="quiet">You replied</span>${para(r.text)}</div>
-        <div class="ibcheck"><b>Check your reply</b><ul>${(window.CHECK || []).concat(box.skill ? [box.skill] : []).map((q) => `<li>${esc(q)}</li>`).join("")}</ul></div>
         <div class="ibscore"><b>Score your reply: tick each point you covered</b><ul>${m.good.map((g, i) => `<li><label><input type="checkbox" data-sc="${i}" ${(S.score && S.score[m.id] || [])[i] ? "checked" : ""}> ${esc(g)}</label></li>`).join("")}</ul><p class="ibtally">${(S.score && S.score[m.id] || []).filter(Boolean).length} of ${m.good.length} points</p></div>
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
