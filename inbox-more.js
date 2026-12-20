@@ -328,33 +328,10 @@ Object.assign(window.INBOX, {
  "9": {
   "skill": "Tax in plain English. Can you explain the rule, the deadline and the risk, without giving personal tax advice?",
   "debrief": [
-   "What's wrong with Eli's loan if the note is non-recourse?",
-   "What happens to the loan if the company files for an IPO?",
    "Does Bernard's stock qualify for QSBS? What do you need to know first?"
   ],
   "intro": "The company is between the Series A and the Series B. Tax questions arrive from all sides. You are company counsel.",
   "mail": [
-   {
-    "id": "e",
-    "at": 0,
-    "from": "Eli Brooks",
-    "role": "Head of product, Mostly Human AI",
-    "subject": "Early exercise + a note?",
-    "body": "Hi! 👋\n\nI'd like to early-exercise all 200,000 of my options ($0.18 strike, so $36,000) and file an 83(b), so my capital gains and QSBS clocks start now. I don't want to tie up the cash, so can the company just lend me the $36K on a note secured by the shares? Totally standard at later-stage companies. Bernard already said yes.\n\nEli\n(cc Bernard)",
-    "good": [
-     "Board approval, not Bernard's yes",
-     "A non-recourse note is generally treated as an option for tax, so the 83(b) and holding-period benefits may not work; it should be full recourse",
-     "Interest at least at the IRS applicable federal rate",
-     "Forgiveness of the loan is taxable income",
-     "Sarbanes-Oxley § 402 bars loans to executive officers once the company files for an IPO, so the note has to be repaid before then",
-     "You represent the company; Eli needs his own tax adviser"
-    ],
-    "model": "Hi Eli,\n\nThanks for the clear request. I'll take it to the board, since a loan to an officer needs board approval. A few points the board will want covered:\n\n• The note should be full recourse. If it isn't, the tax rules generally treat the purchase as an option, and the early exercise wouldn't do what you want.\n• It needs interest at least at the IRS minimum rate.\n• If the loan were ever forgiven, that would be taxable income to you.\n• If the company files for an IPO, the law bars loans to executive officers, so the note would have to be repaid before then.\n\nSince I represent the company, please check the tax side with your own adviser.\n\nBest,\n[You]",
-    "follow": {
-     "from": "Eli Brooks",
-     "body": "All fair. Full recourse is fine. Good catch on the IPO piece. 👍\n\nE."
-    }
-   },
    {
     "id": "d",
     "at": 8,
