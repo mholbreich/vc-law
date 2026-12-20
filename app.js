@@ -796,7 +796,6 @@ function guestsView() {
   return `<div class="narrow gwide">${gdTabs("guests")}<h1>Guests</h1>
   <p class="sub">The people joining us for The Lived Experience of Venture Capital.</p>
   <div class="gdcall"><p><b>Every guest stays for dinner.</b> Small dinners of about six students, right after class.</p><a class="btn" href="#dinners">Pick your dinners →</a></div>
-  <p class="quiet">Confirmed guests come first, in class order. The number on each card is the class. More dates are posted as guests confirm.</p>
   <div class="gcards">${order.map(card).join("")}</div></div>`;
 }
 
