@@ -54,7 +54,7 @@ window.PLANS = {
       [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: pairs explain Dana’s grant in two minutes; the hypotheticals"]],
       [10, "Break", []],
       [55, "Guest: executive compensation or employment lawyer", ["Executive comp or employment lawyer", "Fallback: negotiate an extended exercise period"]],
-      [5, "Close and next week", ["Next week: the Series A", "Read the NVCA Model Term Sheet, the one-page sample and Kupor chapter 9"]]
+      [5, "Close and next week", ["Next week: the Series A", "Read the NVCA Model Term Sheet, the one-page sample and Kupor chapters 9 and 11"]]
     ] },
   5: { note: "With a guest: teach slides 2 to 10 before the break and use the inbox as homework. Without one: slides, then the inbox in class, then the hypotheticals.",
     rows: [
