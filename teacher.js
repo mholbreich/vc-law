@@ -22,7 +22,7 @@
     3: { frame: "Simple and standard: take the post-money form.", big: ["What a SAFE is: money now, price later", "The cap: amount ÷ cap = what you own", "Valuation and dilution: who pays for each SAFE", "Take the form; discount, MFN, pro rata", "Accredited investors; 506(b) v. 506(c)"] },
     4: { frame: "Equity for the first hires, and what happens when they leave.", big: ["Fully diluted: what 1% means", "Vesting and the cliff", "The 409A: refresh after every round", "ISO v. NSO: advisors get NSOs", "Exercising early for QSBS: the window and the cost", "The 90-day window and Rule 701"],
       notes: ["Your notes, as sent: cover ISO, NSO, RSU, and post-termination exercise periods, which come up often in terminations and negotiations. Vesting, the one-year cliff, and back-weighted vesting such as 10, 20, 30, 40% over four years."] },
-    5: { frame: "The money terms. The headline price isn’t the deal.", big: ["The term sheet is the deal; the documents follow", "Pre + new = post; investor owns new ÷ post", "Price per share, and why the SAFEs and pool count", "The pool shuffle: existing holders pay for the new pool", "1x non-participating is market; participation takes twice", "Weighted average is market; a ratchet is a red flag", "Compare whole term sheets at low, middle and high exits"] }
+    5: { frame: "What matters when you negotiate the money.", big: ["Fight at the term sheet; the no-shop ends your leverage", "The investor negotiates ownership: new ÷ post", "Fight over the share count", "Size the pool to a hiring plan", "Hold 1x and non-participating", "Take weighted average; refuse a ratchet", "Run the exits: a lower price can win", "Decide what you’ll trade; leverage is another term sheet"] }
   };
 
 

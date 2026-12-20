@@ -61,7 +61,7 @@ window.PLANS = {
       [5, "Open", ["Three term sheets: which would you sign, before any math?"]],
       [5, "The case: “Three term sheets”", ["Recap the chapter"]],
       [25, "Slides 2 to 5: the price", ["Pre + new = post", "Price per share", "The pool shuffle", "Tool: the Series A pool shuffle"]],
-      [20, "Slides 6 to 10: the preference and protection", ["1x, non-participating v. participating", "Anti-dilution: weighted average v. ratchet", "Term sheets tool: three offers at $600M, $2B, $6B"]],
+      [20, "Slides 6 to 10: the terms, and what to trade", ["Hold 1x, non-participating, weighted average", "Term sheets tool: three offers at $600M, $2B, $6B", "Trade price, pool and fees; leverage is another sheet"]],
       [25, "Practice inbox", ["Bernard: $1.2B pre", "Diane: the comparison table", "Charlie: the down round", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],
       [55, "Guest: venture financing partner", ["How a term sheet really gets negotiated", "The term founders regret most", "No guest: hypotheticals, then a mock negotiation of Investor 2’s sheet"]],
