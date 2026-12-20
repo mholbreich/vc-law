@@ -52,21 +52,27 @@ window.HYPOS = {
     { t: "The grant before the round",
       f: "The Series A will close next month at $2.00 a share. The CEO wants to grant options to five employees this week, at the old 409A value of $0.10, before the round closes.",
       q: "Can he?",
-      a: "Grants must be at fair market value. A signed term sheet is a material event that can make the old 409A stale, and a discount option risks 409A penalties for the employee (income at vesting, a 20% additional tax, interest). Get a new valuation, or grant before the term sheet with the board on notice." },
+      a: "Grants must be at fair market value. A signed term sheet is a material event that can make the old 409A stale, and a discount option risks 409A penalties for the employee (income at vesting, a 20% additional tax, interest). Get a new valuation, or grant before the term sheet with the board on notice." }
+  ],
+  5: [
     { t: "The highest price",
-      f: "Term sheet A values the company at $1.2B pre-money with a 1x participating preference and full-ratchet anti-dilution. Term sheet B is $900M pre-money, 1x non-participating, broad-based weighted average.",
+      f: "Term sheet A: $1.2B pre-money, 15% pool in the pre-money, 1.5x participating preference capped at 3x, full ratchet. Term sheet B: $880M pre-money, 12% pool, 1x non-participating, broad-based weighted average.",
       q: "Which is better for the founders?",
-      a: "Run both in the waterfall at a $1B and a $5B exit, and add a down round. The headline price is not the deal. Participation and the full ratchet can cost the founders more than the $300M valuation gap." },
+      a: "Run both at a low, middle and high exit. A pays more per share but leaves the founders less at every exit: participation takes money twice, and the ratchet is a cost waiting for a down round. The cap only matters at the top, where A converts. The headline price is not the deal." },
     { t: "The pool shuffle",
       f: "The lead insists the option pool be increased to 15% of the post-money, and that the increase come out of the pre-money.",
       q: "What does that really do to the price?",
       a: "Enlarging the pool in the pre-money lowers the effective pre-money valuation, so only existing holders are diluted. Negotiate the pool size against an actual hiring plan." },
-    { t: "The rep the founder can’t give",
-      f: "The SPA has a rep that the company owns all its IP. The founder knows a contractor wrote part of the code and never signed an assignment.",
-      q: "What do you do?",
-      a: "Don’t let the client give a false rep. Fix it (get the assignment signed now) or disclose it on the disclosure schedule. The schedule is where the lawyering happens." }
+    { t: "The down round",
+      f: "An investor paid $60 a share. The next round raises $200M at $40 a share.",
+      q: "What does full ratchet do? Weighted average?",
+      a: "Full ratchet resets the conversion price to $40 whatever the round size: the investor gets 50% more shares. Broad-based weighted average moves it part way (to the high $50s for a company this size). Either way the common pays. Weighted average is market; a ratchet is a red flag." }
   ],
   6: [
+    { t: "Who do you represent?",
+      f: "The CEO calls you on your cell: “As my lawyer, what happens to my shares if the board fires me?”",
+      q: "How do you answer?",
+      a: "You are company counsel. Say so clearly and kindly, explain what you can and can’t do, and suggest personal counsel. Model Rule 1.13." },
     { t: "The drag-along",
       f: "The investors and the CEO want to sell for $50M. The CTO, who holds 25%, refuses to sign.",
       q: "Can they make her sell?",
@@ -81,18 +87,21 @@ window.HYPOS = {
       a: "Common options: 2 founders, 2 investors, 1 independent; or add the Series B seat and an independent. Who picks the independent is the real fight. Show how the voting agreement fixes who designates each seat." }
   ],
   7: [
-    { t: "Quietly off the board",
-      f: "The CEO asks you to prepare a written consent removing the CTO from the board, and not to tell her until it is signed.",
-      q: "Can you do this?",
-      a: "You represent the company, not the CEO. Directors are usually removed by stockholders under the voting agreement and DGCL § 141(k), not by other directors. Secret board action raises process and good-faith problems. Explain your role and the process to everyone." },
-    { t: "The insider’s deal",
-      f: "The only financing offer comes from the existing lead investor, which has two of five board seats, on terms that are very dilutive to common.",
-      q: "What process protects the board?",
-      a: "This is a conflicted transaction. Seek other offers, use an independent committee, offer a rights offering to all holders and keep a record. Otherwise entire fairness review is likely (see the Delaware cases on insider down rounds)." },
-    { t: "Who do you represent?",
-      f: "The CEO calls you on your cell: “As my lawyer, what happens to my shares if the board fires me?”",
-      q: "How do you answer?",
-      a: "You are company counsel. Say so clearly and kindly, explain what you can and can’t do, and suggest personal counsel. Model Rule 1.13." }
+    { t: "“Customary”",
+      f: "Investor counsel’s first draft of the stock purchase agreement has the founders give the reps personally, and makes a new founder non-compete a closing condition. Neither is in the term sheet.",
+      q: "What do you say?",
+      a: "Check every draft against the term sheet. The NVCA forms have the company give the reps; founder reps and non-competes are new asks, and non-competes are limited or unenforceable in some states. Push back politely and in writing." },
+    { t: "The consent nobody asked for",
+      f: "Closing is Friday. The Series A will be senior to the Seed Preferred. The Seed charter says the Seed holders must approve any senior stock.",
+      q: "What do you need before closing?",
+      a: "The Seed’s class vote under its protective provisions, plus the board and stockholder approvals to amend the charter. Build a closing checklist from the charter, not from memory. Without it the new stock is defective, and fixing that means a ratification under DGCL § 204." },
+    { t: "The rep the founder can’t give",
+      f: "The SPA has a rep that the company owns all its IP. The founder knows a contractor wrote part of the code and never signed an assignment.",
+      q: "What do you do?",
+      a: "Don’t let the client give a false rep. Fix it (get the assignment signed now) or disclose it on the disclosure schedule. The schedule is where the lawyering happens." },
+
+
+
   ],
   8: [
     { t: "The fund that won’t close",

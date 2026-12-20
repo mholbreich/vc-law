@@ -759,7 +759,9 @@ function drawFund() {
   const f = SIM.fund({ size: +FD.size, feeRate: +FD.feeRate, feeYears: +FD.feeYears, carry: +FD.carry, grossMoic: +FD.grossMoic });
   const mx = Math.max(f.gross, +FD.size);
   const bar = (l, v, c) => `<div class="hrow"><span>${l}</span><div class="track"><div style="width:${(v / mx) * 100}%;background:${c}"></div></div><span class="v">${money(v)}</span></div>`;
-  document.getElementById("res").innerHTML = `<p class="quiet" style="margin:0">Investors get back</p><div class="big">${f.tvpi.toFixed(2)}×</div><p class="quiet">their money, after fees and carry</p>
+  const gm = +FD.grossMoic;
+  document.getElementById("res").innerHTML = `<div style="display:flex;gap:32px;flex-wrap:wrap"><div style="flex:1;min-width:180px"><p class="quiet" style="margin:0">Gross multiple</p><div class="big">${gm.toFixed(2)}×</div><p class="quiet">what the companies return on the money invested in them</p></div><div style="flex:1;min-width:180px"><p class="quiet" style="margin:0">Net multiple</p><div class="big">${f.tvpi.toFixed(2)}×</div><p class="quiet">what investors get back on what they committed, after fees and carry</p></div></div>
+  <p>Fees and carry take the fund from ${gm.toFixed(2)}× gross to ${f.tvpi.toFixed(2)}× net. Investors only see the net.</p>
   <div style="margin:18px 0">${bar("Committed", +FD.size, "#467DFF")}${bar("Paid in fees", f.fees, "#A9B0B2")}${bar("Returned to investors", f.net, "#303A3E")}${bar("Carry to the GP", f.carry, "#EA342A")}</div>
   <p>Only ${money(f.investable)} of the ${money(+FD.size)} goes into companies. To give investors their money back, those companies have to return ${(FD.size / f.investable).toFixed(2)}× what was put in.</p>`;
 }

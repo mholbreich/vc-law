@@ -54,41 +54,40 @@ window.PLANS = {
       [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: pairs explain Dana’s grant in two minutes; the hypotheticals"]],
       [10, "Break", []],
       [55, "Guest: executive compensation or employment lawyer", ["Executive comp or employment lawyer", "Fallback: negotiate an extended exercise period"]],
-      [5, "Close and next week", ["Next week: the Series A", "Read chapter 4; skim the NVCA charter"]]
+      [5, "Close and next week", ["Next week: the Series A", "Read the NVCA Model Term Sheet, the one-page sample and Kupor chapter 9"]]
     ] },
-  5: { rows: [
-      [5, "Open", ["Three term sheets: which would you sign, before the math?"]],
-      [10, "The case: “Three term sheets”", ["Recap the chapter"]],
-      [20, "Term-sheet economics", ["Pre- and post-money", "The pool shuffle", "Liquidation preference and participation", "Term sheets tool: three offers"]],
-      [10, "Where the money goes at exit", ["Exit waterfall: low, middle, high price"]],
-      [10, "The SPA and the charter", ["Reps, closing conditions, diligence", "The rep the founder can’t give"]],
-      [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: the highest price; the pool shuffle; the rep the founder can’t give"]],
+  5: { note: "With a guest: teach slides 2 to 10 before the break and use the inbox as homework. Without one: slides, then the inbox in class, then the hypotheticals.",
+    rows: [
+      [5, "Open", ["Three term sheets: which would you sign, before any math?"]],
+      [5, "The case: “Three term sheets”", ["Recap the chapter"]],
+      [25, "Slides 2 to 5: the price", ["Pre + new = post", "Price per share", "The pool shuffle", "Tool: the Series A pool shuffle"]],
+      [20, "Slides 6 to 10: the preference and protection", ["1x, non-participating v. participating", "Anti-dilution: weighted average v. ratchet", "Term sheets tool: three offers at $600M, $2B, $6B"]],
+      [25, "Practice inbox", ["Bernard: $1.2B pre", "Diane: the comparison table", "Charlie: the down round", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],
-      [55, "Guest: venture financing partner", ["Venture financing partner", "How a term sheet really gets negotiated", "The term founders regret most"]],
-      [5, "Close and next week", ["Next week: control documents", "Read chapter 5; skim the IRA and Voting Agreement"]]
+      [55, "Guest: venture financing partner", ["How a term sheet really gets negotiated", "The term founders regret most", "No guest: hypotheticals, then a mock negotiation of Investor 2’s sheet"]],
+      [5, "Close and next week", ["Next week: governance and rights", "Read Kupor chapter 10 and the governance half of the term sheet"]]
     ] },
   6: { rows: [
       [5, "Open", ["Who controls the company after the Series A? Write a name."]],
       [10, "The case: “The fine print”", ["Recap the chapter"]],
-      [20, "The investor rights documents", ["Information rights · pro rata · registration rights", "ROFR and co-sale"]],
-      [15, "Board seats and the drag-along", ["Term sheets tool: “Investor 2’s control terms”", "Count the votes"]],
-      [5, "Side letters", ["Promises outside the main documents"]],
-      [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: the drag-along; the information right; the board seat math"]],
+      [20, "The board and the vetoes", ["2-2-1 and who picks the independent", "Protective provisions", "Charter or stockholder agreement"]],
+      [15, "Investor rights", ["Drag-along", "Information rights and Major Investors", "Pro rata · ROFR and co-sale · registration rights"]],
+      [10, "What a director owes", ["Duties run to the company, not the fund", "Company counsel represents the company"]],
+      [20, "Practice inbox", ["Inbox on the screen; go in order", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],
-      [55, "Guest: venture financing partner or investor counsel", ["Financing partner or investor counsel", "Which rights investors actually use"]],
-      [5, "Close and next week", ["Next week: governance", "Read chapter 6 and the Delaware opinions"]]
+      [55, "Guest: venture financing partner or investor counsel", ["Which rights investors actually use", "Fallback: hypotheticals"]],
+      [5, "Close and next week", ["Next week: closing the Series A", "Skim the NVCA SPA and charter"]]
     ] },
   7: { note: "The class time may move to Friday, Feb 26. Check before the week starts.",
     rows: [
-      [5, "Open", ["A founder wants a director removed quietly. What do you say?"]],
-      [10, "The case: “Cracks”", ["Recap the chapter"]],
-      [20, "Fiduciary duties in a venture-backed company", ["Care and loyalty", "Conflicted transactions", "The 2025 § 144 amendments"]],
-      [10, "Who holds the votes", ["Dilution tool: votes after the Series A", "Protective provisions"]],
-      [10, "Who is your client?", ["Company v. founder", "Conflicts; the first meeting"]],
-      [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: quietly off the board; the insider’s deal; who do you represent?"]],
+      [5, "Open", ["The term sheet is signed. What’s left to do?"]],
+      [20, "Term sheet to charter", ["Where each term lands in the charter", "Class votes and approvals"]],
+      [20, "The stock purchase agreement", ["Reps come from the company", "The disclosure schedule", "Closing conditions"]],
+      [15, "Closing", ["The checklist and diligence", "Consents, filings, Form D"]],
+      [25, "Practice inbox", ["Graham: the first drafts", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],
-      [55, "Guest: independent director or governance counsel", ["Independent director or governance counsel", "Fallback: mock board meeting"]],
-      [5, "Close and next week", ["Next week: Taylor and Mason", "Read chapter 7; Kupor chapters 4 and 5"]]
+      [50, "Hypotheticals and a closing checklist", ["“Customary”", "The consent nobody asked for", "The rep the founder can’t give"]],
+      [5, "Close and next week", ["Next week: Taylor and Mason", "Read Kupor chapters 4 and 5"]]
     ] },
   8: { note: "Taylor and Mason speak from 6:00 to 6:55. Dinner is at 7:30.",
     rows: [
@@ -178,4 +177,5 @@ window.SLIDES = {
   2: [["Founder stock basics", "slides/class-2-founder-stock.html"]],
   3: [["The SAFE", "slides/class-3-safe.html"]],
   4: [["Employee equity", "slides/class-4-employee-equity.html"]],
+  5: [["The term sheet", "slides/class-5-term-sheet.html"]],
 };

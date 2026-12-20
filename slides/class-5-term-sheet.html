@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Term Sheet · Class 5 · Venture Capital Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Same brand as the course site. Every colored surface uses one brand pair (background / ink):
+   Brand sheet pairs (accent with its darker shade): red #EA342A / wax #450A10 · lime #D3F565 / olive #354214 · grey #A9B0B2 / carbon #303A3E · blue #467DFF / navy #19285C
+   wax #450A10 / red #EA342A · sig navy #19285C / blue #467DFF · olive #354214 / lime #D3F565.
+   Charts: blue = focus, red = the one highlight, copy grey #A9B0B2 = everything else. */
+:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#303A3E;--line:#A9B0B2;--card:#fff;
+  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#A9B0B2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1600px;height:900px;background:var(--paper);border-radius:22px;padding:44px 64px 30px;display:none;flex-direction:column;transform-origin:center}
+.slide.on{display:flex}
+.kick{display:flex;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:56px}
+.lede{font-size:27px;line-height:1.35;color:var(--carbon);margin:12px 0 0;max-width:60ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:40px;margin-top:26px;min-height:0}
+.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:26px 32px 22px;display:flex;flex-direction:column;min-height:0}
+.chart a,.callout a{color:var(--sig);text-decoration-color:var(--blue);text-underline-offset:3px}
+.ct{font-size:23px;font-weight:700;margin:0 0 4px}.cs{font-size:18px;color:var(--mute);margin:0 0 12px}
+.disc{border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.disc .lab{font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:inherit}
+.disc ol{margin:0;padding-left:1.15em;font-size:29px;font-weight:500;line-height:1.28;display:flex;flex-direction:column;gap:24px}
+.disc .note{margin:auto 0 0;font-size:21px;line-height:1.38}
+.disc a{color:inherit}
+.p1{background:var(--wax);color:var(--red)}
+.p2{background:var(--olive);color:var(--lime)}
+.p3{background:var(--sig);color:var(--blue)}
+.p4{background:var(--carbon);color:var(--copy)}
+.src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
+.src a{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.pg{font-size:15px;color:var(--mute);white-space:nowrap}
+/* Paired share bars: share of the group v. share of the result */
+.prs{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}
+.pr .pl{font-size:21px;font-weight:700;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:5px 0}
+.pb>span{font-size:18px;color:var(--mute);text-align:right}
+.bar{display:flex;height:40px;gap:2px}
+.bar i{display:flex;align-items:center;font-style:normal;font-size:19px;font-weight:700;padding:0 12px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
+.bar i.f{background:var(--blue);color:var(--sig)}.bar i.h{background:var(--red);color:var(--wax)}.bar i.r{background:var(--rest);color:var(--carbon);justify-content:flex-end}
+.bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
+.bar .ol{align-self:center;font-size:19px;font-weight:700;margin-left:10px;white-space:nowrap}
+/* Columns */
+.cols{flex:1 1 0;display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--carbon);padding-top:30px;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.col .v{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
+.col .stk{display:flex;flex-direction:column;gap:2px;min-height:4px}
+.col .stk b{display:block;border-radius:4px 4px 0 0;background:var(--blue)}
+.col .stk b+b{border-radius:0}
+.col .stk b.r{background:var(--rest)}.col .stk b.h{background:var(--red)}
+.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:18px;color:var(--mute);line-height:1.25}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:17px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
+.stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
+.callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+.flow{display:flex;gap:0;align-items:stretch;margin:6px 0 4px}
+.flow>div{flex:1;background:var(--paper);border-radius:12px;padding:16px 16px;font-size:19px;line-height:1.3;color:var(--carbon)}
+.flow>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:6px;color:var(--ink)}
+.flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
+.flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
+.eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
+.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
+.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
+.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
+.pts>div.hot b{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
+.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
+.vs>div .pill{margin-bottom:16px}
+.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
+.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
+.duo>div.r b{color:var(--red)}
+.duo.n3{gap:28px}.duo.n3>div b{font-size:78px}.duo.n4{gap:30px}.duo.n4>div b{font-size:72px}
+[data-step]{transition:opacity .35s}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
+.cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
+.cards>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:6px;color:var(--ink)}
+.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--wax)}
+/* Two labeled columns of cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pill{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.pill.b{background:var(--blue);color:var(--sig)}.pill.r{background:var(--red);color:var(--wax)}
+.vc{background:var(--paper);border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.vc.r{border-left-color:var(--red)}
+.vc b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
+.vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
+.vest text{font:17px "Hanken Grotesk",sans-serif;fill:var(--mute)}.vest .lbl{font-size:18px;font-weight:700;fill:var(--ink)}
+table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
+.hide,.disc .note.hide{opacity:0;pointer-events:none}
+/* Title slide: blue / ink */
+.title{background:var(--blue);color:var(--sig);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
+.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
+.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
+.title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
+/* Tooltip, controls, gate */
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
+#nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
+#nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--wax);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
+#gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
+@media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
+  .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+</style>
+</head>
+<body>
+<div id="tbar">Teacher view. Students can open these slides after class on Thursday, February 11.</div>
+<div id="gate"><div><h1>These slides open after class</h1><p>The Class 5 slides appear here after class on Thursday, February 11, 2027.</p><p><a href="../#week-5">Back to Class 5</a></p></div></div>
+<div id="deck"></div>
+<div id="tip" role="tooltip"></div>
+<div id="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+<script>
+/* ---------- Data. Every figure is from the source cited on its slide. ---------- */
+const S = {
+  nvca: ["NVCA Model Term Sheet", "https://nvca.org/model-legal-documents/"],
+  vd: ["Kupor, Secrets of Sand Hill Road, ch. 9", "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/"]
+};
+
+/* Vesting chart: a 250,000-option grant. 4 years, 1-year cliff, monthly after. */
+function vest() {
+  const N = 250000, X = (m) => 70 + m * 15.5, Y = (p) => 300 - p * 2.6, v = (m) => m < 12 ? 0 : Math.min(100, 25 + (m - 12) * 75 / 36);
+  let d = `M${X(0)},${Y(0)} L${X(12)},${Y(0)}`; for (let m = 12; m <= 48; m++) d += ` L${X(m)},${Y(v(m))}` + (m < 48 ? ` L${X(m + 1)},${Y(v(m))}` : "");
+  const k = (m) => Math.round(N * v(m) / 100).toLocaleString("en-US");
+  const mark = (m, step, txt) => { const ty = m < 12 ? Y(62) : Y(100) + 20; return `<g data-step="${step}" data-tip="${txt}"><line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(100)}" stroke="#EA342A" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${X(m)}" cy="${Y(v(m))}" r="7" fill="#EA342A" stroke="#fff" stroke-width="2"/><text class="lbl" x="${X(m) + 10}" y="${ty}">Leaves at month ${m}</text><text x="${X(m) + 10}" y="${ty + 20}">${m < 12 ? "Nothing vested:" : k(m) + " vested;"}</text><text x="${X(m) + 10}" y="${ty + 40}">${m < 12 ? "all 250,000 end" : "90 days to buy them"}</text></g>`; };
+  return `<svg class="vest" viewBox="20 30 830 300" style="width:100%;flex:1;min-height:0" role="img" aria-label="Options vested by month: none until the 12-month cliff, then 62,500, then monthly to 250,000 at 48 months">
+    ${[0, 25, 50, 75, 100].map((p) => `<line x1="${X(0)}" x2="${X(48)}" y1="${Y(p)}" y2="${Y(p)}" stroke="#A9B0B2" stroke-width="1"/><text x="${X(0) - 10}" y="${Y(p) + 5}" text-anchor="end">${p}%</text>`).join("")}
+    ${[0, 12, 24, 36, 48].map((m) => `<text x="${X(m)}" y="${Y(0) + 26}" text-anchor="middle">${m === 0 ? "Month 0" : m}</text>`).join("")}
+    <path d="${d}" fill="none" stroke="#467DFF" stroke-width="3"/>
+    <text class="lbl" x="${X(12) + 8}" y="${Y(8)}">← The cliff: 62,500 at month 12</text>
+    ${mark(8, 1, "Month 8: before the cliff, nothing has vested")}${mark(20, 2, "Month 20: 62,500 plus 8 months at about 5,208 a month")}
+  </svg>`;
+}
+/* Paired bars. rows: {l: label, a: [groupLabel, focusShare, focusText, restText], b: [resultLabel, share, text, restText], h: true for red} */
+function pairs(rows) {
+  const bar = (pct, ft, rt, h, tip) => {
+    const small = pct < 9;
+    if (small) return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"} out" style="flex:0 0 ${Math.max(pct, .5)}%"></i><i class="r rs" style="flex:1">${ft}</i></div>`;
+    return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"}" style="flex:0 0 ${pct}%">${ft}</i>${pct < 99.5 ? `<i class="r" style="flex:1">${rt || ""}</i>` : ""}</div>`;
+  };
+  return `<div class="prs">${rows.map((r) => `<div class="pr"${r.step ? ` data-step="${r.step}"` : ""}><div class="pl">${r.l}</div>
+    <div class="pb"><span>${r.a[0]}</span>${bar(r.a[1], r.a[2], r.a[3], r.h, r.a[4] || "")}</div>
+    <div class="pb"><span>${r.b[0]}</span>${bar(r.b[1], r.b[2], r.b[3], r.h, r.b[4] || "")}</div></div>`).join("")}</div>`;
+}
+/* Columns. d: [{x, v, parts:[[value, cls, tip]], lab}] */
+function cols(d, max, fmt) {
+  return `<div class="cols">${d.map((c) => `<div class="col"${c.step ? ` data-step="${c.step}"` : ""} data-tip="${c.tip || ""}"><div class="v">${c.lab || fmt(c.v)}</div><div class="stk" style="height:${(c.v / max) * 86}%">${(c.parts || [[c.v, c.cls || ""]]).map(([v, cls]) => `<b class="${cls || ""}" style="flex:${v} 1 0"></b>`).join("")}</div></div>`).join("")}</div><div class="xl">${d.map((c) => `<span${c.step ? ` data-step="${c.step}"` : ""}>${c.x}</span>`).join("")}</div>`;
+}
+const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
+const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
+const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
+const R = (s) => `style="text-align:right"${s ? " " + s : ""}`;
+
+const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
+const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
+const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
+const SLIDES = [
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">Price, preference and protection, one term at a time.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
+
+  { k: "The term sheet", h: "The term sheet is the deal.",
+    lede: "A few pages. The documents follow it.",
+    chart: P([["Mostly non-binding", "A handshake on paper"], ["Binding", "No-shop and confidentiality"], ["The documents follow it", "Fight here, not later", 3, true]]),
+    disc: ["p1", ["Why sign something non-binding?", "What’s worth fighting over now?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Valuation", h: "Pre-money + new money = post-money.",
+    lede: "The investor owns new money ÷ post-money.",
+    chart: DUO([["$80M", "pre-money"], ["$20M", "new money"], ["$100M", "post-money", true]], "The investor owns $20M ÷ $100M = 20%."),
+    disc: ["p2", ["Which number do founders brag about?", "Which number really matters?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Price per share", h: "Price per share drives everything.",
+    lede: "Pre-money ÷ fully diluted shares.",
+    chart: P([["Price", "Pre-money ÷ the share count"], ["The share count", "Shares, options, the pool, SAFEs"], ["Bigger count", "Lower price per share", 3, true]]),
+    disc: ["p3", ["What goes into the share count?", "Why do the SAFEs count?"]],
+    src: src("nvca", "vd") },
+
+  { k: "The pool shuffle", h: "A bigger pool lowers the real price.",
+    lede: "Investors want the new pool in the pre-money.",
+    chart: P([["Investor asks", "A bigger option pool"], ["In the pre-money", "Created before the money comes in"], ["Who pays", "Only the existing holders", 3, true]]),
+    disc: ["p4", ["Who pays for the new pool?", "How big should the pool be?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Liquidation preference", h: "Preferred gets paid first.",
+    lede: "In a sale, investors get their money back before common.",
+    chart: P([["Money back first", "Before common gets anything"], ["Any sale counts", "A “deemed liquidation”"], ["1x", "Is market", 3, true]]),
+    disc: ["p1", ["Why should investors go first?", "When does the preference matter most?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Non-participating", h: "Non-participating: the greater of two.",
+    lede: "The investor picks one, not both.",
+    chart: P([["Money back", "The preference"], ["Or convert", "Share like common"], ["Not both", "Market today", 3, true]]),
+    disc: ["p2", ["When does an investor convert?", "Why is this the market term?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Participating", h: "Participating: both.",
+    lede: "Money back first, then a share of the rest.",
+    chart: P([["Money back", "The preference"], ["Plus a share", "Of everything left"], ["A cap", "Limits it, often at 3x"], ["Who pays", "The common", 4, true]]),
+    disc: ["p3", ["Who pays for participation?", "What does a cap do?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Anti-dilution", h: "Protection against a down round.",
+    lede: "If the next round is cheaper, the price adjusts.",
+    chart: VS(["Weighted average", "b", ["Adjusts part way", "Depends on how much is raised", "Market"]], ["Full ratchet", "r", ["Drops all the way", "However little is raised", "Off-market"]]),
+    disc: ["p4", ["Why protect investors at all?", "Who pays in a down round?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Real price", h: "The headline price isn’t the real price.",
+    lede: "Read the whole term sheet.",
+    chart: P([["Compare whole term sheets", "Not just the valuation"], ["Run the exits", "Low, middle, high"], ["Pool, preference, ratchet", "Can beat a higher price", 3, true]]),
+    disc: ["p1", ["When is a lower price the better deal?", "How do you show a founder?"]],
+    src: src("nvca", "vd") },
+];
+/* ---------- Render ---------- */
+const deck = document.getElementById("deck");
+/* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
+const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
+deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  `<section class="slide"><p class="kick"><span>Class 5 · The Term Sheet · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
+   <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
+   <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
+const els = [...deck.querySelectorAll(".slide")];
+const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
+let cur = 0, step = 0;
+function show() {
+  els.forEach((el, i) => el.classList.toggle("on", i === cur));
+  els[cur].querySelectorAll("[data-step]").forEach((x) => x.classList.toggle("hide", +x.dataset.step > step));
+  history.replaceState(null, "", "#" + (cur + 1) + (step ? "." + step : ""));
+  fit();
+}
+function go(d) {
+  if (d > 0) { if (step < steps(els[cur])) step++; else if (cur < els.length - 1) { cur++; step = 0; } }
+  else { if (step > 0) step--; else if (cur > 0) { cur--; step = steps(els[cur]); } }
+  show();
+}
+function fit() { const s = Math.min(innerWidth / 1640, innerHeight / 940); els.forEach((el) => (el.style.transform = `scale(${s})`)); }
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === "Home") { cur = 0; step = 0; show(); } else if (e.key === "End") { cur = els.length - 1; step = steps(els[cur]); show(); }
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+});
+deck.addEventListener("click", (e) => { if (e.target.closest("a")) return; go(e.clientX < innerWidth / 4 ? -1 : 1); });
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+const tip = document.getElementById("tip");
+deck.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); const s = t && t.dataset.tip; if (!s || t.classList.contains("hide")) { tip.style.display = "none"; return; } tip.textContent = s; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+deck.addEventListener("mouseleave", () => (tip.style.display = "none"));
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/); if (m) { cur = Math.min(+m[1] - 1, els.length - 1); step = Math.min(+(m[2] || 0), steps(els[cur])); }
+
+/* ---------- Release gate: teacher always; students after class ends. A light gate, like the rest of the site. ---------- */
+const RELEASE = new Date("2027-02-11T19:00:00-07:00");
+const TEACHER = "839bfa11a1c2e7421c2d477afc9d2c644ed72c8d377620802d6600a40b1350b5";
+let isT = false; try { isT = localStorage.getItem("vcl-teacher") === TEACHER; } catch (e) {}
+if (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname)) isT = true; // private Claude copy
+if (isT && new Date() < RELEASE) document.getElementById("tbar").style.display = "block";
+if (!isT && new Date() < RELEASE) { document.getElementById("gate").style.display = "flex"; deck.remove(); document.getElementById("nav").remove(); }
+else show();
+</script>
+<a id="backlink" href="../index.html#teacher" style="position:fixed;bottom:18px;left:18px;z-index:99;font:600 13px Hanken Grotesk,sans-serif;color:#A9B0B2;background:#303A3E;padding:6px 12px;border-radius:99px;text-decoration:none">← Teaching materials</a>
+</body>
+</html>

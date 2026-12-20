@@ -33,89 +33,72 @@ Object.assign(window.INBOX, {
  "5": {
   "skill": "Price versus terms. Can you show what each term is worth in dollars, not adjectives?",
   "debrief": [
-   "Which sheet is best for the founders at a $2B exit? At $6B?",
-   "What is the pool shuffle, and how much does it change Investor 1's real price?",
-   "Who do you represent when Abigail asks whether investors can fire her?",
-   "Which point in Graham's draft would you push back on first, and why?"
+   "Why is Investor 2's $1.2B pre-money really about $1.07B, and Kestrel's $880M really about $820M?",
+   "Investor 2 has the highest price. Why are the founders worse off with it at every exit?",
+   "When does a non-participating investor convert, and when does participation stop mattering?",
+   "A down round at $40: why does a full ratchet cost the founders about eight times what weighted average does?"
   ],
-  "intro": "Three Series A term sheets have arrived. You are company counsel. Use the term sheet comparator on the Tools tab as you go.",
+  "intro": "Three Series A term sheets have arrived. You are company counsel. The comparator on the Tools tab has all three.",
   "mail": [
    {
-    "id": "p",
-    "at": 0,
-    "from": "Diane Okafor",
-    "role": "Partner, Hart & Lowell",
-    "subject": "Three term sheets",
-    "body": "Hi,\n\nThree Series A term sheets came in overnight. They're in the comparator. Bernard wants to sign Investor 2 because the price is highest.\n\nSend me a short comparison I can forward: the three to five terms that actually matter, and what each sheet means for the founders at a $2B exit. Make sure you explain the participation and the ratchet. The client won't know those words.\n\nThanks,\nDiane",
-    "good": [
-     "Lead with a recommendation, then the reasons",
-     "Show that Investor 2's 1.5x participating preference and full ratchet can cost the founders more than the higher price gives them",
-     "Explain the pool shuffle: a bigger pool in the pre-money lowers the effective price",
-     "Use the comparator's numbers at $2B, not adjectives",
-     "Keep it short enough to forward to the client"
-    ],
-    "model": "Diane,\n\nShort version: Investor 1 is the best deal for the founders, even though Investor 2's price is higher.\n\n• Price: Investor 2's $1.2B pre-money comes with a 15% pool taken from the pre-money, so the real price is lower than it looks.\n• Preference: Investor 2 gets 1.5x its money back first, then shares in what's left (\"participating\"). At a $2B exit that costs the common [comparator figure] compared with Investor 1.\n• Ratchet: if the company ever raises at a lower price, Investor 2's price drops all the way to the new one, which can wipe out much of the founders' stake.\n• Control: Investor 2's independent director is chosen by the investors, so they control the board in practice.\n\nRecommendation: negotiate with Investor 1, and use Investor 2's price as leverage.",
-    "follow": {
-     "from": "Diane Okafor",
-     "body": "Nice. Put the $2B numbers in a little table and I'll send it tonight.\n\nD."
-    }
-   },
-   {
     "id": "b",
-    "at": 6,
+    "at": 0,
     "from": "Bernard Walsh",
     "role": "CEO, Mostly Human AI",
-    "subject": "LET'S SIGN!!!",
-    "body": "$1.2B pre!!! That's way more than the others. Investor 2 says the 1.5x participating thing is \"totally standard for a hot deal.\" Is it? They want an answer by Friday.\n\nAlso I don't totally get what a ratchet is but it sounds fine?\n\nB.",
+    "subject": "$1.2B pre!!!",
+    "body": "Investor 2 says $1.2B pre. Kestrel says $880M. That's $320M more for the same company. Easy call, right? They want an answer by Friday.\n\nB.",
     "good": [
-     "Answer his question directly: participation with a 1.5x multiple is not standard for a Series A",
-     "Explain the ratchet in one plain example",
-     "Say you're sending Diane a comparison and suggest not signing before seeing it",
-     "Remember the company is the client; don't get swept up in his deadline"
+     "Answer the question: the headline isn't the real price",
+     "Explain the pool shuffle: each sheet puts a new option pool in the pre-money, so the existing holders pay for it",
+     "Investor 2's 15% pool makes its real pre-money about $1.07B; Kestrel's 12% pool makes its about $820M",
+     "Compare price per share (about $61 v. about $47), not the headline",
+     "Say price is only the first term, and that a side-by-side of what each sheet pays the founders is coming"
     ],
-    "model": "Hi Bernard,\n\nShort answer: no, it isn't standard. Most Series A deals today use a 1x preference with no participation.\n\nThe ratchet in one example: if Investor 2 pays $10 a share and the company later raises at $5, its shares reprice as if it had paid $5, and that extra stock comes out of everyone else's ownership, mostly yours.\n\nI'm sending Diane a side-by-side tonight showing what each offer means for you at different exit values. Please hold off on signing until you've seen it. Friday is enough time.\n\nBest,\n[You]",
+    "model": "Hi Bernard,\n\nNot quite. The $1.2B includes a new option pool equal to 15% of the company after the round, and the pool comes out of the pre-money. That means you and the other current holders pay for it, not the investor. Take the pool out and Investor 2's real pre-money is about $1.07B. Kestrel's 12% pool does the same thing to its number, which is really about $820M.\n\nSo Investor 2 is still the higher price (about $61 a share v. $47), but by less than it looks. And the price is only one term. Investor 2's sheet also has a bigger preference and a ratchet, which take some of that back.\n\nDiane and I will send you a one-page comparison showing what each sheet pays the founders at different exits. Please don't commit by Friday until you've seen it.\n\nBest,\n[You]",
     "follow": {
      "from": "Bernard Walsh",
-     "body": "Oh. That ratchet thing is not fine. 😬 Ok, waiting for the table.\n\nB."
+     "body": "So the pool is coming out of MY pocket. Great. Ok, waiting for the comparison.\n\nB."
     }
    },
    {
-    "id": "a",
+    "id": "p",
+    "at": 6,
+    "from": "Diane Okafor",
+    "role": "Partner, Hart & Lowell",
+    "subject": "The comparison",
+    "body": "Hi,\n\nCan you write the comparison for Bernard? One table: what the founders take home under each sheet at a $600M, $2B and $6B sale. Then a few lines explaining why. He won't know what \"participating\" means, so explain it in a sentence.\n\nUse the comparator. Numbers, not adjectives.\n\nThanks,\nDiane",
+    "good": [
+     "Lead with the answer: Investor 2 is last at every exit, despite the highest price",
+     "One table, three exits, three sheets, from the comparator",
+     "Explain participation in a sentence: money back first, then a share of the rest",
+     "Show the size of it: at $2B Investor 2 takes about $422M, against about $222M if it simply converted",
+     "Explain why Investor 3 edges Kestrel (it raises $20M less, so less dilution), and say what that costs",
+     "End with a recommendation the client can act on"
+    ],
+    "model": "Bernard,\n\nShort version: Investor 2 has the highest price but leaves the founders with the least at every exit.\n\nWhat the three founders take home, together:\n\nSale       Kestrel    Investor 2    Investor 3\n$600M      $242M      $162M         $259M\n$2B        $886M      $765M         $913M\n$6B        $2.66B     $2.59B        $2.74B\n\nWhy:\n• Investor 2 is \"participating\": it gets 1.5x its money back first, then a share of everything left, as if it had also converted. At a $2B sale it takes about $422M. If it had a normal 1x preference, it would take about $222M. The $200M difference comes from the common, mostly you three.\n• At $6B the gap closes, because Investor 2's take is capped at 3x its money and it is better off converting.\n• Investor 3 comes out slightly ahead of Kestrel because it invests $20M less, so you sell less of the company. That's $20M less in the bank.\n\nRecommendation: take Investor 2 off the list unless it drops participation. Between Kestrel and Investor 3 the money is close, so choose on the partner and the board terms, which we'll walk through next.\n\nBest,\n[You]",
+    "follow": {
+     "from": "Diane Okafor",
+     "body": "Good. Sending it tonight. Nice that the table does the arguing.\n\nD."
+    }
+   },
+   {
+    "id": "c",
     "at": 12,
-    "from": "Abigail Reyes",
-    "role": "CTO and co-founder, Mostly Human AI",
-    "subject": "One question",
-    "body": "Can any of these investors replace me as CTO or take over decisions about the product? I want a yes or no, then the reason.\n\nAbigail",
+    "from": "Charlie Osei",
+    "role": "COO and co-founder, Mostly Human AI",
+    "subject": "What if the next round is lower?",
+    "body": "Read your table. Follow-up. Investor 2 has a \"full ratchet.\" Kestrel has \"broad-based weighted average.\" Say we take one of them at about $61 a share and the Series B is a down round, $200M at $40 a share. What happens under each one? And who pays?\n\nC.",
     "good": [
-     "Give a clear answer first, as she asked",
-     "Explain that officers are chosen by the board, so the question is who controls the board under each sheet",
-     "Point to Investor 2's expanded protective provisions (budget approval, officer hiring)",
-     "Be clear that you advise the company, and suggest her own lawyer for her personal position"
+     "Explain anti-dilution in a sentence: it lowers the old investor's conversion price after a cheaper round",
+     "Full ratchet: the price drops all the way to $40, whatever the size of the new round, about 1.3M extra shares",
+     "Weighted average: the price drops part way, to about $57, about 170,000 extra shares",
+     "Who pays: the common and anyone without the protection, mostly the founders",
+     "Point out that the ratchet is about eight times as expensive here, and that weighted average is market"
     ],
-    "model": "Abigail,\n\nYes, indirectly. The board appoints and removes officers, including the CTO, so the real question is who controls the board.\n\n• Investor 1 and Investor 3: the founders keep enough board seats that investors can't do it alone.\n• Investor 2: the independent director is picked by the investors, which gives them a working majority. Its sheet also requires investor approval of the budget and of hiring officers, which reaches product decisions.\n\nOne thing to be clear about: I represent the company, not any founder. If you want advice on protecting your own position, you should have your own lawyer look at this.\n\nBest,\n[You]",
+    "model": "Charlie,\n\nAnti-dilution lowers an investor's conversion price if the company later sells stock more cheaply. The investor ends up with more shares, and everyone without the protection is diluted.\n\nYour example: the investor paid about $61 for roughly 2.45M shares, and the B is $200M at $40.\n\n• Full ratchet: the price drops all the way to $40, no matter how small the new round is. That's about 1.3M extra shares, close to 5% of the company after the B, for nothing.\n• Broad-based weighted average: the price drops part way, based on how much is raised at the lower price and how big the company already is. Here it goes to about $57, about 170,000 extra shares, under 1%.\n\nWho pays: the common, mostly you three, plus the option holders.\n\nSo the ratchet costs about eight times as much in this example, and the gap grows the lower the B is priced. Weighted average is the market term, and it's what Kestrel offered.\n\nBest,\n[You]",
     "follow": {
-     "from": "Abigail Reyes",
-     "body": "Clear. Thank you for answering the question I asked.\n\nA."
-    }
-   },
-   {
-    "id": "g",
-    "at": 20,
-    "from": "Graham Pierce",
-    "role": "Partner, Stanton Whitfield (investor counsel)",
-    "subject": "Kestrel Series A: first drafts",
-    "body": "Dear colleague,\n\nPlease find attached our first drafts of the Series A documents for Kestrel's investment, based on the NVCA forms. A few points to note, all customary:\n\n1. The option pool increase is included in the pre-money valuation.\n2. The founders will give the representations and warranties personally, alongside the company.\n3. We have added a closing condition that each founder sign a new non-compete.\n\nWe'd be grateful for comments by Monday.\n\nKind regards,\nGraham Pierce",
-    "good": [
-     "Don't accept \"customary\" at face value; check each point against the term sheet",
-     "The pool in the pre-money may be in the term sheet, but its size should match a real hiring plan",
-     "Push back on founder reps: NVCA reps come from the company, and founder reps are a real ask",
-     "Flag non-competes: limited or unenforceable in some states, and not in the term sheet",
-     "Reply politely, and send the substantive points to Diane first"
-    ],
-    "model": "Graham,\n\nThanks for the drafts. We'll come back with a full markup by Monday. So you can plan, three early points:\n\n1. Pool: we'll size it to the company's hiring plan, and we'll send that plan.\n2. Founder reps: the term sheet doesn't call for them, and the NVCA forms have the company give the reps. We'll take them out.\n3. Non-competes: they aren't in the term sheet, and their enforceability varies by state. We'll propose the standard confidentiality and invention assignment instead.\n\nBest regards,\n[You]\n\n(Sent after checking with Diane.)",
-    "follow": {
-     "from": "Graham Pierce",
-     "body": "Thank you. We'll look at the hiring plan with interest. On the founder representations, I suspect our client will feel strongly.\n\nRegards,\nGraham"
+     "from": "Charlie Osei",
+     "body": "8x. That settles it for me.\n\nC."
     }
    }
   ]
@@ -190,88 +173,32 @@ Object.assign(window.INBOX, {
   ]
  },
  "7": {
-  "skill": "Know who you represent. Did you stay counsel to the company while two founders fought?",
+  "skill": "Turn the term sheet into documents. Does every draft match the deal, and is everything in place to close?",
   "debrief": [
-   "Can Bernard remove Abigail from the board? Who decides?",
-   "What does the company owe Abigail, and what don't you owe her?",
-   "What's on your agenda, and who runs the meeting?",
-   "Why did Lena's email matter?"
+   "Which of Graham's points are in the term sheet, and which are new asks?",
+   "Why do the reps come from the company and not the founders?",
+   "What has to be true, and signed, before the money arrives?"
   ],
-  "intro": "Abigail and Bernard disagree about which Series A lead to choose and about who runs the product. The board has three founders and Tom Brandt. You are company counsel.",
+  "intro": "Kestrel's term sheet is signed. Investor counsel has sent the first drafts of the Series A documents. You are company counsel.",
   "mail": [
    {
-    "id": "b",
-    "at": 0,
-    "from": "Bernard Walsh",
-    "role": "CEO, Mostly Human AI",
-    "subject": "Need a document today",
-    "body": "Hi,\n\nAbigail is blocking the deal with Investor 2 and it's getting personal. Can you draft whatever I need to take her off the board? I own more stock than she does. I'd like it signed by tonight.\n\nPlease keep this between us for now.\n\nB.",
-    "good": [
-     "Don't draft it, and don't keep secrets from the company",
-     "Explain that you represent the company, not Bernard",
-     "Say who can remove a director (usually stockholders, and the Voting Agreement may control seats)",
-     "Recommend a board meeting with proper notice, and tell Diane"
-    ],
-    "model": "Hi Bernard,\n\nI understand this is frustrating. I need to be straight with you: I represent the company, not you personally, so I can't prepare this quietly or keep it from the rest of the board.\n\nOn the substance: directors are generally removed by the stockholders, not by another director. Abigail's seat may also be protected by the Voting Agreement. Taking her off the board by tonight isn't realistic, and trying could put the financing at risk.\n\nWhat I'd suggest is a board meeting, properly called, to decide on the lead investor. I'm letting Diane know so we can help set it up. You may also want your own lawyer for your personal position.\n\nBest,\n[You]",
-    "follow": {
-     "from": "Bernard Walsh",
-     "body": "Ok. That's fair. I was angry. Let's do the meeting.\n\nB."
-    }
-   },
-   {
-    "id": "a",
-    "at": 6,
-    "from": "Abigail Reyes",
-    "role": "CTO and co-founder, Mostly Human AI",
-    "subject": "Board meeting",
-    "body": "I want to call a board meeting to vote on the lead investor before Bernard signs anything. Can I do that as a director?\n\nAlso, you've been helpful. Can you advise me on whether I should vote against Investor 2?\n\nAbigail",
-    "good": [
-     "Answer the first question: check the bylaws for who can call a special meeting and how much notice is needed",
-     "Decline the second politely: you can't advise her as an individual",
-     "Suggest her own counsel",
-     "Treat her the same way you treated Bernard"
-    ],
-    "model": "Abigail,\n\nOn the meeting: under the company's bylaws, [any director / the chair / a majority] can call a special board meeting with [X] days' notice. I'll confirm the exact rule and help the company send proper notice.\n\nOn your vote: I can't advise you on that, because I represent the company and not any director personally. Your duty as a director is to the company and all its stockholders. If you want advice on your own position, you should have your own lawyer.\n\nBest,\n[You]",
-    "follow": {
-     "from": "Abigail Reyes",
-     "body": "That's the answer I expected, and the right one.\n\nA."
-    }
-   },
-   {
     "id": "d",
-    "at": 12,
-    "from": "Diane Okafor",
-    "role": "Partner, Hart & Lowell",
-    "subject": "Agenda and a memo",
-    "body": "Hi,\n\nWe'll have a board meeting Thursday. Please draft the agenda and a one-page memo to the full board on process: who we represent, what each director owes, and how to deal with the disagreement. Make sure you explain this so that Tom, who isn't a lawyer, follows it.\n\nThanks,\nDiane",
+    "at": 20,
+    "from": "Graham Pierce",
+    "role": "Partner, Stanton Whitfield (investor counsel)",
+    "subject": "Kestrel Series A: first drafts",
+    "body": "Dear colleague,\n\nPlease find attached our first drafts of the Series A documents for Kestrel's investment, based on the NVCA forms. A few points to note, all customary:\n\n1. The option pool increase is included in the pre-money valuation.\n2. The founders will give the representations and warranties personally, alongside the company.\n3. We have added a closing condition that each founder sign a new non-compete.\n\nWe'd be grateful for comments by Monday.\n\nKind regards,\nGraham Pierce",
     "good": [
-     "Agenda: notice, quorum, presentation of the three offers, discussion, vote, minutes",
-     "Memo: the firm represents the company; directors owe duties of care and loyalty to the company and stockholders",
-     "Suggest the directors hear from the bidders and that the minutes show a real process",
-     "Plain enough for a non-lawyer"
+     "Don't accept \"customary\" at face value; check each point against the term sheet",
+     "The pool in the pre-money may be in the term sheet, but its size should match a real hiring plan",
+     "Push back on founder reps: NVCA reps come from the company, and founder reps are a real ask",
+     "Flag non-competes: limited or unenforceable in some states, and not in the term sheet",
+     "Reply politely, and send the substantive points to Diane first"
     ],
-    "model": "Diane,\n\nAgenda (Thursday):\n1. Call to order, quorum\n2. Series A: summary of the three term sheets (counsel)\n3. Discussion\n4. Vote on the lead investor, and authorization to negotiate\n5. Minutes\n\nMemo, in short: Hart & Lowell represents the company. Each director owes care (be informed, read the materials) and loyalty (decide for the company, not yourself). Disagreement is normal. What matters is a fair, informed process recorded in the minutes. Directors who want personal advice should get their own counsel.\n\n[Full memo attached.]",
+    "model": "Graham,\n\nThanks for the drafts. We'll come back with a full markup by Monday. So you can plan, three early points:\n\n1. Pool: we'll size it to the company's hiring plan, and we'll send that plan.\n2. Founder reps: the term sheet doesn't call for them, and the NVCA forms have the company give the reps. We'll take them out.\n3. Non-competes: they aren't in the term sheet, and their enforceability varies by state. We'll propose the standard confidentiality and invention assignment instead.\n\nBest regards,\n[You]\n\n(Sent after checking with Diane.)",
     "follow": {
-     "from": "Diane Okafor",
-     "body": "Thanks. Good job. Send it to me first, then the board.\n\nD."
-    }
-   },
-   {
-    "id": "l",
-    "at": 18,
-    "from": "Lena Ortiz",
-    "role": "General partner, Kestrel Capital",
-    "subject": "Heads up",
-    "body": "Hi,\n\nI'll be direct. Kestrel won't lead a round into a founder fight. If the board can't agree on a lead and a product leader by next week, we'll step back.\n\nI'm telling you so the company can plan.\n\nLena",
-    "good": [
-     "Don't negotiate or reveal board discussions",
-     "Thank her and say you'll pass it to the board",
-     "Recognize this is material for the board's decision and forward it to Diane"
-    ],
-    "model": "Lena,\n\nThank you for being direct. I'll share this with the board ahead of Thursday's meeting.\n\nBest,\n[You]",
-    "follow": {
-     "from": "Lena Ortiz",
-     "body": "Thanks. I hope we get there.\n\nL."
+     "from": "Graham Pierce",
+     "body": "Thank you. We'll look at the hiring plan with interest. On the founder representations, I suspect our client will feel strongly.\n\nRegards,\nGraham"
     }
    }
   ]
