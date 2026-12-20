@@ -21,13 +21,13 @@ html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-fa
 h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:52px;max-width:30ch}
 .lede{font-size:23px;line-height:1.38;color:var(--carbon);margin:12px 0 0;max-width:64ch}
-.body{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:44px;margin-top:24px;min-height:0}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:44px;margin-top:24px;min-height:0}
 .chart{overflow:hidden;background:var(--card);border-radius:18px;padding:24px 30px 20px;display:flex;flex-direction:column;min-height:0}
 .ct{font-size:20px;font-weight:700;margin:0 0 2px}.cs{font-size:16px;color:var(--mute);margin:0 0 10px}
 .disc{border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:14px}
 .disc .lab{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.disc ol{margin:0;padding-left:1.15em;font-size:22px;line-height:1.36;display:flex;flex-direction:column;gap:12px}
-.disc .note{margin-top:auto;font-size:17px;line-height:1.4;opacity:.9}
+.disc ol{margin:0;padding-left:1.15em;font-size:26px;line-height:1.28;display:flex;flex-direction:column;gap:14px}
+.disc .note{margin-top:auto;font-size:18px;line-height:1.4;opacity:.9}
 .p1{background:var(--wax);color:#F2C3BE}.p1 .lab{color:var(--red)}
 .p2{background:var(--olive);color:#E2EDC2}.p2 .lab{color:var(--lime)}
 .p3{background:var(--sig);color:#CCD8F7}.p3 .lab{color:#9DB9FF}
@@ -235,7 +235,7 @@ const deck = document.getElementById("deck");
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
   `<section class="slide"><p class="kick"><span>Class 1 · The power law · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
-   <div class="body"><div class="chart" data-step="1">${up(s.chart)}</div>${disc(...s.disc)}</div>
+   <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
 const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));

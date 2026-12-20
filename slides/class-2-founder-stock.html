@@ -21,13 +21,13 @@ html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-fa
 h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:52px;max-width:30ch}
 .lede{font-size:23px;line-height:1.38;color:var(--carbon);margin:12px 0 0;max-width:64ch}
-.body{flex:1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:44px;margin-top:24px;min-height:0}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:44px;margin-top:24px;min-height:0}
 .chart{overflow:hidden;background:var(--card);border-radius:18px;padding:24px 30px 20px;display:flex;flex-direction:column;min-height:0}
 .ct{font-size:20px;font-weight:700;margin:0 0 2px}.cs{font-size:16px;color:var(--mute);margin:0 0 10px}
 .disc{border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;gap:14px}
 .disc .lab{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.disc ol{margin:0;padding-left:1.15em;font-size:22px;line-height:1.36;display:flex;flex-direction:column;gap:12px}
-.disc .note{margin-top:auto;font-size:17px;line-height:1.4;opacity:.9}
+.disc ol{margin:0;padding-left:1.15em;font-size:29px;line-height:1.3;display:flex;flex-direction:column;gap:18px}
+.disc .note{margin-top:auto;font-size:20px;line-height:1.4;opacity:.9}
 .p1{background:var(--wax);color:#F2C3BE}.p1 .lab{color:var(--red)}
 .p2{background:var(--olive);color:#E2EDC2}.p2 .lab{color:var(--lime)}
 .p3{background:var(--sig);color:#CCD8F7}.p3 .lab{color:#9DB9FF}
@@ -98,6 +98,8 @@ const S = {
   dgcl: ["8 Del. C. § 202 (restrictions on transfer of stock)", "https://delcode.delaware.gov/title8/c001/sc05/index.html"],
   carta: ["Carta, cofounder breakups data (Mar. 2026)", "https://carta.com/data/linkedin-cofounder-breakups-declining-data/"],
   carta2: ["SaaStr on Carta data, 22,352 founders (Oct. 2025)", "https://www.saastr.com/carta-co-founder-break-ups-are-accelerating"],
+  cartade: ["Carta, Delaware incorporation data (Feb. 2025)", "https://carta.com/data/linkedin-delaware-incorporation-90-percent-still/"],
+  mondaq: ["Mondaq, DExit one year later (2026)", "https://www.mondaq.com/unitedstates/shareholders/1796938/dexit-one-year-later-an-assessment-of-sb21-the-continuing-pace-of-reincorporation-and-the-maturation-of-texas-as-a-corporate-domicile"],
   gund: ["Gunderson Dettmer, Founder Equity Split Report (Apr. 2025)", "https://www.gunder.com/a/web/tcrpquDMkoQwUmZob1TeFr/gunderson-founder-equity-split-report-apr2025-final.pdf"]
 };
 
@@ -144,8 +146,18 @@ const SLIDES = [
       <div><b>Put it in the engagement letter</b>Say who you represent, and that you don’t represent any founder personally.</div>
       <div><b>Waive the conflict, in writing</b>Founders’ interests already differ: the split, vesting, who leaves first. Get informed consent.</div>
       <div class="hot" data-step="1"><b>Tell them to get their own advice</b>On the split and on personal tax, each founder can hire a lawyer. Most won’t, but you have told them.</div></div>`,
-    disc: ["p1", ["Bernard found you and pays the first invoice. Is he your client?", "Abigail asks you, privately, whether 38% is fair to her. What do you say?", "Every email in the practice inbox turns on this question. Why?"]],
+    disc: ["p1", ["Bernard found you and pays the first invoice. Is he your client?", "Abigail emails her own terms and asks you to call her. Who do you call first, and why?", "Why does company counsel want one point of contact, usually the CEO?"]],
     src: "" },
+
+  { k: "Delaware C corp", h: "Form a Delaware C corp. Yes, even now.",
+    lede: "Bernard wants Texas, because Tesla moved there. Public companies are leaving Delaware; startups aren’t. And venture money needs a C corp.",
+    chart: `<p class="ct">Where companies incorporate</p><p class="cs">Startups: C corps on Carta, Feb. 2025. IPOs: 2025.</p>
+      ${pairs([{ l: "", a: ["Startups", 90, "Delaware 90%", "Other 10%", "About 90% of venture-backed C corps on Carta form in Delaware, flat for five years"], b: ["IPOs", 62, "Delaware 62%", "Nevada 17% · Texas 4% · other", "Delaware’s share of 2025 IPOs fell to about 62%"] }])}
+      <div class="cards" style="margin-top:22px;flex:none" data-step="1">
+      <div><b>Why Delaware</b>Settled case law, the Court of Chancery, and every investor’s forms assume it. A Texas company often reincorporates before its first big round.</div>
+      <div><b>Why a C corp, not an LLC</b>Investors want it: preferred stock, options, no K-1s for their LPs. And only C corp stock can qualify for QSBS.</div></div>`,
+    disc: ["p2", ["Bernard says Delaware is over. What do the numbers say, and why do startups and public companies differ?", "Why do venture funds refuse to invest in LLCs?", "When would an LLC ever be the right answer?"]],
+    src: src("cartade", "mondaq") },
 
   { k: "The first cap table", h: "The first cap table: three founders and a pool.",
     lede: "Mostly Human AI at incorporation, from the Cap table tool. The split is the first real negotiation, and the pool is set aside before anyone is hired.",
@@ -160,6 +172,16 @@ const SLIDES = [
       <p class="callout" data-step="2">Live: <a href="../index.html#captable" target="_blank" rel="noopener">open the Cap table tool</a> at Incorporation and change the split or the pool. Every later round updates.</p>`,
     disc: ["p3", ["Why do Abigail and Bernard get the same amount? What would justify Charlie getting more, or less?", "Why reserve a pool now, before anyone is hired? Who does it dilute?", "Authorized v. issued: why authorize more shares than you issue?"], "Equal splits are common, but vesting does the real work: a founder who leaves early keeps only what has vested."],
     src: src("gund") },
+
+  { k: "The board", h: "The board: all three founders, from day one.",
+    lede: "Owning shares and running the company are different things. The board approves stock and option grants, and it hires and fires the officers.",
+    chart: `<div class="cards">
+      <div><b>Who sits on it</b>Abigail, Bernard and Charlie. Three seats, so a majority is two.</div>
+      <div><b>What it decides</b>Issuing stock, granting options, approving the SAFEs, and appointing or removing officers like the CEO and CTO.</div>
+      <div data-step="1"><b>What stockholders decide</b>Electing directors, amending the charter, approving a sale. Much less, day to day.</div>
+      <div class="hot" data-step="2"><b>Why it matters now</b>If Bernard and Charlie vote to remove Abigail as CTO, that is a board decision. Her vesting and acceleration terms decide what she keeps.</div></div>`,
+    disc: ["p4", ["Who decides whether Abigail stays CTO? Who decides whether she stays on the board?", "With three founder directors, what does Bernard need to get something done?", "What changes when the first investor asks for a board seat?"]],
+    src: "" },
 
   { k: "What founders pay", h: "Founders buy their stock at formation, for almost nothing.",
     lede: "The company is worth nothing yet, so a fraction of a cent per share is a fair price, and the tax is near zero. Founders pay in cash or by assigning their IP.",
@@ -187,7 +209,7 @@ const SLIDES = [
       <div><b>Why it matters now</b>A clean cap table, and no strangers in a ten-person company.</div>
       <div><b>Why it matters later</b>It governs any founder secondary sale, years from now.</div>
       <div class="hot" data-step="1" style="grid-column:1/-1"><b>The 83(b): 30 days</b>File it with the IRS within 30 days of buying restricted stock, so you are taxed now on a price of almost nothing rather than on the value as each share vests. No extensions, and no fixes.</div></div>`,
-    disc: ["p1", ["Day 31: the founder never filed the 83(b). What can you do? (Almost nothing. So who should have caught it?)", "Why would a company want a ROFR rather than a flat ban on transfers?", "Who should keep proof that the 83(b) was filed, and why?"]],
+    disc: ["p1", ["Bernard asks, “Do we need to file something once we buy our shares?” What is your answer?", "Day 31: the founder never filed the 83(b). What can you do? (Almost nothing. So who should have caught it?)", "Why would a company want a ROFR rather than a flat ban on transfers?"]],
     src: src("dgcl", "irc", "reg") },
 
   { k: "83(b): the numbers", h: "83(b): the cheapest filing a founder will ever make.",
@@ -208,8 +230,18 @@ const SLIDES = [
       <div><b>Single trigger</b>The company is sold, and the founder’s stock vests at closing. Nothing keeps the team on after the sale, so buyers resist it or pay less.</div>
       <div><b>Double trigger</b>The company is sold, <i>and</i> the founder is fired without cause or quits for good reason. Protects the founder without emptying the team.</div></div>
       <p class="ct" style="margin-top:20px">What founders actually get at formation (Gunderson Dettmer client data)</p><div class="stat"><div><b>&gt;90%</b>of companies: founders have no single-trigger acceleration</div><div><b>Most</b>companies: founders have double trigger, almost always on 100% of unvested shares</div></div>`,
-    disc: ["p4", ["Abigail wants single-trigger acceleration and no cliff. What do you tell her?", "Why does a buyer care whether the founders are fully vested at closing?", "What counts as “good reason”? Who should draft that definition?"]],
+    disc: ["p4", ["Abigail wants all of her stock to vest on a sale. Why is that bad for the company, and for her?", "Why does a buyer care whether the founders are fully vested at closing?", "What counts as “good reason”? Who should draft that definition?"]],
     src: src("gund") },
+
+  { k: "IP: get it signed", h: "IP: every founder assigns it to the company.",
+    lede: "Investors are buying the code. If the company doesn’t own it, there is nothing to invest in. Ask where and when the early work was done.",
+    chart: `<div class="cards">
+      <div><b>Every founder signs</b>An invention assignment for everything they built for Minion, before and after formation.</div>
+      <div><b>Dana, too</b>She wrote early code on weekends while at her old job. Get her assignment signed, separately from her equity conversation.</div>
+      <div class="hot" data-step="1"><b>Abigail and CU</b>She built the first version as a paid research assistant in her CU lab, partly on lab computers. The university may claim part of it. Bring in the firm’s IP colleague before she signs or the stock issues.</div>
+      <div data-step="2"><b>Why now</b>Every investor checks this in diligence. A gap found later costs far more to fix, and can stall a round.</div></div>`,
+    disc: ["p1", ["Dana asks whether to sign the IP assignment before agreeing on her equity. What do you tell her?", "Why does it matter where Abigail did the work, and on whose computers?", "Who should you call in, and when?"]],
+    src: "" },
 
   { k: "Custom terms", h: "The custom terms founders ask for, and where people go wrong.",
     lede: "Every non-standard term costs money later, in diligence, in renegotiation, or in tax. Standard and boring is the lawyer’s friend.",
@@ -218,7 +250,7 @@ const SLIDES = [
       <tr data-step="1"><td>No cliff</td><td>A founder who leaves at month 3 keeps stock. The remaining founders and the next investors carry that dead equity.</td></tr>
       <tr data-step="2"><td>Full single-trigger acceleration</td><td>Buyers price in the cost of keeping a fully vested team, or walk.</td></tr>
       <tr data-step="3"><td>A template from the internet</td><td>Terms like “everything vests on the seed” turn up later, in diligence, when they are hardest to fix.</td></tr></table>`,
-    disc: ["p3", ["Bernard wants vesting tied to milestones. Write your one-sentence answer.", "When is a custom term worth its cost?", "How do you say no to a client without losing the client?"], "Practice inbox next: reply to Bernard and Abigail in pairs."],
+    disc: ["p3", ["Bernard wants vesting tied to milestones. Write your one-sentence answer.", "When is a custom term worth its cost?", "How do you say no to a client without losing the client?"], "Practice inbox next: Noah, Bernard, Abigail and Dana. Keep it simple."],
     src: "" }
 ];
 /* ---------- Render ---------- */
@@ -227,7 +259,7 @@ const deck = document.getElementById("deck");
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
   `<section class="slide"><p class="kick"><span>Class 2 · Founder stock basics · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
-   <div class="body"><div class="chart" data-step="1">${up(s.chart)}</div>${disc(...s.disc)}</div>
+   <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
 const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
