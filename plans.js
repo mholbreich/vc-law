@@ -31,12 +31,14 @@ window.PLANS = {
       [55, "Guest: Erick Rabin", "GCVC and Bilt. Your questions first: what founders get wrong at formation, the vesting fight he has seen most, what he would do differently. Open to the room after about 25 minutes."],
       [5, "Close and next week", "Next week: SAFEs. Read chapter 2 and the YC SAFE user guide. The SAFEs tool opens. Dinner with Erick at 7:30."]
     ] },
-  3: { rows: [
-      [5, "Open", "Show of hands: who would sign a SAFE as an angel? Why?"],
-      [10, "The case: “Easy money”", "Recap the chapter and the two angels’ SAFEs."],
-      [20, "How a SAFE converts", "Post-money versus pre-money, caps and discounts. Run the SAFEs tool live, then “Two angels on SAFEs, then a Seed.”"],
-      [10, "The cap table after the Seed", "Dilution tool scenario “The cap table after the Seed.” Who lost what, and did they know it?"],
-      [10, "Securities exemptions, briefly", "Who can buy: accredited investors, Rule 506(b) and 506(c), Form D. Only as much as a SAFE needs."],
+  3: { note: "Focus on the post-money valuation-cap SAFE. Students read it before class and you go through it live. The message all class: the SAFE is simple, so take the standard form and don’t negotiate it.",
+    rows: [
+      [5, "Open", "Show of hands: who has signed a SAFE, or seen one? One line on the case: Ruth and Marcus both signed, on different forms."],
+      [10, "Where the SAFE came from, and today’s forms", "Before 2013, seed money came in convertible notes: debt with interest and a maturity date. Carolynn Levy at Y Combinator wrote the SAFE in 2013 to replace them. The first SAFE was pre-money. In 2018 YC switched to the post-money SAFE. Today YC offers three forms (valuation cap, no discount; discount, no cap; uncapped MFN) plus a pro rata side letter. Data on the screen: 91% of SAFEs on Carta are post-money, and 73% of those have a cap only."],
+      [10, "What a SAFE is", "A right to stock in the next priced round. It isn’t debt: no interest, no maturity, nothing to repay. It is equity, so the QSBS holding period can start on the SAFE date. And it’s simple: a few pages, and the only number anyone negotiates is the cap."],
+      [15, "The post-money valuation-cap SAFE, live", "They read it before class. Put it on the screen and go through it: the purchase amount, the post-money valuation cap, the definitions of Equity Financing, Liquidity Event and Dissolution, and the conversion math. Ruth: $300K at an $8M post-money cap is 3.75%, fixed. Then run the SAFEs tool: “Two angels on SAFEs, then a Seed.” Show who absorbs the dilution when SAFEs stack (the founders)."],
+      [5, "Why post-money, and why you take the form", "Post-money: everyone knows exactly what they own on the day they sign. Pre-money: nobody does until the round. Take the form as written. Don’t modify it and don’t negotiate it. A clean YC SAFE costs nothing in diligence; a custom one, like Marcus’s, gets read line by line by every investor after him."],
+      [10, "Who can buy: accredited investors", "Rule 501(a): $200K of income ($300K with a spouse) in each of the last two years, or $1M of net worth not counting the home; Series 7, 65 or 82 holders; most entities with $5M of assets. Sell only to accredited investors under Rule 506(b), and file a Form D within 15 days of the first sale. The friend who isn’t accredited is the problem to spot."],
       [25, "Practice inbox", "Open the practice inbox on the screen. Start with the first email. Give everyone a few minutes to draft, then compare a reply or two with the model answer and score it. Keep going until 5:50; whatever's left is homework. If the inbox runs short: Two SAFEs, two caps; the friend who isn’t accredited; the side letter that ate the round."],
       [10, "Break", ""],
       [55, "Guest: seed investor or early-stage lawyer", "If no guest is confirmed: a mock pitch where three students are founders and the rest are angels, then debrief on terms."],

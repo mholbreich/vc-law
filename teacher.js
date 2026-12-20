@@ -85,6 +85,33 @@
       ],
       notes: ["Your notes, as sent: state of incorporation, C corp v. LLC (main reason is need capital to invest in R&D and loss leading, but also QSBS, also pass-through is a pain, and employee equity is a pain for LLCs), founder stock, founder preferred, vesting schedules, 83(b), vesting acceleration (single trigger and double trigger), transfer restrictions and ROFR, and on IP it’s very simple: just IP assignment."]
     },
+    3: {
+      frame: "<b>The theme: simple, and standard.</b> The SAFE won because it is short and nobody negotiates it. Go through the post-money valuation-cap form live, then show what goes wrong when someone doesn’t use it (Marcus).",
+      blocks: [
+        { h: "1. Where the SAFE came from",
+          p: ["<b>Before 2013:</b> convertible notes. Debt with interest, a maturity date and sometimes a security interest. When a note matured before a priced round, the investor could in theory demand repayment from a company with no money.",
+              "<b>2013:</b> Carolynn Levy at Y Combinator writes the SAFE (simple agreement for future equity). It was pre-money: the cap was measured before the SAFE money came in, so nobody knew their percentage until the round.",
+              "<b>2018:</b> YC moves to the post-money SAFE. The cap includes all SAFE money, so each holder’s percentage is fixed when they sign. YC no longer offers the pre-money form.",
+              "<b>Today’s YC forms:</b> Valuation Cap, no Discount; Discount, no Valuation Cap; Uncapped MFN; and the Pro Rata Side Letter."],
+          ask: "Why would an investor ever accept no interest and no maturity date?",
+          pies: [
+            { t: "SAFEs on Carta, Q2 2026", s: [["Post-money", 91], ["Pre-money", 9]], src: "Carta, Q2 2026", url: "https://carta.com/data/safe-valuation-caps-q2-2026/" },
+            { t: "Post-money SAFEs, first half of 2026", s: [["Cap only", 73], ["Cap and discount", 21], ["Other", 6]], src: "Carta, H1 2026", url: "https://carta.com/data/safe-valuation-caps-q2-2026/" }
+          ] },
+        { h: "2. What a SAFE is",
+          p: ["A right to receive stock later, usually in the next priced round. Not debt: no interest, no maturity, no repayment. If the company is sold first, the holder gets the greater of its money back or what it would get as if converted. If the company dissolves, SAFE holders are paid before common.",
+              "<b>It is equity.</b> For tax, the SAFE is treated as equity, so the QSBS holding period can run from the SAFE date, not the conversion date. That is the common position; there is no IRS ruling on it, so say “the common position.”",
+              "<b>It is simple.</b> A few pages. The only business term is the cap (and, rarely, a discount). That’s the point."] },
+        { h: "3. The post-money valuation-cap SAFE, live",
+          p: ["Go through the form on the screen: Purchase Amount, Post-Money Valuation Cap, Section 1 (Equity Financing, Liquidity Event, Dissolution), the definitions of Company Capitalization and Conversion Price.",
+              "<b>Ruth:</b> $300K ÷ $8M post-money cap = 3.75%. That number doesn’t change when Marcus invests. <b>Stacking:</b> each new post-money SAFE dilutes the founders, not the earlier SAFEs.",
+              "<b>Why post-money:</b> everyone knows what everyone owns on the day they sign. <b>Why take the form:</b> investors, lawyers and every later diligence reviewer already know it. Don’t modify it and don’t negotiate it. Changes go in a side letter, if anywhere."],
+          ask: "Marcus sent his own pre-money form. What does that cost the company, even if the terms look the same?" },
+        { h: "4. Who can buy: accredited investors",
+          p: ["Rule 501(a), for individuals: income over $200K ($300K with a spouse) in each of the last two years, with the same expected this year; or net worth over $1M not counting the primary residence; or a Series 7, 65 or 82 license. Most entities qualify with $5M of assets.",
+              "Seed rounds rely on Rule 506(b): accredited investors only in practice, no general solicitation, Form D within 15 days of the first sale, plus state notice filings. A non-accredited friend is the common problem."] }
+      ]
+    },
     4: {
       frame: "Employee incentives: how vesting works, the three instruments, then the part that actually gets negotiated, which is what happens when someone leaves.",
       blocks: [
