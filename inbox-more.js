@@ -3,34 +3,14 @@ Object.assign(window.INBOX, {
  "1": {
   "skill": "Think like the investor. Can you explain what a venture fund needs from this company, in numbers a founder will follow?",
   "debrief": [
-   "Why does a $100M fund care whether Minion could be a billion-dollar company?",
    "What does the family office offer actually cost the founders?",
-   "What did Priya want from you, and did you give it to her?"
+   "Why would a later VC care that 40% of the company is already gone?"
   ],
   "intro": "You are a second-year associate at Hart & Lowell. Mostly Human AI is about to become a client. Before anyone signs anything, the founders want to understand who they'd be raising money from.",
   "mail": [
    {
-    "id": "p",
-    "at": 0,
-    "from": "Priya Raman",
-    "role": "Senior associate, Hart & Lowell",
-    "subject": "Quick one before the Bernard call",
-    "body": "Hey,\n\nBernard is on with Diane tomorrow and he's going to ask why VCs keep asking \"how big can this get?\" He thinks they're being rude. (They are, a little.)\n\nWhat do you think? Look at the Juniper fund numbers in the case file, then send me three bullets on why a $100M fund cares about a billion-dollar outcome. Do the math. I want to see the math.\n\nP.\n\nP.S. Hint: fund returner. Look it up if it's new.",
-    "good": [
-     "Show the math: a $100M fund owning about 10% at exit needs a $1B exit just to return the fund once",
-     "Explain the power law: most investments return little, so each one has to be able to return the whole fund",
-     "Put it in words Bernard would accept, not jargon",
-     "Come back with an answer and a recommendation, as Priya asked"
-    ],
-    "model": "Priya,\n\n• Math: Juniper has a $100M fund and expects to own about 10% of Minion after dilution. To return the whole fund from this one company, Minion has to exit at about $1B.\n• Why it matters: most venture investments return little or nothing. A few winners pay for everything, so every investment has to have a real shot at being one of them.\n• For Bernard: when a VC asks how big this can get, they're asking whether Minion could be the company that pays for their fund. A $200M outcome can be a great result for the founders and still not matter much to a $100M fund.\n\nRecommendation: Bernard should have a one-slide answer to \"how big can this get\" before he pitches anyone.",
-    "follow": {
-     "from": "Priya Raman",
-     "body": "Ha, \"rude but rational,\" I'm stealing that. Good. Diane will like the last line.\n\nP."
-    }
-   },
-   {
     "id": "b",
-    "at": 8,
+    "at": 0,
     "from": "Bernard Walsh",
     "role": "CEO, Mostly Human AI",
     "subject": "Amazing news!!",
