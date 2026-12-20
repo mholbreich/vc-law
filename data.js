@@ -182,7 +182,7 @@ window.READINGS = {
   "kupor-103": { t: "Scott Kupor, Secrets of Sand Hill Road, pages 103–106 (stock options)", kind: "Book", topic: "Employee equity", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "pg-raise": { t: "Paul Graham, How to Raise Money (2013)", kind: "Essay", topic: "Financing", status: "assigned", url: "http://paulgraham.com/fr.html" },
   "kupor-2": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?)", kind: "Book", topic: "Asset class", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
-  "cooley-iso-nso": { t: "Cooley GO, “ISOs v. NSOs: What’s the Difference?”", kind: "Article", topic: "Employee equity", status: "assigned", url: "https://www.cooleygo.com/isos-v-nsos-whats-the-difference/" },
+  "cooley-iso-nso": { t: "Cooley GO, “ISOs v. NSOs: What’s the Difference?”", kind: "Resource", topic: "Employee equity", status: "assigned", url: "https://www.cooleygo.com/isos-v-nsos-whats-the-difference/" },
   "kupor-4-5": { t: "Scott Kupor, Secrets of Sand Hill Road, chapters 4 and 5", kind: "Book", topic: "Asset class", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "kupor": { t: "Scott Kupor, Secrets of Sand Hill Road", kind: "Book", topic: "Asset class", status: "draft", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "regs-83-2": { t: "Treas. Reg. § 1.83-2 (how to make an 83(b) election)", kind: "Tax authority", topic: "Tax", status: "suggested", url: "https://www.law.cornell.edu/cfr/text/26/1.83-2" },
