@@ -96,7 +96,6 @@ function schedule() {
   const rows = WEEKS.map((w) => schedRow(w, false));
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<li class="scbreak"><span>Mar 18</span><b>Spring break</b><span>No class</span></li>`);
   return `<div class="narrow gwide"><h1>Schedule</h1>
-  <p class="sub">Every class is split in half, with a 10-minute break: <i>The Practice of Venture Capital Law</i>, then <i>The Lived Experience of Venture Capital</i> with a guest.</p>
   <ul class="sched2">${rows.join("")}</ul>
   <p class="quiet" style="margin-top:18px">Dates follow the CU Law 2026–27 calendar. Final exams run April 26 to May 6.</p>
   <p class="noprint">${pdfLink()}</p></div>`;
