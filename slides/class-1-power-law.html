@@ -100,6 +100,7 @@ const S = {
   mcap: ["metacap, Nasdaq-100 stocks by market cap (Dec. 19, 2026)", "https://metacap.si/lists/nasdaq-100-stocks/"],
   ant: ["Stock Analysis, Anthropic (ANT), close Dec. 18, 2026", "https://stockanalysis.com/stocks/ant/"],
   ndq: ["Nasdaq, “Nasdaq Caps Strongest Year in Listings History” (Dec. 15, 2026)", "https://www.globenewswire.com/news-release/2026/12/15/3421528/6948/en/nasdaq-caps-strongest-year-in-listings-history.html"],
+  gs: ["Will Gornall and Ilya Strebulaev, “The Economic Impact of Venture Capital: Evidence from Public Companies” (2021)", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2681841"],
   kauff: ["Kauffman Foundation, “We Have Met the Enemy… and He Is Us” (2012)", "https://www.kauffman.org/reports/we-have-met-the-enemy-and-he-is-us/"]
 };
 
@@ -132,16 +133,19 @@ const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>The power law</h1><p class="lede">Almost a law of nature. A few outcomes pay for everything, in deals, companies, funds and exits.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
 
   { k: "What is venture capital?", h: "What is venture capital?",
-    lede: "Money for companies that expect to become very large, but can’t get there on a bank loan or their own cash flow.",
-    chart: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${[
-      ["Built to be large", "The plan is a company worth billions, not a good small business. Venture math needs outliers."],
-      ["Not a bank customer", "No steady cash flow or hard assets to lend against, so banks say no."],
-      ["Not cash flowing at first", "The business burns cash for years before it makes money, if it ever does."],
-      ["Heavy R&D up front", "Most early money goes into research and product before there is anything to sell."]
-    ].map(([t, d], i) => `<div style="background:#F4F5F2;border-radius:14px;padding:22px 24px"><div style="font:700 15px Hanken Grotesk,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${B}">${i + 1}</div><div style="font:600 26px Newsreader,serif;margin:6px 0 8px">${t}</div><div style="font-size:18px;line-height:1.45;color:#3d4649">${d}</div></div>`).join("")}</div>
+    lede: "It is two things at once: a kind of business, and a kind of capital that business needs.",
+    chart: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">${[
+      ["The business", B, [
+        ["Built to be large", "The plan is a company worth billions, not a good small business."],
+        ["Not cash flowing at first", "It burns cash for years before it makes money, if it ever does."],
+        ["Heavy R&D up front", "Early money goes into research and product before there is anything to sell."]]],
+      ["The capital", RED, [
+        ["A long illiquid wait", "Investors may wait ten years or more for any return. Funds are built to last that long."],
+        ["No large cash obligations", "Equity, not debt: no interest or repayment due while the company burns cash."],
+        ["So not a bank loan", "A bank needs steady payments and collateral. This business has neither, yet."]]]
+    ].map(([h, c, items]) => `<div><div style="font:700 15px Hanken Grotesk,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${c};margin-bottom:10px">${h}</div>${items.map(([t, d]) => `<div style="background:#F4F5F2;border-left:4px solid ${c};border-radius:10px;padding:14px 18px;margin-bottom:10px"><div style="font:600 23px Newsreader,serif;margin-bottom:4px">${t}</div><div style="font-size:16.5px;line-height:1.4;color:#3d4649">${d}</div></div>`).join("")}</div>`).join("")}</div>
       <p class="callout" data-step="1">This is changing with AI. Some AI startups reach real revenue within months with small teams. The frontier labs go the other way and spend billions on compute before they earn it back.</p>`,
-    disc: ["p2", ["A restaurant, a SaaS startup, an AI lab: which of the four tests does each pass?", "If an AI company is cash flowing in year one, does it still need venture capital? Why might it take it anyway?", "What would a bank need to see before it lent to a startup?"]] },
-
+    disc: ["p2", ["A restaurant, a SaaS startup, an AI lab: which is a venture business? Which could live on a bank loan?", "If an AI company is cash flowing in year one, does it still need venture capital? Why might it take it anyway?", "What does a ten-year wait mean for the fund’s own investors, the LPs?"]] },
   { k: "From 80/20 to the power law", h: "You already know 80/20. Venture is far steeper.",
     lede: "Click to build: the familiar Pareto rule first, then venture deals, then where 2026’s money went.",
     chart: `<p class="ct">A small share of the group, a large share of the result</p><p class="cs">Blue is “the few.” Red marks a single company or firm. Gray is everyone else.</p>` + pairs([
@@ -195,6 +199,16 @@ const SLIDES = [
     chart: `<p class="ct">The 20 largest Nasdaq companies by market cap, Dec. 2026</p><p class="cs">Blue: venture-backed. Red: Anthropic, venture-backed, listed Nov. 19. Gray: not venture-backed.</p>` + nq(),
     disc: ["p1", ["Apple, Microsoft and Intel each took a few million dollars of venture money. What did those early VCs actually buy?", "Anthropic went from a $965B private round in May to about $2.1T public in December. Who captured that gain?", "Broadcom, ASML and Micron got big without classic VC. What other paths are there?"], "Venture-backed means a venture firm invested before the IPO. Broadcom today is the old Avago, a private equity buyout. AMD and Micron started with angel and private money. Alphabet counts once."],
     src: src("mcap", "ant", "ndq") },
+  { k: "Public markets", h: "Venture-backed v. everyone else.",
+    lede: "A sliver of the Nasdaq’s companies holds most of its value. Across all U.S. public companies, venture-backed ones punch far above their numbers.",
+    chart: `<p class="ct">Share of the companies v. share of the value</p>` + pairs([
+      { h: 1, l: "The Nasdaq, Dec. 2026: the 13 venture-backed companies in its top 20", a: ["Share of companies", 0.3, "13 of ~4,000 listings (0.3%)", "", "13 of about 4,000 Nasdaq listings"], b: ["Share of value", 57, "~57%: $27.3T of ~$48T", "Every other listing: ~43%", "$27.3T of about $48T in Nasdaq value"] },
+      { step: 1, l: "All U.S. public companies founded in the last 50 years", a: ["Share of companies", 50, "About half were VC-backed", "The rest", "About half by number (Gornall and Strebulaev)"], b: ["Share of U.S. market cap", 41, "41% of all U.S. market cap", "Everyone else: 59%", "41% of total U.S. market capitalization"] },
+      { step: 2, l: "And where the research happens", a: ["Share of U.S. market cap", 41, "41% of market cap", "59%", "VC-backed: 41% of market cap"], b: ["Share of R&D", 62, "62% of public-company R&D", "38%", "VC-backed: 62% of U.S. public-company R&D spending"] }
+    ]) + `<p class="callout">57% is a floor. Many of the other ~4,000 Nasdaq listings, especially in biotech and software, were venture-backed too.</p>`,
+    disc: ["p3", ["Why do venture-backed companies spend so much more on R&D than their share of the market?", "If half of young public companies were venture-backed, what does that say about how new companies reach the public markets?", "Is the Nasdaq a scoreboard for venture? What does it miss?"]],
+    src: src("mcap", "gs", ["Wikipedia, Nasdaq (about 4,025 listings, Jan. 2026)"]) },
+
 ];
 
 /* ---------- Render ---------- */
