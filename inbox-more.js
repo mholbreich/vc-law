@@ -33,7 +33,7 @@ Object.assign(window.INBOX, {
  "5": {
   "skill": "Price versus terms. Can you show what each term is worth in dollars, not adjectives?",
   "debrief": [
-   "Which sheet is best for the founders at a $120M exit? At $400M?",
+   "Which sheet is best for the founders at a $2B exit? At $6B?",
    "What is the pool shuffle, and how much does it change Investor 1's real price?",
    "Who do you represent when Abigail asks whether investors can fire her?",
    "Which point in Graham's draft would you push back on first, and why?"
@@ -46,18 +46,18 @@ Object.assign(window.INBOX, {
     "from": "Diane Okafor",
     "role": "Partner, Hart & Lowell",
     "subject": "Three term sheets",
-    "body": "Hi,\n\nThree Series A term sheets came in overnight. They're in the comparator. Bernard wants to sign Investor 2 because the price is highest.\n\nSend me a short comparison I can forward: the three to five terms that actually matter, and what each sheet means for the founders at a $120M exit. Make sure you explain the participation and the ratchet. The client won't know those words.\n\nThanks,\nDiane",
+    "body": "Hi,\n\nThree Series A term sheets came in overnight. They're in the comparator. Bernard wants to sign Investor 2 because the price is highest.\n\nSend me a short comparison I can forward: the three to five terms that actually matter, and what each sheet means for the founders at a $2B exit. Make sure you explain the participation and the ratchet. The client won't know those words.\n\nThanks,\nDiane",
     "good": [
      "Lead with a recommendation, then the reasons",
      "Show that Investor 2's 1.5x participating preference and full ratchet can cost the founders more than the higher price gives them",
      "Explain the pool shuffle: a bigger pool in the pre-money lowers the effective price",
-     "Use the comparator's numbers at $120M, not adjectives",
+     "Use the comparator's numbers at $2B, not adjectives",
      "Keep it short enough to forward to the client"
     ],
-    "model": "Diane,\n\nShort version: Investor 1 is the best deal for the founders, even though Investor 2's price is higher.\n\n• Price: Investor 2's $64M pre-money comes with a 15% pool taken from the pre-money, so the real price is lower than it looks.\n• Preference: Investor 2 gets 1.5x its money back first, then shares in what's left (\"participating\"). At a $120M exit that costs the common [comparator figure] compared with Investor 1.\n• Ratchet: if the company ever raises at a lower price, Investor 2's price drops all the way to the new one, which can wipe out much of the founders' stake.\n• Control: Investor 2's independent director is chosen by the investors, so they control the board in practice.\n\nRecommendation: negotiate with Investor 1, and use Investor 2's price as leverage.",
+    "model": "Diane,\n\nShort version: Investor 1 is the best deal for the founders, even though Investor 2's price is higher.\n\n• Price: Investor 2's $1.2B pre-money comes with a 15% pool taken from the pre-money, so the real price is lower than it looks.\n• Preference: Investor 2 gets 1.5x its money back first, then shares in what's left (\"participating\"). At a $2B exit that costs the common [comparator figure] compared with Investor 1.\n• Ratchet: if the company ever raises at a lower price, Investor 2's price drops all the way to the new one, which can wipe out much of the founders' stake.\n• Control: Investor 2's independent director is chosen by the investors, so they control the board in practice.\n\nRecommendation: negotiate with Investor 1, and use Investor 2's price as leverage.",
     "follow": {
      "from": "Diane Okafor",
-     "body": "Nice. Put the $120M numbers in a little table and I'll send it tonight.\n\nD."
+     "body": "Nice. Put the $2B numbers in a little table and I'll send it tonight.\n\nD."
     }
    },
    {
@@ -66,7 +66,7 @@ Object.assign(window.INBOX, {
     "from": "Bernard Walsh",
     "role": "CEO, Mostly Human AI",
     "subject": "LET'S SIGN!!!",
-    "body": "$64M pre!!! That's way more than the others. Investor 2 says the 1.5x participating thing is \"totally standard for a hot deal.\" Is it? They want an answer by Friday.\n\nAlso I don't totally get what a ratchet is but it sounds fine?\n\nB.",
+    "body": "$1.2B pre!!! That's way more than the others. Investor 2 says the 1.5x participating thing is \"totally standard for a hot deal.\" Is it? They want an answer by Friday.\n\nAlso I don't totally get what a ratchet is but it sounds fine?\n\nB.",
     "good": [
      "Answer his question directly: participation with a 1.5x multiple is not standard for a Series A",
      "Explain the ratchet in one plain example",
@@ -340,7 +340,7 @@ Object.assign(window.INBOX, {
     "from": "Eli Brooks",
     "role": "Head of product, Mostly Human AI",
     "subject": "Early exercise + a note?",
-    "body": "Hi! 👋\n\nI'd like to early-exercise all 200,000 of my options ($0.07 strike, so $14,000) and file an 83(b), so my capital gains and QSBS clocks start now. I don't want to tie up the cash, so can the company just lend me the $14K on a note secured by the shares? Totally standard at later-stage companies. Bernard already said yes.\n\nEli\n(cc Bernard)",
+    "body": "Hi! 👋\n\nI'd like to early-exercise all 200,000 of my options ($0.76 strike, so $152,000) and file an 83(b), so my capital gains and QSBS clocks start now. I don't want to tie up the cash, so can the company just lend me the $152K on a note secured by the shares? Totally standard at later-stage companies. Bernard already said yes.\n\nEli\n(cc Bernard)",
     "good": [
      "Board approval, not Bernard's yes",
      "A non-recourse note is generally treated as an option for tax, so the 83(b) and holding-period benefits may not work; it should be full recourse",

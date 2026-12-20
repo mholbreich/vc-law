@@ -166,7 +166,7 @@ const SLIDES = [
     chart: `<p class="ct">SAFEs on Carta</p><p class="cs">Form, Q2 2026: pre-money 9%. Terms, H1 2026: cap + discount 21%, other 6%.</p>
       ${pairs([{ l: "", a: ["Form", 91, "Post-money 91%", "", "91% of SAFEs on Carta in Q2 2026 were post-money"], b: ["Terms", 73, "Cap only 73%", "Other 27%", "73% of post-money SAFEs had a valuation cap and nothing else"] }])}
       <div class="stat" style="margin-top:26px" data-step="1"><div><b>91%</b>post-money</div><div><b>73%</b>cap only</div><div><b>1</b>term anyone negotiates: the cap</div></div>`,
-    disc: ["p2", ["Why has the market settled on one form?", "When would you use discount-only or MFN?", "Marcus sent his own pre-money form. How will that look?"]],
+    disc: ["p2", ["Why has the market settled on one form?", "When would you use discount-only or MFN?", "Ruth signed the MFN SAFE. What does Bernard owe her?"]],
     src: src("carta") },
 
   { k: "What a SAFE is", h: "A SAFE is equity, not debt. And it’s simple.",
@@ -192,14 +192,14 @@ const SLIDES = [
     src: src("yc") },
 
   { k: "The math", h: "Ownership = amount ÷ post-money cap.",
-    lede: "Ruth: $300K at an $8M cap is 3.75%, known the day she signs.",
+    lede: "Bernard: $20M at a $100M cap sells 20%, known the day they sign.",
     chart: `<table class="ask"><tr><th style="width:44%">Raise at a post-money cap</th><th style="text-align:right">Amount</th><th style="text-align:right">Cap</th><th style="text-align:right">Sold</th></tr>
-      <tr><td>Ruth</td><td style="text-align:right">$300,000</td><td style="text-align:right">$8.0M</td><td style="text-align:right">3.75%</td></tr>
-      <tr data-step="1"><td>YC Quick Start: target 15%</td><td style="text-align:right">$1,000,000</td><td style="text-align:right">$6.7M</td><td style="text-align:right">~15%</td></tr>
-      <tr data-step="1"><td>Less money, same cap</td><td style="text-align:right">$500,000</td><td style="text-align:right">$6.7M</td><td style="text-align:right">~7.5%</td></tr>
-      <tr data-step="2"><td>Two caps: $500K at $5.5M + $500K at $8.3M</td><td style="text-align:right">$1,000,000</td><td style="text-align:right">mixed</td><td style="text-align:right">~9% + ~6% = ~15%</td></tr></table>
-      <p class="callout" data-step="3">Later SAFEs dilute the founders and the pool, not earlier SAFEs.<br>Live: <a href="../index.html#safex" target="_blank" rel="noopener">open the SAFEs tool</a>, run “Two angels on SAFEs, then a Seed.”</p>`,
-    disc: ["p1", ["Bernard: $1M for at most 15%. What cap?", "Why doesn’t Marcus’s SAFE dilute Ruth?", "Who absorbs SAFE dilution? Do they know?"], "3.75% before the new round dilutes. A round price below the cap price gets her more."],
+      <tr><td>Bernard’s round</td><td style="text-align:right">$20M</td><td style="text-align:right">$100M</td><td style="text-align:right">20%</td></tr>
+      <tr data-step="1"><td>Marcus’s offer</td><td style="text-align:right">$1M</td><td style="text-align:right">$20M</td><td style="text-align:right">5%</td></tr>
+      <tr data-step="1"><td>Same $1M at Bernard’s cap</td><td style="text-align:right">$1M</td><td style="text-align:right">$100M</td><td style="text-align:right">1%</td></tr>
+      <tr data-step="2"><td>A late $5M, same cap</td><td style="text-align:right">$5M</td><td style="text-align:right">$100M</td><td style="text-align:right">+5%</td></tr></table>
+      <p class="callout" data-step="3">Later SAFEs dilute the founders and the pool, not earlier SAFEs.<br>Live: <a href="../index.html#safex" target="_blank" rel="noopener">open the SAFEs tool</a>, run “SAFEs, then a Seed.”</p>`,
+    disc: ["p1", ["Bernard: $20M at $100M post. What does he sell?", "Marcus: $1M at a $20M cap. What is he really asking?", "Who pays for the late $5M?"], "Then the Seed dilutes everyone, SAFE holders included."],
     src: src("qs") },
 
   { k: "Take the form", h: "Use the post-money form. Don’t edit or negotiate it.",
@@ -209,7 +209,7 @@ const SLIDES = [
       <tr data-step="1"><td>Diluted by later SAFEs</td><td>Founders and the pool</td><td>Everyone, earlier SAFEs too</td></tr>
       <tr data-step="1"><td>Founder knows what she sold?</td><td>Yes: add up the SAFEs</td><td>Only roughly</td></tr></table>
       <div class="cards" style="margin-top:22px;flex:none" data-step="2"><div class="hot" style="grid-column:1/-1"><b>Take the form as written</b>Clean SAFEs clear diligence. Custom ones get read line by line. Need more? Use the side letter.</div></div>`,
-    disc: ["p2", ["Why is “everyone knows what everyone owns” worth so much?", "Marcus wants his own form. What does Bernard say?", "An angel wants one word changed. What does yes cost?"]],
+    disc: ["p2", ["Why is “everyone knows what everyone owns” worth so much?", "Marcus wants options on top. What does Bernard say?", "An angel wants one word changed. What does yes cost?"]],
     src: src("yc") },
 
   { k: "Who can buy", h: "Sell SAFEs to accredited investors.",
@@ -220,7 +220,7 @@ const SLIDES = [
       <tr data-step="1"><td>Credentials</td><td>Series 7, 65 or 82 license in good standing</td></tr>
       <tr data-step="1"><td>Entities</td><td>Most with $5M+ in assets, or all-accredited owners</td></tr></table>
       <div class="stat" style="margin-top:22px" data-step="2"><div><b>506(b)</b>no general solicitation</div><div><b>15 days</b>to file Form D after the first sale</div><div><b>+ states</b>notice filings where investors live</div></div>`,
-    disc: ["p3", ["Bernard’s roommate, a teacher, wants in for $25K. Now what?", "Why have accredited-investor rules? Do they fit SAFEs?", "Who checks accreditation, and how?"], "Next: practice inbox. Diane, Bernard and Marcus."],
+    disc: ["p3", ["Bernard’s roommate, a teacher, wants in for $25K. Now what?", "Why have accredited-investor rules? Do they fit SAFEs?", "Who checks accreditation, and how?"], "Next: practice inbox. Bernard and Marcus."],
     src: src("r501", "r506", "r503") }
 ];
 /* ---------- Render ---------- */

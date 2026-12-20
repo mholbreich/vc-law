@@ -247,15 +247,15 @@ const DEFAULT = {
   grants: [{ name: "Dana (first engineer)", n: 250000, at: "Incorporation" }, { name: "Eli (head of product)", n: 200000, at: "Pre-seed" },
     { name: "Farah (VP Sales)", n: 350000, at: "Seed" }, { name: "Gabe (engineer)", n: 150000, at: "Seed" },
     { name: "Hana (CFO)", n: 400000, at: "Series A" }, { name: "Other employees (15)", n: 900000, at: "Series A" }, { name: "Other employees (25)", n: 1200000, at: "Series B" }],
-  safes: [{ name: "Angel 1", inv: 3e5, cap: 8e6, disc: 0 }, { name: "Angel 2", inv: 2e5, cap: 8e6, disc: 0 }],
-  Seed: { investor: "Seed lead", pre: 14e6, inv: 3e6, poolPost: 0.10 },
-  A: { investor: "Series A lead", pre: 48e6, inv: 12e6, poolPost: 0.12 },
+  safes: [{ name: "Angel 1", inv: 3e5, cap: 100e6, disc: 0 }, { name: "Angel 2", inv: 1e6, cap: 100e6, disc: 0 }, { name: "Other SAFE investors", inv: 18.7e6, cap: 100e6, disc: 0 }],
+  Seed: { investor: "Seed lead", pre: 170e6, inv: 30e6, poolPost: 0.10 },
+  A: { investor: "Series A lead", pre: 880e6, inv: 120e6, poolPost: 0.12 },
   B: { investor: "Series B lead", pre: 9e9, inv: 1e9, poolPost: 0.10, seller: "Charlie", sec: 5e5 },
   terms: { Seed: { mult: 1, part: false, capMult: 0 }, A: { mult: 1, part: false, capMult: 0 }, B: { mult: 1, part: false, capMult: 0 } },
   wf: { exit: 600e6, debt: 0, fees: 0.02, seniority: "pari", poolGranted: 0.7, who: "Abigail" }
 };
-let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v3", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
-const save = () => store.set("vcl-cap-v3", ST);
+let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v4", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
+const save = () => store.set("vcl-cap-v4", ST);
 const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["tax", "Tax"], ["fund", "Fund economics"]];
 // Each tool opens on the day of the first class that uses it (its tools list or a scenario button).
 const TOOL_OPEN = (() => { const m = { safex: 3, movie: 12 }; WEEKS.forEach((w) => [...(w.tools || []), ...(w.scenarios || []).map((x) => x.tool)].forEach((t) => { if (t && (!(t in m) || w.n < m[t])) m[t] = w.n; })); return m; })();
@@ -615,7 +615,7 @@ let TSEL = store.get("vcl-tsel", "a");
 function termsheets() {
   let seed; try { seed = computeCap(ST).seed; } catch (e) { return `${tabs("termsheets")}${BAD}`; }
   const base = { holders: seed.holders, pool: seed.pool };
-  const exits = [40e6, 120e6, 400e6];
+  const exits = [600e6, 2e9, 6e9];
   const isF = (n) => ST.founders.some((f) => f.name === n);
   const calc = TS.map((t) => {
     const r = SIM.pricedRound(base, [], { pre: t.pre, inv: t.inv, poolPost: t.pool, investor: "Series A lead", cls: "A" });
@@ -1066,7 +1066,7 @@ const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": va
     const cap1 = Math.min(...ST.safes.filter((s) => s.cap > 0).map((s) => s.cap));
     const tell = [
       `Three founders split the company and set aside ${pct(cap0.g["Unallocated pool"] + (cap0.g["Employees’ options"] || 0), 0)} for future employees. Dana, the first engineer, gets the first option grant. The founders own ${pct(founders(cap0), 0)}.`,
-      `Two angels write SAFEs (${money(ST.safes.reduce((a, s) => a + (+s.inv || 0), 0))} in all). A SAFE isn’t stock yet. This frame shows what the angels would own if their SAFEs converted at the ${isFinite(cap1) ? money(cap1) : ""} cap. The founders are at about ${pct(founders(f[1]), 0)}.`,
+      `Angels and funds write SAFEs (${money(ST.safes.reduce((a, s) => a + (+s.inv || 0), 0))} in all). A SAFE isn’t stock yet. This frame shows what the angels would own if their SAFEs converted at the ${isFinite(cap1) ? money(cap1) : ""} cap. The founders are at about ${pct(founders(f[1]), 0)}.`,
       `The Seed round prices the company at ${money(ST.Seed.pre)} before the money, at ${sP(f[2])} a share. The SAFEs convert now, and the pool is topped up before the new money comes in, so the founders pay for it. Founders: ${pct(founders(f[2]), 0)}.`,
       `Series A: ${money(ST.A.inv)} at ${money(ST.A.pre)} pre-money (${sP(f[3])} a share). Everyone is diluted, the pool is refreshed again, and new hires get grants. Founders: ${pct(founders(f[3]), 0)}.`,
       `Series B: ${money(ST.B.inv)} at ${money(ST.B.pre)} pre-money. ${ST.B.sec ? `Charlie also sells ${Math.round(ST.B.sec).toLocaleString()} shares to the Series B lead.` : ""} The founders now own ${pct(founders(f[4]), 0)}, a smaller slice of a much more valuable company.`
@@ -1200,11 +1200,11 @@ const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": va
   }
 
 /* ---------- SAFE conversion explainer: two pies ---------- */
-const SX = Object.assign({ rInv: 3e5, rCap: 8e6, mInv: 2e5, mDisc: 0.2, pre: 14e6, inv: 3e6 }, store.get("vcl-safex2", {}));
+const SX = Object.assign({ rInv: 20e6, rCap: 100e6, mInv: 1e6, mDisc: 0.2, pre: 170e6, inv: 30e6 }, store.get("vcl-safex3", {}));
 function safex() {
   setTimeout(() => {
     const root = document.getElementById("sx"); if (!root) return;
-    root.addEventListener("input", (e) => { const k = e.target.dataset.x; if (!k) return; const u = e.target.dataset.u; let v = parseFloat(e.target.value); if (isNaN(v)) return; SX[k] = u === "M" ? v * 1e6 : u === "%" ? v / 100 : v; store.set("vcl-safex2", SX); paint(); });
+    root.addEventListener("input", (e) => { const k = e.target.dataset.x; if (!k) return; const u = e.target.dataset.u; let v = parseFloat(e.target.value); if (isNaN(v)) return; SX[k] = u === "M" ? v * 1e6 : u === "%" ? v / 100 : v; store.set("vcl-safex3", SX); paint(); });
     paint();
   });
   const fld = (k, u, l) => `<label class="f">${l}${u === "M" ? " ($M)" : u === "%" ? " (%)" : ""}<input type="number" step="any" data-x="${k}" data-u="${u}" value="${u === "M" ? SX[k] / 1e6 : u === "%" ? +(SX[k] * 100).toFixed(2) : SX[k]}"></label>`;
@@ -1214,17 +1214,17 @@ function safex() {
     const capF = SX.rCap > 0 ? SX.rInv / SX.rCap : 0;
     const post = SX.pre + SX.inv, worth = SX.mInv / Math.max(0.01, 1 - SX.mDisc), discF = post > 0 ? worth / post : 0, noDiscF = post > 0 ? SX.mInv / post : 0;
     el.innerHTML = `<div class="spies">
-      <div class="piebox"><h3>At the cap</h3>${pie(capF, colorFor("Ruth", 0), "Ruth")}
+      <div class="piebox"><h3>At the cap</h3>${pie(capF, colorFor("Ruth", 0), "SAFE investors")}
         <p class="pmath">${money(SX.rInv)} ÷ ${money(SX.rCap)} cap = <b>${pct(capF, 2)}</b></p>
-        <p>Ruth’s post-money SAFE buys a fixed slice. Divide what she put in by the cap, and that’s her share of the company just before the Seed money comes in. She knows it the day she signs.</p></div>
+        <p>A post-money SAFE buys a fixed slice. Divide what went in by the cap, and that’s the SAFE holders’ share of the company just before the Seed money comes in. They know it the day they sign.</p></div>
       <div class="piebox"><h3>With the discount</h3>${pie(discF, colorFor("Marcus", 1), "Discount SAFE")}
         <p class="pmath">${money(SX.mInv)} ÷ ${pct(1 - SX.mDisc, 0)} = <b>${money(worth)}</b> of Seed stock, or <b>${pct(discF, 2)}</b> of a ${money(post)} company</p>
         <p>A discount means the investor pays ${pct(1 - SX.mDisc, 0)} of the Seed price. So ${money(SX.mInv)} buys as many shares as ${money(worth)} would buy for the Seed investor. Without the discount it would get ${pct(noDiscF, 2)}.</p></div>
     </div>`;
   }
   return `${tabs("safex")}
-  <p class="sub">The two ways a SAFE turns into shares, as two pies. Ruth’s SAFE converts at its cap. The other kind converts at a discount to the Seed price (Ruth and Marcus both took caps, but some angels ask for a discount). Change the numbers to see the slices move.</p>
-  <div id="sx"><form class="ctl" onsubmit="return false" style="margin-bottom:18px"><fieldset><legend>Ruth: cap</legend>${fld("rInv", "M", "Invested")}${fld("rCap", "M", "Post-money cap")}</fieldset>
+  <p class="sub">The two ways a SAFE turns into shares, as two pies. Bernard’s SAFE round converts at its cap. The other kind converts at a discount to the Seed price (Bernard’s investors all took the cap, but some ask for a discount). Change the numbers to see the slices move.</p>
+  <div id="sx"><form class="ctl" onsubmit="return false" style="margin-bottom:18px"><fieldset><legend>SAFE round: cap</legend>${fld("rInv", "M", "Invested")}${fld("rCap", "M", "Post-money cap")}</fieldset>
   <fieldset><legend>A discount SAFE</legend>${fld("mInv", "M", "Invested")}${fld("mDisc", "%", "Discount")}</fieldset>
   <fieldset><legend>Seed round</legend>${fld("pre", "M", "Pre-money")}${fld("inv", "M", "Invested")}</fieldset></form>
   <div id="sxout"></div></div>
@@ -1239,7 +1239,7 @@ function storyView() {
   const beats = [
     { w: 1, t: "The idea", who: ["Abigail Reyes", "Bernard Walsh", "Charlie Osei"], say: "Abigail builds Minion, an AI agent that books, shops and schedules, in her CU lab. Bernard wants to raise money yesterday. Charlie wants a plan.", n: "Is it venture-backable?" },
     { w: 2, t: "Formation", who: ["Diane Okafor", "Dana Park"], say: "Hart & Lowell incorporates the company in Delaware. Bernard proposes milestone vesting, and Charlie signs an online template that will come back to haunt everyone. Dana wants “some equity” for her weekend code.", n: cap ? `Founders own ${fo(stg("Incorporation"))}` : "" },
-    { w: 3, t: "The SAFEs", who: ["Ruth Feldman", "Marcus Lee"], say: "Ruth signs YC’s MFN SAFE. Marcus wants options on top of his SAFE; he gets the plain form, and Ruth takes his $8M cap. Then he asks for a full ratchet, and Bernard emails him “you got it.”", n: cap ? `Founders own ${fo(stg("Pre-seed"))} if the SAFEs convert` : "" },
+    { w: 3, t: "The SAFEs", who: ["Ruth Feldman", "Marcus Lee"], say: "Bernard raises $20M on SAFEs at a $100M cap. Marcus lowballs at $20M and wants options; Bernard goes to market instead. Then Marcus asks for a full ratchet, and Bernard emails him “you got it.”", n: cap ? `Founders own ${fo(stg("Pre-seed"))} if the SAFEs convert` : "" },
     { w: 4, t: "The first hires", who: ["Dana Park", "Eli Brooks"], say: "The company hires. Dana has 250,000 options and six questions about what they mean. Eli wants to know his strike price and whether to exercise early.", n: "" },
     { w: 5, t: "Three term sheets", who: ["Lena Ortiz", "Graham Pierce"], say: "Three Series A offers. The highest price hides a 1.5x participating preference and a full ratchet. Graham sends the “customary” drafts.", n: cap ? `Seed price $${stg("Seed").pref.toFixed(2)}` : "" },
     { w: 7, t: "The fight", who: ["Abigail Reyes", "Bernard Walsh"], say: "Abigail and Bernard split over the lead investor and the product. Bernard asks you to quietly take Abigail off the board. Lena says Kestrel won’t lead into a founder fight.", n: "Who does the firm represent?" },

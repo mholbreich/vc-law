@@ -32,7 +32,7 @@ window.HYPOS = {
   ],
   3: [
     { t: "Two SAFEs, two caps",
-      f: "Angel A has a $300K post-money SAFE at an $8M cap. Angel B has a $200K SAFE at a $6M cap with a 20% discount. The Series A prices at $12M pre-money.",
+      f: "Fund A has a $5M post-money SAFE at a $100M cap. Fund B has a $2M SAFE at a $60M cap with a 20% discount. The Seed prices at $170M pre-money.",
       q: "Who converts at what price? Who is diluted more by the other?",
       a: "Each SAFE converts at the better of its cap or its discount. Post-money SAFEs fix the holder’s percentage, so the founders, not the other SAFE holders, absorb later SAFEs. Run it in the SAFE tool." },
     { t: "The friend who isn’t accredited",
@@ -54,15 +54,15 @@ window.HYPOS = {
       q: "Can he?",
       a: "Grants must be at fair market value. A signed term sheet is a material event that can make the old 409A stale, and a discount option risks 409A penalties for the employee (income at vesting, a 20% additional tax, interest). Get a new valuation, or grant before the term sheet with the board on notice." },
     { t: "Eli’s loan",
-      f: "Eli wants to early-exercise 200,000 options at $0.07 ($14,000) with a company loan, interest-free and non-recourse, and file an 83(b).",
+      f: "Eli wants to early-exercise 200,000 options at $0.76 ($152,000) with a company loan, interest-free and non-recourse, and file an 83(b).",
       q: "What does the board need to know before it approves?",
       a: "Non-recourse loans can make the exercise look like an option, not a purchase, for tax purposes. Below-market interest raises § 7872 issues. Sarbanes-Oxley bans loans to executive officers if the company later goes public. Use a full-recourse note at the applicable federal rate. Eli needs his own tax adviser." }
   ],
   5: [
     { t: "The highest price",
-      f: "Term sheet A values the company at $40M pre-money with a 1x participating preference and full-ratchet anti-dilution. Term sheet B is $32M pre-money, 1x non-participating, broad-based weighted average.",
+      f: "Term sheet A values the company at $1.2B pre-money with a 1x participating preference and full-ratchet anti-dilution. Term sheet B is $900M pre-money, 1x non-participating, broad-based weighted average.",
       q: "Which is better for the founders?",
-      a: "Run both in the waterfall at a $60M and a $300M exit, and add a down round. The headline price is not the deal. Participation and the full ratchet can cost the founders more than the $8M valuation gap." },
+      a: "Run both in the waterfall at a $1B and a $5B exit, and add a down round. The headline price is not the deal. Participation and the full ratchet can cost the founders more than the $300M valuation gap." },
     { t: "The pool shuffle",
       f: "The lead insists the option pool be increased to 15% of the post-money, and that the increase come out of the pre-money.",
       q: "What does that really do to the price?",

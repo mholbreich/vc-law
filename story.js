@@ -1,7 +1,7 @@
 /* The story of Mostly Human AI, told as a narrative that reveals itself over the semester.
    w = the class the chapter goes with. A chapter appears a week before that class.
-   Keep the numbers in step with the cap table defaults (Seed $3M at $14M pre, Series A $12M at $48M pre,
-   Series B $40M at $160M pre) and with the practice inboxes. */
+   Keep the numbers in step with the cap table defaults (SAFEs $20M at a $100M post-money cap, Seed $30M at $170M pre,
+   Series A $120M at $880M pre, Series B $1B at $9B pre) and with the practice inboxes. */
 window.STORY = [
   { w: 1, t: "The demo",
     p: ["It starts, like most of these stories, with a demo that shouldn’t have worked. Abigail Reyes, a doctoral student in a CU Boulder lab, types one sentence into a plain gray window: <i>get me to my sister’s wedding in Austin, under $600, aisle seat, and send her flowers the day before.</i> Forty seconds later it is done. Flights, a hotel, a florist, a calendar entry. Nobody in the room says anything for a while.",
@@ -12,8 +12,8 @@ window.STORY = [
         "The founders want to incorporate this week. Bernard has ideas. First, he wants to be a Texas company, because he read that Elon moved his. Second, instead of ordinary vesting, what if each founder vests on milestones: Abigail when the product ships, Bernard when the money is raised, Charlie when the first thousand users sign up? It sounds fair. It is a drafting nightmare.",
         "There is a second problem nobody mentions until later. Before the lawyers were hired, Bernard found a stock agreement online and had Charlie sign it. It says his shares vest “on the seed.” No one remembers reading it closely. Someone will, eventually."] },
   { w: 3, t: "Easy money",
-    p: ["The first checks come fast. Ruth Feldman, a retired executive who has backed a dozen startups, signs YC’s MFN SAFE for $300,000 with no cap, and asks for nothing else. Marcus Lee is different. A finance professor who “knows how these work,” he wants an $8 million cap plus options on the side, “off email.” He settles for the plain SAFE, Ruth takes his cap under her MFN, and then Marcus asks for a full ratchet.",
-        "A few weeks later Tom Brandt of Juniper Ventures leads a $3 million seed at a $14 million pre-money valuation. Tom likes Bernard. Tom likes the demo even more. The founders are suddenly worth more on paper than any of them has ever been worth in anything.",
+    p: ["It’s an AI company, so the money is big from the start. Bernard sets out to raise $20 million on SAFEs at a $100 million post-money cap. Ruth Feldman, a retired executive who has backed a dozen startups, signs YC’s MFN SAFE for $300,000 with no cap, and asks for nothing else. Marcus Lee is different. A finance professor who “knows how these work,” he calls $100 million delusional and offers $1 million at a $20 million cap, plus options on the side, “off email.” Bernard goes to market instead, and the round fills at $100 million. Ruth takes the cap under her MFN. Then Marcus comes back, and asks for a full ratchet.",
+        "A year later Tom Brandt of Juniper Ventures leads a $30 million seed at a $170 million pre-money valuation. Tom likes Bernard. Tom likes the demo even more. The founders are suddenly worth more on paper than any of them has ever been worth in anything.",
         "Nobody at the company has yet worked out exactly how much of it they still own. That math is about to matter."] },
   { w: 4, t: "The first hires",
     p: ["With money in the bank, the company hires. Dana Park, a brilliant engineer two years out of school, joins as employee number one. Her offer letter says 250,000 options. She signs it in the parking lot, thrilled, and then realizes she has no idea what an option is.",
@@ -22,7 +22,7 @@ window.STORY = [
   { w: 5, t: "Three term sheets",
     p: ["Minion is growing faster than anyone planned. Users tell their friends, and their friends tell theirs. By the following spring, three venture firms want to lead the Series A.",
         "The term sheets arrive in the same week. One has the highest price by far, and on page two, in the same font as everything else, a participating preference and a full-ratchet anti-dilution clause. Another is lower but cleaner. The third comes from Kestrel Capital, where Lena Ortiz is known for being direct and for winning.",
-        "Bernard wants the highest number. Abigail wants the partner who understands the product. Charlie wants someone to run the waterfall before anyone signs anything. They end up taking $12 million from Kestrel at a $48 million pre-money valuation, and the argument about who was right lasts longer than the money does."] },
+        "Bernard wants the highest number. Abigail wants the partner who understands the product. Charlie wants someone to run the waterfall before anyone signs anything. They end up taking $120 million from Kestrel at an $880 million pre-money valuation, $1 billion after the money, and the argument about who was right lasts longer than the money does."] },
   { w: 6, t: "The fine print",
     p: ["Closing the Series A turns out to be most of the work. The term sheet was four pages. The documents are a few hundred: an investors’ rights agreement, a voting agreement, a right of first refusal and co-sale agreement, a restated charter.",
         "Lena wants a board seat, information rights and a say on future financings. Tom wants his pro rata. Graham Pierce, Kestrel’s lawyer, sends a “clean” draft that is not clean. Each clause is a small decision about who controls the company when things go wrong, and everyone is in too good a mood to imagine things going wrong."] },
