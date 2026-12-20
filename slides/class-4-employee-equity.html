@@ -64,6 +64,23 @@ h2{font-size:56px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
 .stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+.flow{display:flex;gap:0;align-items:stretch;margin:6px 0 4px}
+.flow>div{flex:1;background:var(--paper);border-radius:12px;padding:16px 16px;font-size:19px;line-height:1.3;color:var(--carbon)}
+.flow>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:6px;color:var(--ink)}
+.flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
+.flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
+.eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
+.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
+.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
+.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
+.pts>div.hot b{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
+.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
+.vs>div .pill{margin-bottom:16px}
+.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
+.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
+.duo>div.r b{color:var(--red)}
 [data-step]{transition:opacity .35s}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
@@ -155,106 +172,88 @@ const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discus
 const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
 const R = (s) => `style="text-align:right"${s ? " " + s : ""}`;
 
+const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
+const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 4</span></p><h1>Employee Equity</h1><p class="lede">Options, the 409A, vesting, and what happens when people leave.</p><p class="meta">Thursday, February 4, 2027 · Employee Equity</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 4</span></p><h1>Employee Equity</h1><p class="lede">How startups pay people in ownership.</p><p class="meta">Thursday, February 4, 2027 · Employee Equity</p>` },
 
-  { k: "The case", h: "The first hires.",
-    lede: "Same plan, same company. Very different prices.",
-    chart: `<table class="ask"><tr><th>Who</th><th ${R()}>Options</th><th>Granted</th><th ${R()}>Strike</th><th ${R()}>Cost to buy all</th></tr>
-      <tr><td>Dana, engineer</td><td ${R()}>250,000</td><td>Incorporation</td><td ${R()}>$0.0001</td><td ${R()}>$25</td></tr>
-      <tr data-step="1"><td>Eli, product</td><td ${R()}>200,000</td><td>After the pre-seed</td><td ${R()}>$0.18</td><td ${R()}>$36,000</td></tr>
-      <tr data-step="2"><td>Farah, sales</td><td ${R()}>350,000</td><td>After the priced Seed</td><td ${R()}>$2.28</td><td ${R()}>$798,000</td></tr></table>
-      <p class="callout" data-step="3">An option is a right to buy shares at a fixed price, the strike. The strike is at least the 409A value on the grant date.</p>`,
-    disc: ["p1", ["What would you want to know before taking options?", "Dana: “Do I own shares now?”", "Why does Farah pay 22,800 times Dana’s price?"]],
-    src: src("model", "carta") },
+  { k: "Why equity", h: "Startups pay in ownership.",
+    lede: "Equity does three jobs cash can’t.",
+    chart: P([["Saves cash", "Lower salary, more upside"], ["Aligns", "Win when the company wins"], ["Retains", "Vesting rewards staying"], ["The pool", "10% to 20% set aside for employees", 4, true]]),
+    disc: ["p1", ["Why not just pay more?", "Who pays for the pool?"]],
+    src: src("carta") },
+
+  { k: "The plan", h: "Every grant comes from the plan.",
+    lede: "The board adopts it. Stockholders approve it.",
+    chart: P([["The plan", "Sets the pool and the rules"], ["The board", "Approves each grant"], ["The grant", "Shares, strike, vesting"], ["Only the board grants", "An offer letter just promises", 4, true]]),
+    disc: ["p2", ["Why must the board approve each grant?", "What should an offer letter never promise?"]],
+    src: src("carta") },
+
+  { k: "Options", h: "An option is a right to buy.",
+    lede: "Not shares. A right to buy shares later.",
+    chart: P([["A set number of shares", ""], ["At a set price", "The strike"], ["Earned over time", "Vesting"], ["For a set time", "Usually 10 years"]]),
+    disc: ["p3", ["Do you own anything yet?", "Why fix the price on day one?"]],
+    src: src("carta") },
+
+  { k: "The spread", h: "An option is worth the spread.",
+    lede: "Share value minus strike.",
+    chart: `<div class="duo"><div><b>$10</b>share value</div><div>−</div><div><b>$1</b>strike</div><div>=</div><div class="r" data-step="1"><b>$9</b>a share</div></div><p class="callout" data-step="2">Share worth less than the strike? The option is worth $0.</p>`,
+    disc: ["p4", ["Why is a low strike so valuable?", "What does “underwater” mean?"]],
+    src: src("carta") },
+
+  { k: "Vesting", h: "Four years, one-year cliff.",
+    lede: "Nothing for a year. Then 25%. Then monthly.",
+    chart: `${vest()}`,
+    disc: ["p1", ["Why have a cliff?", "Should vesting speed up in a sale?"]],
+    src: src("carta") },
 
   { k: "Fully diluted", h: "What “1%” really means.",
-    lede: "Dana’s 250,000 options never change. The denominator does.",
-    chart: `<p class="ct">Dana’s 250,000 options as a % of …</p><p class="cs">Fully diluted: all shares, all options, the unused pool, and SAFEs as converted.</p>
-      ${cols([
-        { x: "Founder shares only (9.5M)", v: 2.63, cls: "r", tip: "250,000 ÷ 9,500,000 issued shares" },
-        { x: "Fully diluted at formation (10.5M)", v: 2.38, tip: "250,000 ÷ 10,500,000: founders plus the 1M pool" },
-        { x: "With the SAFEs (13.7M)", v: 1.82, step: 1, tip: "SAFEs counted as converted at their post-money caps" },
-        { x: "After the priced Seed (17.5M)", v: 1.43, step: 2, tip: "$30M at $170M pre, with a pool top-up" },
-        { x: "After the Series B (25.2M)", v: 0.99, cls: "h", step: 3, tip: "About 1% of a company worth $10B post-money" }
-      ], 2.8, (v) => v.toFixed(1) + "%")}`,
-    disc: ["p2", ["Dana’s offer said “about 2.4%.” Was that true?", "Which number belongs in an offer letter?", "Her % falls every round. Is she worse off?"], "Live: Cap table tool, Fully diluted column."],
+    lede: "Your shares ÷ every share that exists or could.",
+    chart: P([["Counts everything", "Shares, options, the pool, SAFEs"], ["Dana: 250,000 options", "About 1.8% today"], ["Your % falls each round", "Your shares don’t. That’s normal.", 3, true]]),
+    disc: ["p2", ["Which number goes in an offer letter?", "Is a smaller % worse?"]],
     src: src("model") },
 
-  { k: "Vesting", h: "Four years, with a one-year cliff.",
-    lede: "Nothing for a year, then 25%, then monthly.",
-    chart: `${vest()}
-      <table class="ask" data-step="3" style="font-size:20px;margin-top:8px"><tr><th>Back-weighted</th><th ${R()}>Yr 1</th><th ${R()}>Yr 2</th><th ${R()}>Yr 3</th><th ${R()}>Yr 4</th></tr>
-      <tr><td>Standard</td><td ${R()}>25%</td><td ${R()}>25%</td><td ${R()}>25%</td><td ${R()}>25%</td></tr>
-      <tr><td>Snap, Amazon</td><td ${R()}>5–10%</td><td ${R()}>15–20%</td><td ${R()}>30–40%</td><td ${R()}>40%</td></tr></table>`,
-    disc: ["p3", ["Why have a cliff at all?", "Who wins with back-weighted vesting?", "Who here has had equity? How did it vest?"]],
-    src: src("carta", ["Back-weighting: Snap Inc. Form S-1 (2017); Amazon RSU practice, widely reported"]) },
+  { k: "The 409A", h: "The strike can’t be below fair value.",
+    lede: "Section 409A treats a cheap option as deferred pay.",
+    chart: P([["Get an appraisal", "Independent, of the common stock"], ["Safe harbor", "Under 12 months, nothing big since"], ["Redo it", "Every year, and after every round"], ["Get it wrong", "Taxed as it vests, plus 20%", 4, true]]),
+    disc: ["p3", ["Why does the tax code care?", "Can you use last year’s 409A after a round?"]],
+    src: src("r409") },
 
-  { k: "The 409A", h: "The strike is at least the 409A value.",
-    lede: "An outside appraisal of the common. Redo it after every round.",
-    chart: `<table class="ask"><tr><th>Stage</th><th ${R()}>Preferred</th><th ${R()}>409A common</th><th ${R()}>Common ÷ preferred</th></tr>
-      <tr><td>Incorporation</td><td ${R()}>—</td><td ${R()}>$0.0001</td><td ${R()}>—</td></tr>
-      <tr><td>After the pre-seed</td><td ${R()}>$1.82 (cap)</td><td ${R()}>$0.18</td><td ${R()}>10%</td></tr>
-      <tr data-step="1"><td>After the Seed</td><td ${R()}>$11.40</td><td ${R()}>$2.28</td><td ${R()}>20%</td></tr>
-      <tr data-step="1"><td>After the Series A</td><td ${R()}>$46.66</td><td ${R()}>$14.00</td><td ${R()}>30%</td></tr>
-      <tr data-step="1"><td>After the Series B</td><td ${R()}>$396.80</td><td ${R()}>$178.56</td><td ${R()}>45%</td></tr></table>
-      <p class="callout" data-step="2">Strike below the 409A: taxed as it vests, plus a 20% extra tax and interest. And it can’t be an ISO.</p>`,
-    disc: ["p4", ["Why is common worth less than preferred?", "The company just raised $20M. Can it grant at last year’s 409A?", "What does the safe harbor buy?"], "Safe harbor: an independent appraisal, under 12 months old, no big events since."],
-    src: src("r409", "model") },
+  { k: "Common v. preferred", h: "Common is worth less.",
+    lede: "Investors buy preferred. Employees get common.",
+    chart: `<div class="duo"><div><b>$7.30</b>Seed investors<br>(preferred)</div><div data-step="1" class="r"><b>$2.28</b>409A<br>(common)</div></div><p class="callout" data-step="2">Preferred is paid first and has more rights. Common can’t be sold.</p>`,
+    disc: ["p4", ["Why pay 3x more for preferred?", "Why does the gap shrink later?"]],
+    src: src("model", "r409") },
 
-  { k: "ISO, NSO, RSU", h: "Three kinds of employee equity.",
-    lede: "The difference is when you pay tax, and how much.",
-    chart: `<table class="ask" style="font-size:20px"><tr><th></th><th>ISO</th><th>NSO</th><th>RSU</th></tr>
-      <tr><td>Who can get it</td><td>Employees only</td><td>Anyone: advisors, contractors too</td><td>Anyone</td></tr>
-      <tr data-step="1"><td>Tax when you buy or vest</td><td>None, but AMT may apply</td><td>Income tax on the spread</td><td>Income tax on the full value</td></tr>
-      <tr data-step="1"><td>Tax when you sell</td><td>All capital gain, if held 2 yrs from grant and 1 from exercise</td><td>Capital gain on growth after exercise</td><td>Capital gain on growth after vesting</td></tr>
-      <tr data-step="2"><td>Catches</td><td>$100K a year limit; 3 months after leaving</td><td>Withholding at exercise</td><td>Private cos use double trigger</td></tr>
-      <tr data-step="2"><td>When</td><td>Early stage</td><td>Advisors; long exit windows</td><td>Late stage, high 409A</td></tr></table>`,
-    disc: ["p1", ["Dana got her grant before she was on payroll. ISO or NSO?", "Why don’t seed-stage companies grant RSUs?", "Farah: $798K of ISOs. What does the $100K limit do?"], "2026: the 2025 tax law lowered the AMT phase-out, so more ISO exercises owe AMT."],
-    src: src("i422", "coiso", "corsu") },
+  { k: "ISO v. NSO", h: "Two kinds of options.",
+    lede: "The difference is tax.",
+    chart: VS(["ISO", "b", ["Employees only", "No tax when you buy", "Capital gain if held"]], ["NSO", "r", ["Anyone: advisors too", "Taxed when you buy", "No special limits"]]),
+    disc: ["p1", ["Why does an advisor get NSOs?", "Why do employees want ISOs?"], "ISO catches: $100K a year; NSO after 3 months gone."],
+    src: src("i422", "coiso") },
 
-  { k: "Early exercise and 83(b)", h: "Exercise early, file an 83(b), start the clocks.",
-    lede: "Eli’s plan: buy all 200,000 now, vested or not, for $36,000.",
-    chart: `<table class="ask"><tr><th>Step</th><th>What happens</th></tr>
-      <tr><td>Exercise now</td><td>$36,000 buys 200,000 shares that are still vesting</td></tr>
-      <tr data-step="1"><td>83(b) in 30 days</td><td>Taxed now on the spread. If the 409A is still $0.18: $0</td></tr>
-      <tr data-step="1"><td>The clocks</td><td>Capital gain and QSBS holding periods start at exercise</td></tr>
-      <tr data-step="2"><td>If he leaves</td><td>Company buys back unvested shares at the lower of cost or value</td></tr>
-      <tr data-step="2"><td>The catch</td><td>Real cash at risk. A new 409A means a taxable spread.</td></tr></table>`,
-    disc: ["p2", ["Why does Eli want this?", "What does he risk?", "Dana could do it for $25. Should she?"]],
+  { k: "Early exercise", h: "Buy before you vest.",
+    lede: "If the plan allows it.",
+    chart: P([["Buy now", "Pay the strike for all of it"], ["File an 83(b)", "Within 30 days"], ["Clocks start", "Capital gain and QSBS"], ["Leave early?", "The company buys back unvested shares", 4, true]]),
+    disc: ["p2", ["When is it cheap? When is it expensive?", "Why buy what you haven’t earned?"]],
     src: src("i83", "carta") },
 
-  { k: "QSBS", h: "Exercise for QSBS? Know the cost.",
-    lede: "QSBS counts stock, not options. The clock starts when you buy.",
-    chart: `<table class="ask"><tr><th>Rule</th><th>What it means for Eli</th></tr>
-      <tr><td>Hold 3 / 4 / 5 years</td><td>50% / 75% / 100% of the gain tax-free, up to $15M</td></tr>
-      <tr data-step="1"><td>$75M gross assets</td><td>Must be true when the stock is issued. True now; not after a big round.</td></tr>
-      <tr data-step="2"><td>A year ago</td><td>$36,000, no tax: the spread was about zero</td></tr>
-      <tr data-step="2"><td>Today</td><td>$36,000 plus tax on a $420,000 spread (AMT for ISOs)</td></tr></table>
-      <p class="callout" data-step="3">The company can explain and offer early exercise. It shouldn’t tell people to do it.</p>`,
-    disc: ["p3", ["Bernard told everyone to exercise now. Right call?", "When does the QSBS window close?", "Who loses if the company fails?"]],
+  { k: "QSBS", h: "Stock, held 5 years, can be tax-free.",
+    lede: "Section 1202. Up to $15M.",
+    chart: P([["Stock, not options", "The clock starts when you buy"], ["3 / 4 / 5 years", "50% / 75% / 100% tax-free"], ["Small company", "$75M or less in assets when issued"], ["Company can explain", "But not push", 4, true]]),
+    disc: ["p3", ["When does the window close?", "Should a company push people to exercise?"]],
     src: src("i1202") },
 
-  { k: "Leaving", h: "Leave, and you have 90 days to buy.",
-    lede: "Unvested options end. Vested ones must be bought, fast.",
-    chart: `<table class="ask"><tr><th>Question</th><th>Answer</th></tr>
-      <tr><td>Why 90 days?</td><td>An ISO must be exercised within 3 months of leaving, or it becomes an NSO</td></tr>
-      <tr data-step="1"><td>Who it traps</td><td>Late hires with high strikes, and anyone with a big spread</td></tr>
-      <tr data-step="2"><td>Extensions</td><td>Some companies give 5 to 10 years. Past 3 months, it’s an NSO.</td></tr></table>
-      <div class="stat" style="margin-top:22px" data-step="1"><div><b>$25</b>Dana, to buy all 250,000</div><div><b>$798K</b>Farah, to buy all 350,000</div><div><b>$61.7M</b>Farah’s taxable spread at the Series B 409A</div></div>`,
-    disc: ["p4", ["Why 90 days? Who picked that?", "Farah leaves after the Series B. What can she do?", "Would you offer 10 years? What does it cost the company?"]],
-    src: src("i422", "model") },
+  { k: "Leaving", h: "Leave, and you have 90 days.",
+    lede: "Unvested options end. Vested ones must be bought.",
+    chart: P([["Unvested", "Gone"], ["Vested", "90 days to buy"], ["Why 90?", "The ISO rule"], ["Some give 5–10 years", "Best as a plan-wide policy", 4, true]]),
+    disc: ["p4", ["Who does 90 days trap?", "What does a longer window cost?"]],
+    src: src("i422") },
 
   { k: "Rule 701", h: "Every grant is a securities offering.",
-    lede: "Rule 701 exempts equity for people who work for the company.",
-    chart: `<table class="ask"><tr><th>Rule 701</th><th>What it says</th></tr>
-      <tr><td>Who</td><td>Employees, directors, consultants and advisors. People, doing real work, not raising money.</td></tr>
-      <tr data-step="1"><td>How much</td><td>In any 12 months, the most of: $1M, 15% of assets, or 15% of the class</td></tr>
-      <tr data-step="1"><td>Over $10M</td><td>Give financials and risk factors before anyone exercises</td></tr>
-      <tr data-step="2"><td>Also</td><td>State filings. Options count at their exercise price, on the grant date.</td></tr></table>
-      <div class="stat" style="margin-top:22px" data-step="3"><div><b>1.3M</b>options granted after the Series A</div><div><b>× $14.00</b>strike</div><div><b>$18.2M</b>over $10M: disclosure due</div></div>`,
-    disc: ["p2", ["Why exempt employee grants at all?", "The Series A grants total $18.2M. What changes?", "Bernard promised an advisor 0.5%. What do you need?"], "Next: practice inbox. Dana, Eli and Bernard."],
-    src: src("r701", "model") }
+    lede: "Rule 701 exempts it.",
+    chart: P([["Who", "Employees, directors, advisors"], ["For real work", "Not for raising money"], ["Limits", "Over $10M: give financials"]]),
+    disc: ["p1", ["Why exempt employee grants?", "Why not cover fundraising help?"], "Next: practice inbox."],
+    src: src("r701") }
 ];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");

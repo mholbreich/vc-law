@@ -24,7 +24,7 @@ window.PLANS = {
       [5, "Where and what: Delaware C corp or LLC", ["Delaware C corp, not Texas, not an LLC (slide 3)", "QSBS teaser: C corps only"]],
       [10, "The first cap table", ["Slide 4, then the Cap table tool", "4M / 4M / 1.5M: what justifies it?", "Pool: 1M reserved, 250K to Dana", "Authorized v. issued", "Slide 5: the board, all three founders"]],
       [20, "Founder stock basics", ["What founders pay: a fraction of a cent", "Founder preferred, in one line", "Vesting: 4 years, 1-year cliff; buyback at cost", "Transfer limits and ROFR", "Single v. double trigger", "Custom terms and where they go wrong"]],
-      [5, "83(b): the numbers", ["Slide 9: $400 for 4M shares", "Without it: ~$3.35M income, ~$1.3M tax", "With it: $0. 30 days, no extensions"]],
+      [5, "83(b): the numbers", ["Slide 8: $400 for 4M shares", "Without it: ~$3.35M income, ~$1.3M tax", "With it: $0. 30 days, no extensions"]],
       [5, "IP: get it signed", ["Every founder signs an invention assignment", "Abigail and CU: call the IP colleague", "Dana: IP before equity"]],
       [25, "Practice inbox", ["Noah: what gets decided at formation", "Bernard: milestones, Texas, the 83(b)", "Abigail: don’t reply, call Bernard", "Dana: IP before equity", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],

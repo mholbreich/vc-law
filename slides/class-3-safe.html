@@ -64,6 +64,18 @@ h2{font-size:56px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
 .stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
+.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
+.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
+.pts>div.hot b{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
+.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
+.vs>div .pill{margin-bottom:16px}
+.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
+.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
+.duo>div.r b{color:var(--red)}
+.duo.n3{gap:28px}.duo.n3>div b{font-size:78px}.duo.n4{gap:30px}.duo.n4>div b{font-size:72px}
 [data-step]{transition:opacity .35s}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
@@ -148,80 +160,77 @@ const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "stri
 const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
 const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
 
+const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
+const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
+const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 3</span></p><h1>The SAFE</h1><p class="lede">Where it came from, what it is, the post-money cap, and why you take the form.</p><p class="meta">Thursday, January 28, 2027 · Seed Financing: SAFEs and Early Capital</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 3</span></p><h1>The SAFE</h1><p class="lede">How startups raise their first money.</p><p class="meta">Thursday, January 28, 2027 · Seed Financing: SAFEs and Early Capital</p>` },
 
-  { k: "Where it came from", h: "From convertible notes to the post-money SAFE.",
-    lede: "Debt, then a simple form, then a fix in 2018.",
-    chart: `<div class="cards">
-      <div><b>Before 2013: the note</b>Debt: interest, a maturity date, repayment risk.</div>
-      <div><b>2013: the SAFE</b>YC’s Carolynn Levy. No interest, no maturity. Pre-money.</div>
-      <div data-step="1"><b>2018: post-money SAFE</b>Cap includes all SAFE money. Holders know their %. YC drops pre-money.</div>
-      <div class="hot" data-step="2"><b>Today: three forms</b>Cap only · Discount only · Uncapped MFN. Plus a pro rata side letter.</div></div>`,
-    disc: ["p1", ["Why accept no interest and no maturity?", "What was wrong with the pre-money SAFE?", "Why does YC give these forms away?"]],
+  { k: "Two ways to raise", h: "Price it now, or price it later.",
+    lede: "Early money comes one of two ways.",
+    chart: VS(["Priced round", "b", ["Sell shares at a set price", "Weeks of lawyers", "A Series A, B, C"]], ["Convertible", "r", ["Money now", "Price set at the next round", "A SAFE, or a note"]]),
+    disc: ["p1", ["Why not price the first round?", "Who wins by waiting?"]],
     src: src("yc") },
 
-  { k: "What the market uses", h: "The market: post-money, cap only.",
-    lede: "Carta data on SAFEs signed in 2026.",
-    chart: `<p class="ct">SAFEs on Carta</p><p class="cs">Form, Q2 2026: pre-money 9%. Terms, H1 2026: cap + discount 21%, other 6%.</p>
-      ${pairs([{ l: "", a: ["Form", 91, "Post-money 91%", "", "91% of SAFEs on Carta in Q2 2026 were post-money"], b: ["Terms", 73, "Cap only 73%", "Other 27%", "73% of post-money SAFEs had a valuation cap and nothing else"] }])}
-      <div class="stat" style="margin-top:26px" data-step="1"><div><b>91%</b>post-money</div><div><b>73%</b>cap only</div><div><b>1</b>term anyone negotiates: the cap</div></div>`,
-    disc: ["p2", ["Why has the market settled on one form?", "When would you use discount-only or MFN?", "The angels have MFNs. What does Leo’s $25M cap do?"]],
-    src: src("carta") },
+  { k: "History", h: "From notes to the SAFE.",
+    lede: "Twenty years in four steps.",
+    chart: P([["Before 2013", "Convertible notes: debt"], ["2013", "YC’s SAFE"], ["2018", "The post-money SAFE"], ["Today", "91% of SAFEs are post-money", 4, true]]),
+    disc: ["p2", ["What was wrong with notes?", "Why does YC give these away?"]],
+    src: src("yc", "carta") },
 
-  { k: "What a SAFE is", h: "A SAFE is equity, not debt. And it’s simple.",
-    lede: "Pay now, get stock in the next priced round.",
-    chart: `<div class="cards">
-      <div><b>A right to future stock</b>Converts at the lower of the round price or the cap price.</div>
-      <div><b>Not debt</b>No interest, no maturity, nothing to repay.</div>
-      <div data-step="1"><b>It is equity</b>QSBS clock can start on the SAFE date. Common view; no IRS ruling.</div>
-      <div class="hot" data-step="2"><b>It is simple</b>A few pages. Two terms: amount and post-money cap.</div></div>`,
-    disc: ["p3", ["Sold before a round: what does the holder get? A shutdown?", "Why does the QSBS start date matter?", "What does “simple” save, in dollars?"]],
+  { k: "What a SAFE is", h: "A SAFE is a right to future stock.",
+    lede: "Simple Agreement for Future Equity.",
+    chart: P([["Money now, stock later", "At the next priced round"], ["Not debt", "No interest, no due date"], ["Simple", "A few pages, a few numbers"], ["Equity", "The QSBS clock can start", 4, true]]),
+    disc: ["p3", ["Why would an investor take no interest?", "What if there’s never a next round?"]],
     src: src("yc") },
 
-  { k: "Read the form", h: "The post-money cap SAFE, section by section.",
-    lede: "You read it. Here’s what does the work.",
-    chart: `<table class="ask"><tr><th>Where</th><th>What it says</th></tr>
-      <tr><td>Cover page</td><td>Purchase Amount and Post-Money Valuation Cap</td></tr>
-      <tr data-step="1"><td>§ 1(a) Equity Financing</td><td>Converts at the Safe Price: cap ÷ Company Capitalization</td></tr>
-      <tr data-step="1"><td>§ 2 Company Capitalization</td><td>All shares, options, the pool and every SAFE. That’s post-money.</td></tr>
-      <tr data-step="2"><td>§ 1(b) Liquidity Event</td><td>Greater of money back or as-converted</td></tr>
-      <tr data-step="2"><td>§ 1(c) Dissolution</td><td>Paid back before common</td></tr>
-      <tr data-step="3"><td>§ 5 Miscellaneous</td><td>No votes, no information rights. Amend: company + majority of SAFE holders by amount.</td></tr></table>`,
-    disc: ["p4", ["Which definition makes it post-money?", "What rights doesn’t a holder get? Who wants more?", "Why use a side letter instead of editing the SAFE?"]],
-    src: src("yc") },
-
-  { k: "The math", h: "Ownership = amount ÷ post-money cap.",
-    lede: "Bernard: $20M at a $100M cap sells 20%, known the day they sign.",
-    chart: `<table class="ask"><tr><th style="width:44%">Raise at a post-money cap</th><th style="text-align:right">Amount</th><th style="text-align:right">Cap</th><th style="text-align:right">Sold</th></tr>
-      <tr><td>Bernard’s round</td><td style="text-align:right">$20M</td><td style="text-align:right">$100M</td><td style="text-align:right">20%</td></tr>
-      <tr data-step="1"><td>Marcus’s offer</td><td style="text-align:right">$1M</td><td style="text-align:right">$20M</td><td style="text-align:right">5%</td></tr>
-      <tr data-step="1"><td>Same $1M at Bernard’s cap</td><td style="text-align:right">$1M</td><td style="text-align:right">$100M</td><td style="text-align:right">1%</td></tr>
-      <tr data-step="2"><td>A late $5M, same cap</td><td style="text-align:right">$5M</td><td style="text-align:right">$100M</td><td style="text-align:right">+5%</td></tr></table>
-      <p class="callout" data-step="3">Later SAFEs dilute the founders and the pool, not earlier SAFEs.<br>Live: <a href="../index.html#safex" target="_blank" rel="noopener">open the SAFEs tool</a>, run “SAFEs, then a Seed.”</p>`,
-    disc: ["p1", ["Bernard: $20M at $100M post. What does he sell?", "Marcus: $1M at a $20M cap. What is he really asking?", "Who pays for the late $5M?"], "Then the Seed dilutes everyone, SAFE holders included."],
+  { k: "The cap", h: "The cap is the most you pay.",
+    lede: "A ceiling on the price, not a valuation.",
+    chart: P([["Round above the cap", "SAFE converts at the cap"], ["Round below the cap", "SAFE converts at the round price"], ["Either way", "The investor gets the better deal", 3, true]]),
+    disc: ["p4", ["Is the cap a valuation?", "Why do founders want a high cap?"]],
     src: src("qs") },
 
-  { k: "Take the form", h: "Use the post-money form. Don’t edit or negotiate it.",
-    lede: "Everyone knows what it says. Every change costs that.",
-    chart: `<table class="ask"><tr><th style="width:36%"></th><th>Post-money SAFE</th><th>Pre-money SAFE</th></tr>
-      <tr><td>Holder knows its % at signing?</td><td>Yes: amount ÷ cap</td><td>No, not until the round</td></tr>
-      <tr data-step="1"><td>Diluted by later SAFEs</td><td>Founders and the pool</td><td>Everyone, earlier SAFEs too</td></tr>
-      <tr data-step="1"><td>Founder knows what she sold?</td><td>Yes: add up the SAFEs</td><td>Only roughly</td></tr></table>
-      <div class="cards" style="margin-top:22px;flex:none" data-step="2"><div class="hot" style="grid-column:1/-1"><b>Take the form as written</b>Clean SAFEs clear diligence. Custom ones get read line by line. Need more? Use the side letter.</div></div>`,
-    disc: ["p2", ["Why is “everyone knows what everyone owns” worth so much?", "Marcus wants warrants on top. What does Bernard say?", "An angel wants one word changed. What does yes cost?"]],
+  { k: "Post-money", h: "Amount ÷ cap = what you own.",
+    lede: "With a post-money cap, you know your % the day you sign.",
+    chart: DUO([["$20M", "raised"], ["$100M", "post-money cap"], ["20%", "sold", true]]),
+    disc: ["p1", ["What does Bernard sell?", "Why is “you know your %” worth so much?"]],
+    src: src("qs") },
+
+  { k: "Valuation", h: "Same money. Very different price.",
+    lede: "Marcus offers $1M. At what cap?",
+    chart: DUO([["5%", "$1M at a $20M cap", true], ["1%", "$1M at a $100M cap"]], "A low cap gives away more of the company for the same money."),
+    disc: ["p2", ["Why does Marcus want a low cap?", "Who decides the right cap?"]],
+    src: src("qs") },
+
+  { k: "Dilution", h: "New SAFEs come out of the founders.",
+    lede: "With post-money SAFEs, earlier SAFE holders keep their %.",
+    chart: P([["Each new SAFE", "Comes out of the founders and the pool"], ["Earlier SAFEs", "Keep their %"], ["The next round", "Dilutes everyone", 3, true]]),
+    disc: ["p3", ["Who pays for a late $5M?", "Why raise less than you’re offered?"]],
+    src: src("qs") },
+
+  { k: "Other terms", h: "Three other terms to know.",
+    lede: "Most SAFEs today are cap only.",
+    chart: P([["Discount", "A % off the next round’s price"], ["MFN", "Gets any better terms you give later"], ["Pro rata", "Right to buy into the next round; a side letter"]]),
+    disc: ["p4", ["Why would an investor take an MFN with no cap?", "Why put pro rata in a side letter?"]],
+    src: src("yc", "carta") },
+
+  { k: "Take the form", h: "Use the form. Don’t negotiate it.",
+    lede: "The point of the SAFE is that everyone knows it.",
+    chart: P([["Everyone knows it", "Investors, founders, the next lead"], ["Edits cost", "Time, money, trust"], ["Need something more?", "Put it in a side letter", 3, true]]),
+    disc: ["p1", ["An angel wants one word changed. Yes?", "What does a custom SAFE signal?"]],
     src: src("yc") },
 
-  { k: "Who can buy", h: "Sell SAFEs to accredited investors.",
-    lede: "A SAFE is a security. Seed rounds use Rule 506(b).",
-    chart: `<table class="ask"><tr><th>An individual qualifies by</th><th>Test</th></tr>
-      <tr><td>Income</td><td>$200K+ ($300K joint), last two years, expected this year</td></tr>
-      <tr><td>Net worth</td><td>$1M+, alone or with a spouse, not counting the home</td></tr>
-      <tr data-step="1"><td>Credentials</td><td>Series 7, 65 or 82 license in good standing</td></tr>
-      <tr data-step="1"><td>Entities</td><td>Most with $5M+ in assets, or all-accredited owners</td></tr></table>
-      <div class="stat" style="margin-top:22px" data-step="2"><div><b>506(b)</b>no general solicitation</div><div><b>15 days</b>to file Form D after the first sale</div><div><b>+ states</b>notice filings where investors live</div></div>`,
-    disc: ["p3", ["Bernard’s roommate, a teacher, wants in for $25K. Now what?", "Why have accredited-investor rules? Do they fit SAFEs?", "Who checks accreditation, and how?"], "Next: practice inbox. Bernard and Marcus."],
-    src: src("r501", "r506", "r503") }
+  { k: "Who can buy", h: "Sell to accredited investors.",
+    lede: "Every SAFE is a sale of securities.",
+    chart: P([["Income", "$200K, or $300K with a spouse"], ["Net worth", "$1M, not counting the home"], ["Or", "Licensed pros; entities with $5M"]]),
+    disc: ["p2", ["Why have these rules?", "Bernard’s friend isn’t accredited. Now what?"]],
+    src: src("r501") },
+
+  { k: "How you sell", h: "Advertise, or don’t.",
+    lede: "Two ways to sell under Rule 506.",
+    chart: VS(["506(b)", "b", ["No advertising", "Accredited investors, in practice", "The usual choice"]], ["506(c)", "r", ["You can advertise", "Everyone accredited", "You must verify it"]]),
+    disc: ["p3", ["Is announcing a closed round advertising?", "Why do most startups use 506(b)?"], "Either way: file a Form D within 15 days."],
+    src: src("r506", "r503") }
 ];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");

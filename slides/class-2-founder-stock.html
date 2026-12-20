@@ -64,6 +64,18 @@ h2{font-size:56px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
 .stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
+.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
+.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
+.pts>div.hot b{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
+.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
+.vs>div .pill{margin-bottom:16px}
+.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
+.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
+.duo>div.r b{color:var(--red)}
+.duo.n3{gap:28px}.duo.n3>div b{font-size:78px}.duo.n4{gap:30px}.duo.n4>div b{font-size:72px}
 [data-step]{transition:opacity .35s}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
@@ -150,122 +162,77 @@ const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "stri
 const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
 const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
 
+const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
+const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
+const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 2</span></p><h1>Founder stock basics</h1><p class="lede">What founders pay, how it vests, who can buy it, and what happens on a departure or a sale.</p><p class="meta">Thursday, January 21, 2027 · Incorporation, Founder Equity, and IP</p>` },
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 2</span></p><h1>Founder stock basics</h1><p class="lede">Forming the company and giving the founders their stock.</p><p class="meta">Thursday, January 21, 2027 · Incorporation, Founder Equity, and IP</p>` },
 
-  { k: "Who is your client?", h: "You represent the company, not the founders.",
-    lede: "Say who your client is, in writing, before anything else.",
-    chart: `<div class="cards">
-      <div><b>The company is the client</b>Take instructions from the board, not from any one founder.</div>
-      <div><b>Engagement letter</b>You don’t represent any founder personally.</div>
-      <div><b>Waive the conflict in writing</b>The split, vesting, who leaves first: their interests differ.</div>
-      <div class="hot" data-step="1"><b>Tell them to get advice</b>Each founder can hire a lawyer. Most won’t.</div></div>`,
-    disc: ["p1", ["Bernard found you and pays the bill. Is he your client?", "Abigail sends her own terms. Whom do you call first?", "Why one point of contact, usually the CEO?"]],
+  { k: "The client", h: "You represent the company.",
+    lede: "Not the founders. Say so on day one.",
+    chart: P([["The company", "Is the client"], ["The founders", "Are its first constituents"], ["Each founder", "May need their own lawyer", 3, true]]),
+    disc: ["p1", ["What are your first three questions?", "Bernard calls you alone. Now what?"]],
     src: "" },
 
-  { k: "Delaware C corp", h: "Form a Delaware C corp. Yes, even now.",
-    lede: "Public companies are leaving Delaware. Startups aren’t.",
-    chart: `<p class="ct">Where companies incorporate</p><p class="cs">Startups: C corps on Carta, Feb. 2025. IPOs, 2025: Nevada 17%, Texas 4%.</p>
-      ${pairs([{ l: "", a: ["Startups", 90, "Delaware 90%", "", "About 90% of venture-backed C corps on Carta form in Delaware, flat for five years"], b: ["IPOs", 62, "Delaware 62%", "Other 38%", "Delaware’s share of 2025 IPOs fell to about 62%"] }])}
-      <div class="cards" style="margin-top:22px;flex:none" data-step="1">
-      <div><b>Why Delaware</b>Chancery, settled law, standard forms. Texas startups often move before a big round.</div>
-      <div><b>Why a C corp</b>Preferred stock, options, no K-1s for LPs, and QSBS.</div></div>`,
-    disc: ["p2", ["Bernard says Delaware is over. What do the numbers say?", "Why won’t venture funds invest in LLCs?", "When is an LLC the right answer?"]],
+  { k: "The entity", h: "Form a Delaware C corp.",
+    lede: "Still the default for venture-backed startups.",
+    chart: P([["Investors expect it", "Preferred stock, standard forms"], ["Settled law", "Courts and cases founders can rely on"], ["QSBS", "C corps only", 3, true]]),
+    disc: ["p2", ["Why not an LLC?", "Why not Texas or Nevada?"]],
     src: src("cartade", "mondaq") },
 
-  { k: "The first cap table", h: "The first cap table: three founders and a pool.",
-    lede: "The split is the first real negotiation.",
-    chart: `<table class="ask"><tr><th>Holder</th><th>Role</th><th style="text-align:right">Shares</th><th style="text-align:right">Fully diluted</th></tr>
-      <tr><td>Abigail Reyes</td><td>Built the prototype in her CU lab</td><td style="text-align:right">4,000,000</td><td style="text-align:right">38.1%</td></tr>
-      <tr><td>Bernard Walsh</td><td>CEO, raises the money</td><td style="text-align:right">4,000,000</td><td style="text-align:right">38.1%</td></tr>
-      <tr><td>Charlie Osei</td><td>Operations, joined third</td><td style="text-align:right">1,500,000</td><td style="text-align:right">14.3%</td></tr>
-      <tr data-step="1"><td>Dana Park</td><td>Options: first engineer</td><td style="text-align:right">250,000</td><td style="text-align:right">2.4%</td></tr>
-      <tr data-step="1"><td>Pool, unallocated</td><td>Future hires</td><td style="text-align:right">750,000</td><td style="text-align:right">7.1%</td></tr>
-      <tr><th>Total</th><th></th><th style="text-align:right">10,500,000</th><th style="text-align:right">100%</th></tr></table>
-      <div class="stat" style="margin-top:16px" data-step="2"><div><b>15M</b>shares authorized (illustrative)</div><div><b>9.5M</b>issued to founders</div><div><b>1M</b>reserved for the plan</div></div>
-      <p class="callout" data-step="2">Live: <a href="../index.html#captable" target="_blank" rel="noopener">open the Cap table tool</a> and change the split.</p>`,
-    disc: ["p3", ["Why equal shares for Abigail and Bernard? Less for Charlie?", "Why set a pool before anyone is hired? Who’s diluted?", "Why authorize more shares than you issue?"], "Vesting does the real work: leave early, keep only what vested."],
+  { k: "The cap table", h: "Who owns what, on day one.",
+    lede: "Three founders and a pool.",
+    chart: DUO([["4M", "Abigail"], ["4M", "Bernard"], ["1.5M", "Charlie"], ["1M", "the pool", true]], "Authorize more shares than you issue, so there’s room to grow."),
+    disc: ["p3", ["What justifies 4 / 4 / 1.5?", "Why set aside a pool now?"]],
     src: src("gund") },
 
-  { k: "The board", h: "The board: all three founders, from day one.",
-    lede: "Owning shares isn’t the same as running the company.",
-    chart: `<div class="cards">
-      <div><b>Who sits on it</b>Abigail, Bernard, Charlie. A majority is two.</div>
-      <div><b>What it decides</b>Stock, options, the SAFEs, hiring and firing officers.</div>
-      <div data-step="1"><b>What stockholders decide</b>Directors, charter amendments, a sale.</div>
-      <div class="hot" data-step="2"><b>Why it matters now</b>Removing Abigail as CTO is a board vote. Vesting decides what she keeps.</div></div>`,
-    disc: ["p4", ["Who decides if Abigail stays CTO? Stays on the board?", "What does Bernard need to get something done?", "What changes when an investor wants a board seat?"]],
+  { k: "The board", h: "The board runs the company.",
+    lede: "Stockholders elect it. It runs everything else.",
+    chart: P([["Elects the officers", "CEO, CTO and the rest"], ["Approves the big things", "Stock, deals, budgets"], ["Day one", "All three founders", 3, true]]),
+    disc: ["p4", ["Who controls the board controls what?", "Why put all three founders on it?"]],
     src: "" },
 
-  { k: "What founders pay", h: "Founders buy their stock for almost nothing.",
-    lede: "The company is worth nothing yet, so the tax is near zero.",
-    chart: `<p class="ct">Mostly Human AI at formation</p><p class="cs">Price per share is illustrative</p>
-      <table class="ask"><tr><th>Founder</th><th>Shares</th><th>Price per share</th><th>Pays</th></tr>
-      <tr><td>Abigail</td><td>4,000,000</td><td>$0.0001</td><td>$400, or assigns her code</td></tr>
-      <tr><td>Bernard</td><td>4,000,000</td><td>$0.0001</td><td>$400</td></tr>
-      <tr><td>Charlie</td><td>1,500,000</td><td>$0.0001</td><td>$150</td></tr></table>
-      <div class="stat" style="margin-top:24px" data-step="1"><div><b>$0.0001</b>per share at formation</div><div><b>$1.00</b>preferred, illustrative seed</div><div><b>10,000×</b>the gap a late founder pays, or is taxed on</div></div>`,
-    disc: ["p3", ["Why buy the stock now, before anything is built?", "A founder joins after the seed. What’s the tax problem?", "What changes if she pays with IP, not cash?"]],
-    src: "" },
+  { k: "The price", h: "Founders pay almost nothing.",
+    lede: "The company is worth almost nothing on day one.",
+    chart: DUO([["$0.0001", "a share"], ["$400", "for 4M shares", true]], "Buy now, while it’s cheap. The price only goes up."),
+    disc: ["p1", ["Why does the price matter so much?", "What if Abigail pays with her code?"]],
+    src: src("irc") },
 
-  { k: "Vesting and the cliff", h: "Vesting protects the founders who stay.",
-    lede: "Four years, one-year cliff. Unvested shares are bought back at cost.",
-    chart: `<p class="ct">Share of a founder’s stock vested, by month</p>${vest()}
-      <p class="callout">Carta: 25.6% of 2017 two-founder startups lost a cofounder by year 4.</p>`,
-    disc: ["p2", ["Why does vesting protect the founders who stay?", "“I worked a year unpaid before we incorporated.” What do you offer?", "Why buy back at cost, not fair value?"]],
-    src: src("carta", "carta2") },
+  { k: "Vesting", h: "Founders vest too.",
+    lede: "Four years, one-year cliff. Unvested shares can be bought back.",
+    chart: `${vest()}`,
+    disc: ["p2", ["Why would founders agree to vest?", "What happens if Charlie leaves in month 6?"]],
+    src: src("gund") },
 
-  { k: "Who can buy it, and the 83(b)", h: "Stock stays in the family. File the 83(b).",
-    lede: "No sales to outsiders. One filing in 30 days sets the tax.",
-    chart: `<div class="cards">
-      <div><b>Transfer limits</b>No sale, pledge or gift without board consent.</div>
-      <div><b>Right of first refusal</b>The company can buy first, on the same terms.</div>
-      <div><b>Why now</b>A clean cap table, no strangers.</div>
-      <div><b>Why later</b>It governs any founder secondary sale.</div>
-      <div class="hot" data-step="1" style="grid-column:1/-1"><b>The 83(b): 30 days</b>Taxed now on almost nothing, not as shares vest. No extensions, no fixes.</div></div>`,
-    disc: ["p1", ["“Do we file something when we buy our shares?”", "Day 31, no 83(b). Who should have caught it?", "Why a ROFR, not a flat ban on transfers?"]],
-    src: src("dgcl", "irc", "reg") },
-
-  { k: "83(b): the numbers", h: "83(b): the cheapest filing a founder makes.",
-    lede: "Abigail pays $400 for 4,000,000 shares. Illustrative 409A values.",
-    chart: `<table class="ask"><tr><th>Vesting date</th><th style="text-align:right">Shares vesting</th><th style="text-align:right">409A value</th><th style="text-align:right">Taxed without 83(b)</th></tr>
-      <tr><td>Year 1 (cliff)</td><td style="text-align:right">1,000,000</td><td style="text-align:right">$0.25</td><td style="text-align:right">$250,000</td></tr>
-      <tr data-step="1"><td>Year 2</td><td style="text-align:right">1,000,000</td><td style="text-align:right">$0.60</td><td style="text-align:right">$600,000</td></tr>
-      <tr data-step="1"><td>Year 3</td><td style="text-align:right">1,000,000</td><td style="text-align:right">$1.00</td><td style="text-align:right">$1,000,000</td></tr>
-      <tr data-step="1"><td>Year 4</td><td style="text-align:right">1,000,000</td><td style="text-align:right">$1.50</td><td style="text-align:right">$1,500,000</td></tr>
-      <tr data-step="1"><th>Total</th><th></th><th></th><th style="text-align:right">$3,350,000 ordinary income</th></tr></table>
-      <div class="stat" style="margin-top:18px" data-step="2"><div><b>~$1.3M</b>tax without it (~40%), on stock she can’t sell</div><div><b>$0</b>tax with it: she paid full value</div><div><b>Day 1</b>capital gains clock starts; QSBS later</div></div>`,
-    disc: ["p2", ["Why is the tax $0 with the election?", "She files, then leaves at month 6. What’s the risk?", "Who makes sure it’s filed, and keeps proof?"], "§ 83(a): taxed at vesting. § 83(b): taxed at purchase. 30 days."],
+  { k: "The 83(b)", h: "File the 83(b). 30 days.",
+    lede: "Pay tax now on almost nothing, not later on a lot.",
+    chart: VS(["With an 83(b)", "b", ["Taxed now", "On about $0", "Future growth: capital gain"]], ["Without", "r", ["Taxed as shares vest", "On what they’re worth then", "On stock you can’t sell"]]),
+    disc: ["p3", ["Why is the tax $0 with the election?", "What if you miss the 30 days?"], "No extensions. No fixes."],
     src: src("irc", "reg") },
 
-  { k: "Acceleration", h: "Single trigger or double trigger?",
-    lede: "Acceleration vests unvested stock early.",
-    chart: `<div class="cards" style="flex:none">
-      <div><b>Single trigger</b>Vests on a sale. Buyers resist it or pay less.</div>
-      <div><b>Double trigger</b>A sale <i>and</i> firing without cause or a good-reason exit.</div></div>
-      <p class="ct" style="margin-top:24px">At formation (Gunderson Dettmer client data)</p><div class="stat"><div><b>&gt;90%</b>of companies: no single trigger for founders</div><div><b>Most</b>companies: double trigger, almost always on 100%</div></div>`,
-    disc: ["p4", ["Abigail wants full vesting on a sale. Why is that bad?", "Why does a buyer care if founders are fully vested?", "Who should define “good reason”?"]],
-    src: src("gund") },
+  { k: "Transfer limits", h: "Founder stock can’t be sold freely.",
+    lede: "Keeps strangers off the cap table.",
+    chart: P([["Company consent", "Before any sale"], ["Right of first refusal", "The company can buy first"], ["Why", "A clean cap table for investors", 3, true]]),
+    disc: ["p4", ["Why would a founder agree to this?", "Who wants to buy founder stock?"]],
+    src: src("dgcl") },
 
-  { k: "IP: get it signed", h: "IP: every founder assigns it to the company.",
-    lede: "Investors are buying the code. The company must own it.",
-    chart: `<div class="cards">
-      <div><b>Every founder signs</b>Assigns all work for the company, before and after formation.</div>
-      <div><b>Dana, too</b>Weekend code at her old job. Sign it apart from her equity.</div>
-      <div class="hot" data-step="1"><b>Abigail and CU</b>Paid CU lab job, lab computers: CU may claim it. Bring in IP counsel first.</div>
-      <div data-step="2"><b>Why now</b>Every investor checks. Late fixes cost more and stall rounds.</div></div>`,
-    disc: ["p1", ["Dana asks: sign the IP assignment before equity is settled?", "Why does it matter where Abigail did the work?", "Whom do you call in, and when?"]],
+  { k: "Acceleration", h: "What happens to vesting in a sale?",
+    lede: "Single trigger or double trigger.",
+    chart: VS(["Single trigger", "r", ["Vests on the sale", "Buyers dislike it", "Rare"]], ["Double trigger", "b", ["Sale, then fired", "Protects the founder", "Market"]]),
+    disc: ["p1", ["Why does a buyer care?", "What did you tell Abigail?"]],
     src: "" },
 
-  { k: "Custom terms", h: "Custom terms, and where they go wrong.",
-    lede: "Standard and boring is the lawyer’s friend.",
-    chart: `<table class="ask"><tr><th>The ask</th><th>Where it goes wrong</th></tr>
-      <tr><td>Vest on milestones</td><td>Who decides it was met? Investors replace it.</td></tr>
-      <tr data-step="1"><td>No cliff</td><td>Leaves at month 3, keeps stock. Dead equity.</td></tr>
-      <tr data-step="2"><td>Full single trigger</td><td>Buyers discount or walk.</td></tr>
-      <tr data-step="3"><td>Internet template</td><td>“Everything vests on the seed” surfaces in diligence.</td></tr></table>`,
-    disc: ["p3", ["Bernard wants milestone vesting. Your one-sentence answer?", "When is a custom term worth it?", "How do you say no and keep the client?"], "Next: practice inbox. Noah, Bernard, Abigail, Dana."],
-    src: "" }
+  { k: "IP", h: "The company has to own the IP.",
+    lede: "Every founder signs it over.",
+    chart: P([["Every founder", "Assigns inventions to the company"], ["Before stock issues", "No IP, no stock"], ["Watch for", "Universities and old employers", 3, true]]),
+    disc: ["p2", ["What did Abigail build at CU?", "Why would an investor walk away over this?"]],
+    src: "" },
+
+  { k: "Keep it standard", h: "Standard terms save fights.",
+    lede: "Custom terms cost money later.",
+    chart: P([["Milestone vesting", "Who decides when it’s hit?"], ["Online templates", "Hidden traps"], ["Standard terms", "What investors expect", 3, true]]),
+    disc: ["p3", ["Charlie signed a template. What now?", "What’s wrong with milestone vesting?"], "Next: practice inbox."],
+    src: src("carta") }
 ];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");
