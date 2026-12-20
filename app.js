@@ -1022,6 +1022,7 @@ function inboxView(n) {
       if (t.id === "ibredo") { delete S.sent[S.open]; if (S.score) delete S.score[S.open]; save2(); draw(); }
     });
     document.getElementById("iball").addEventListener("click", () => { S.all = true; save2(); draw(); });
+    document.getElementById("ibnext").addEventListener("click", () => { if (!S.start) S.start = Date.now(); const na = nextAt(); if (na === null) return; S.start -= Math.ceil((na - elapsed()) * 60000) + 50; const nm = box.mail.find((x) => x.at === na); if (nm) S.open = nm.id; save2(); draw(); });
     document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; save2(); draw(); });
     clearInterval(INBOX_TIMER);
     INBOX_TIMER = setInterval(() => { if (!document.getElementById("ibx")) { clearInterval(INBOX_TIMER); return; } if (S.start && !S.all && nextAt() !== null || S.start && !S.all) draw(false); }, 1000);
@@ -1029,7 +1030,7 @@ function inboxView(n) {
   });
   return `<div class="wide"><p class="quiet"><a href="#week-${n}">Class ${n}: ${esc(w.title)}</a> · Practice inbox</p>
   <h1>Practice inbox</h1><p class="sub">${esc(box.intro)}</p>
-  <div class="ibbar"><button type="button" id="iball">Show all emails now</button><button type="button" class="ghost" id="ibreset">↺ Start over</button><a href="#people">Who’s who</a></div>
+  <div class="ibbar"><button type="button" id="ibnext">Next email now →</button><button type="button" class="ghost" id="iball">Show all emails</button><button type="button" class="ghost" id="ibreset">↺ Start over</button><a class="ibwho" href="#people">Who’s who</a></div>
   <p class="quiet">Practice only. Your replies stay on this device and aren’t sent to anyone.</p>
   <div id="ibx"></div>
   ${box.debrief ? `<details class="ibdeb"><summary>Debrief questions (for class discussion)</summary><ol>${box.debrief.map((q) => `<li>${esc(q)}</li>`).join("")}</ol><p class="quiet">Suggested timing: 5 minutes to set up, 20 in the inbox (in pairs), 10 to debrief with two volunteer replies on screen.</p></details>` : ""}</div>`;
