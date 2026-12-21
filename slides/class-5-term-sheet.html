@@ -134,6 +134,7 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 /* ---------- Data. Every figure is from the source cited on its slide. ---------- */
 const S = {
   nvca: ["NVCA Model Term Sheet (Dec. 2026)", "https://nvca.org/document/nvca-model-term-sheet-december-2026-2/"],
+  spa: ["NVCA Model Stock Purchase Agreement (Fall 2026)", "https://nvca.org/document/stock-purchase-agreement-fall-2026/"],
   coi: ["NVCA Model Certificate of Incorporation (Fall 2026)", "https://nvca.org/document/certificate-of-incorporation-fall-2026/"],
   vd: ["Kupor, Secrets of Sand Hill Road, chs. 9 and 11", "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/"]
 };
@@ -209,6 +210,12 @@ const SLIDES = [
     chart: CL("Amount Raised/Investors", "$[___] [[inclusive/exclusive] of outstanding convertible securities that will convert in connection with this financing]", [["Inclusive", "SAFE money fills part of the round"], ["Exclusive", "New money on top of the SAFEs"], ["Ask", "How much new cash actually arrives?", true]]),
     disc: ["p3", ["Why would a lead want the SAFEs inside?", "Who else gets to invest?"]],
     src: src("nvca") },
+
+  { k: "Closings", h: "A priced round has a first close, then sometimes more.",
+    lede: "Unlike rolling SAFEs, the round closes as a group.",
+    chart: CL("Stock Purchase Agreement (Additional Closings)", "After the Initial Closing and on or before [date], the Company may sell, on the same terms … any unsold shares", [["First close", "The lead and most of the money"], ["Later closes", "Others join until a set date"], ["Same terms", "Same price, same documents", true]]),
+    disc: ["p1", ["Why close as a group at all?", "Why cap the later closes with a date?"]],
+    src: src("spa") },
 
   { k: "Valuation", h: "The investor negotiates ownership.",
     lede: "Pre-money + new money = post-money. Price = pre-money ÷ fully diluted shares.",
