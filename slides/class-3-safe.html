@@ -184,6 +184,18 @@ const SLIDES = [
     disc: ["p3", ["Why would an investor take no interest?", "What if there’s never a next round?"]],
     src: src("yc") },
 
+  { k: "Pre and post", h: "Pre-money + new money = post-money.",
+    lede: "Pre-money is the company before the money comes in. Post-money is after.",
+    chart: DUO([["$80M", "pre-money"], ["$20M", "new money"], ["$100M", "post-money", true]], "The investor owns new money ÷ post-money: $20M ÷ $100M = 20%."),
+    disc: ["p4", ["Which number do founders quote?", "Which number tells the investor what it owns?"]],
+    src: src("qs") },
+
+  { k: "Pre- v. post-money SAFE", h: "Today’s SAFE uses a post-money cap.",
+    lede: "YC switched in 2018 so everyone knows what they own the day they sign.",
+    chart: VS(["Pre-money SAFE (2013)", "b", ["Cap before the SAFE money", "Ownership unknown until the round", "New SAFEs dilute everyone, old SAFEs too"]], ["Post-money SAFE (2018)", "r", ["Cap includes all the SAFEs", "Ownership known now: amount ÷ cap", "New SAFEs dilute the founders"]]),
+    disc: ["p1", ["Why did investors want the switch?", "Who bears the cost of the post-money SAFE?"]],
+    src: src("yc", "qs") },
+
   { k: "The cap", h: "The cap is the most you pay.",
     lede: "A ceiling on the price, not a valuation.",
     chart: P([["Round above the cap", "SAFE converts at the cap"], ["Round below the cap", "SAFE converts at the round price"], ["Either way", "The investor gets the better deal", 3, true]]),
