@@ -67,7 +67,7 @@ function schedRow(w, glance) {
     <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${guestLine(w)}</span></p>
     ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${(window.INBOX || {})[w.n] ? `<p class="scp"><span class="sck">Inbox</span><a href="#inbox-${w.n}">Practice inbox: ${window.INBOX[w.n].mail.length} emails to answer in class →</a></p>` : ""}${schedReads(w)}</div></li>`;
 }
-const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
+const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", pref: "Preferred stock", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
 function currentWeek() { const now = new Date(); return WEEKS.find((w) => classDate(w) >= now); }
 function scenButtons(w) {
@@ -256,7 +256,7 @@ const DEFAULT = {
 };
 let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v4", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
 const save = () => store.set("vcl-cap-v4", ST);
-const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["tax", "Tax"], ["fund", "Fund economics"]];
+const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["pref", "Preferred stock"], ["tax", "Tax"], ["fund", "Fund economics"]];
 // Each tool opens on the day of the first class that uses it (its tools list or a scenario button).
 const TOOL_OPEN = (() => { const m = { safex: 3, movie: 12 }; WEEKS.forEach((w) => [...(w.tools || []), ...(w.scenarios || []).map((x) => x.tool)].forEach((t) => { if (t && (!(t in m) || w.n < m[t])) m[t] = w.n; })); return m; })();
 const toolWeek = (k) => WEEKS.find((w) => w.n === TOOL_OPEN[k]);
@@ -271,9 +271,20 @@ function toolLocked(k) {
   return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, a week before the class that uses them. ${esc(TOOLNAME[k])} opens on ${esc(toolOpenDay(k))}, a week before Class ${w.n}.</p>
   <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens ${esc(toolOpenDay(t))}, a week before Class ${x.n}`}</span></li>`; }).join("")}</ul></div>`;
 }
-const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
+const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", pref: "Participation, the pref stack and anti-dilution, in dollars.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
 const toolSeq = () => TOOLS.map(([k]) => k).sort((a, b) => (TOOL_OPEN[a] || 0) - (TOOL_OPEN[b] || 0));
 const toolColor = (k) => "c" + ((toolSeq().indexOf(k) % 8) + 1);
+// Each class's key concepts (slide 2 of its deck), and the tool that puts each one in numbers.
+const CONCEPTS = [
+  [1, [["The power law: one winner has to return the fund", "fund"], ["Gross v. net multiple: what fees and carry take", "fund"]]],
+  [2, [["The first cap table and the option pool", "captable"], ["Founder vesting and the 83(b) election", "tax"]]],
+  [3, [["Pre-money + new money = post-money", "dilution"], ["The cap: amount ÷ cap = what you own", "safex"], ["The discount", "safex"], ["Pro rata: what it costs to keep your percentage", "safex"], ["Dilution, round by round", "dilution"]]],
+  [4, [["The spread and the 409A", "tax"], ["ISO v. NSO, and what it costs to exercise", "tax"], ["Fully diluted ownership", "captable"], ["QSBS", "tax"]]],
+  [5, [["What goes in the pre-money: the pool shuffle", "dilution"], ["Participating v. non-participating", "pref"], ["The pref stack: senior v. pari passu", "pref"], ["Anti-dilution: full ratchet v. weighted average", "pref"], ["Price v. terms: three Series A term sheets", "termsheets"]]]
+];
+function conceptMap() {
+  return `<h2 style="margin-top:44px">Key concepts, by class</h2><div class="scroll"><table class="cmap"><tbody>${CONCEPTS.map(([n, items]) => items.map(([c, k], i) => `<tr>${i ? "" : `<th scope="rowgroup" rowspan="${items.length}">Class ${n}</th>`}<td>${esc(c)}</td><td>${toolOpen(k) ? `<a href="#${k}">${esc(TOOLNAME[k])}</a>` : `<span class="quiet">${esc(TOOLNAME[k])} (opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))})</span>`}</td></tr>`).join("")).join("")}</tbody></table></div>`;
+}
 function toolsHome() {
   const all = toolSeq();
   return `<div class="narrow gwide"><h1>Tools</h1>
@@ -282,7 +293,7 @@ function toolsHome() {
     return `<a class="gcard tcard ${toolColor(k)}${open ? "" : " locked"}" href="#${k}">
       <span class="gctop"><span class="tcnum">${String(i + 1).padStart(2, "0")}</span>${w ? `<span class="gctag">Class ${w.n}</span>` : ""}</span>
       <span class="gcmain"><span class="gcname">${esc(TOOLNAME[k])}</span><span class="gcbio">${esc(TOOLBLURB[k] || "")}</span></span>
-      <span class="gcdate">${open ? `<b>Open</b><span>Try it →</span>` : `<b>Opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))}</b><span>Locked</span>`}</span></a>`; }).join("")}</div></div>`;
+      <span class="gcdate">${open ? `<b>Open</b><span>Try it →</span>` : `<b>Opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))}</b><span>Locked</span>`}</span></a>`; }).join("")}</div>${conceptMap()}</div>`;
 }
 const tabs = (on) => `<section class="thero gcard ${toolColor(on)}"><p class="thlab"><a href="#tools">← All tools</a></p><h1>${esc((TOOLS.find(([k]) => k === on) || [, "Tools"])[1])}</h1><p class="thblurb">${esc(TOOLBLURB[on] || "")}</p><div class="tabs">${TOOLS.filter(([k]) => toolOpen(k)).map(([k, l]) => `<a href="#${k}" class="${k === on ? "on" : ""}">${l}</a>`).join("")}${tabNext()}</div></section>${SHARED ? `<p class="ask" style="margin-top:-12px">You opened a shared link, so these are the sender’s numbers. Press Start over to go back to the class defaults.</p>` : ""}<p class="sharerow"><button type="button" class="ghost" id="share">Copy link to these numbers</button><span class="quiet" id="sharemsg" aria-live="polite"></span></p><p class="quiet" id="sharebox" hidden></p>`;
 
@@ -621,7 +632,7 @@ function termsheets() {
     const r = SIM.pricedRound(base, [], { pre: t.pre, inv: t.inv, poolPost: t.pool, investor: "Series A lead", cls: "A" });
     const terms = { Seed: { mult: 1, part: false, capMult: 0 }, A: { mult: t.pref, part: t.participating, capMult: t.cap } };
     const fo = SIM.sum(SIM.ownership(r).rows.filter((x) => isF(x.name)).map((x) => x.pct));
-    const pays = exits.map((e) => SIM.sum(SIM.waterfall(r, terms, { exit: e, debt: 0, fees: 0, seniority: "pari", order: ["A", "Seed"], poolGranted: 1 }).byHolder.filter((b) => isF(b.name)).map((b) => b.value)));
+    const pays = exits.map((e) => SIM.sum(SIM.waterfall(r, terms, { exit: e, debt: 0, fees: 0, seniority: /^Senior/.test(t.rank || "") ? "stacked" : "pari", order: ["A", "Seed"], poolGranted: 1 }).byHolder.filter((b) => isF(b.name)).map((b) => b.value)));
     return { t, r, fo, pays };
   });
   const k = Math.max(0, TS.findIndex((t) => t.id === TSEL)), c = calc[k];
@@ -631,7 +642,7 @@ function termsheets() {
   const short = (t) => t.name.replace(/:.*$/, "");
   const pref = (t) => t.pref + "×" + (t.participating ? `, participating${t.cap ? ` to ${t.cap}×` : ""}` : ", non-participating");
   const rows = ownG(c.r).rows.filter((r) => r.shares > 0);
-  const terms = [["Pre-money", money(c.t.pre)], ["Raise", money(c.t.inv)], ["Option pool after", pct(c.t.pool, 0)], ["Preference", pref(c.t)], ["Anti-dilution", c.t.antidilution], ["Board", c.t.board], ["Protective provisions", c.t.protective], ["Other", c.t.other]];
+  const terms = [["Pre-money", money(c.t.pre)], ["Raise", money(c.t.inv)], ["Option pool after", pct(c.t.pool, 0)], ["Preference", pref(c.t)], ["Ranking", c.t.rank || "Pari passu with the Seed"], ["Anti-dilution", c.t.antidilution], ["Board", c.t.board], ["Protective provisions", c.t.protective], ["Other", c.t.other]];
   setTimeout(() => {
     document.getElementById("tsw").addEventListener("click", (e) => { const b = e.target.closest("[data-ts]"); if (b) { TSEL = b.dataset.ts; store.set("vcl-tsel", TSEL); route(); } });
   });
@@ -957,6 +968,7 @@ function runScenario(sc) {
   if (sc.d) { DSTAGE = sc.d; store.set("vcl-dstage", sc.d); }
   if (sc.x) { TXTAB = sc.x; store.set("vcl-txtab", sc.x); }
   if (sc.s) { TSEL = sc.s; store.set("vcl-tsel", sc.s); }
+  if (sc.pf) { Object.assign(PF, PF_DEFAULT); store.set("vcl-pref1", PF); PFTAB = sc.pf; store.set("vcl-pftab", sc.pf); }
   if (sc.asof) ASOF = sc.asof;
   SHARED = false;
   if (location.hash === "#" + sc.tool) route(); else location.hash = sc.tool;
@@ -1037,7 +1049,7 @@ function inboxView(n) {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": valuesResults, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, tax, fund: fundView };
+const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": valuesResults, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, pref: prefView, tax, fund: fundView };
 /* ---------- Motion: cap table movie and money flow ---------- */
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let MOVIE_T = null, FLOW_RAF = null;
@@ -1222,15 +1234,113 @@ function safex() {
       <div class="piebox"><h3>With the discount</h3>${pie(discF, colorFor("Marcus", 1), "Discount SAFE")}
         <p class="pmath">${money(SX.mInv)} ÷ ${pct(1 - SX.mDisc, 0)} = <b>${money(worth)}</b> of Seed stock, or <b>${pct(discF, 2)}</b> of a ${money(post)} company</p>
         <p>A discount means the investor pays ${pct(1 - SX.mDisc, 0)} of the Seed price. So ${money(SX.mInv)} buys as many shares as ${money(worth)} would buy for the Seed investor. Without the discount it would get ${pct(noDiscF, 2)}.</p></div>
+      <div class="piebox"><h3>Pro rata</h3>${pie(capF * (post > 0 ? SX.pre / post : 0), colorFor("Ruth", 0), "SAFE investors after the Seed")}
+        <p class="pmath">${pct(capF, 2)} × ${money(SX.pre)} ÷ ${money(post)} = <b>${pct(capF * (post > 0 ? SX.pre / post : 0), 2)}</b></p>
+        <p>The Seed dilutes the SAFE investors from ${pct(capF, 2)} to ${pct(capF * (post > 0 ? SX.pre / post : 0), 2)}. To stay at ${pct(capF, 2)}, they would have to buy ${pct(capF, 2)} of the Seed round: <b>${money(capF * SX.inv)}</b> of the ${money(SX.inv)}. That is a pro rata right.</p></div>
     </div>`;
   }
   return `${tabs("safex")}
-  <p class="sub">The two ways a SAFE turns into shares, as two pies. Bernard’s SAFE round converts at its cap. The other kind converts at a discount to the Seed price (Bernard’s investors all took the cap, but some ask for a discount). Change the numbers to see the slices move.</p>
+  <p class="sub">The two ways a SAFE turns into shares, and what pro rata costs, as three pies. Bernard’s SAFE round converts at its cap. The other kind converts at a discount to the Seed price (Bernard’s investors all took the cap, but some ask for a discount). Change the numbers to see the slices move.</p>
   <div id="sx"><form class="ctl" onsubmit="return false" style="margin-bottom:18px"><fieldset><legend>SAFE round: cap</legend>${fld("rInv", "M", "Invested")}${fld("rCap", "M", "Post-money cap")}</fieldset>
   <fieldset><legend>A discount SAFE</legend>${fld("mInv", "M", "Invested")}${fld("mDisc", "%", "Discount")}</fieldset>
   <fieldset><legend>Seed round</legend>${fld("pre", "M", "Pre-money")}${fld("inv", "M", "Invested")}</fieldset></form>
   <div id="sxout"></div></div>
   <p class="quiet">Simplified to show the idea. A real SAFE with both a cap and a discount converts at whichever gives the investor more shares, and the exact share counts depend on the pool and the other SAFEs. The Dilution tab does the full math.</p>`;
+}
+
+/* ---------- Preferred stock: participation, the pref stack, anti-dilution ---------- */
+const PF_DEFAULT = { inv: 20e6, own: 0.2, mult: 1, cap: 3, exit: 100e6, sInv: 10e6, sOwn: 0.15, aInv: 40e6, aOwn: 0.2, sale: 40e6, aPrice: 10, aShares: 2e6, fd: 10e6, dPrice: 5, dInv: 10e6 };
+const PF = Object.assign({}, PF_DEFAULT, store.get("vcl-pref1", {}));
+let PFTAB = store.get("vcl-pftab", "part");
+const PFTABS = [["part", "Participation"], ["stack", "The pref stack"], ["anti", "Anti-dilution"]];
+// One preferred class against common. Non-participating takes the greater of its preference or its share; participating takes both.
+const pfNon = (E) => Math.max(Math.min(E, PF.mult * PF.inv), PF.own * E);
+const pfPart = (E) => { const p = Math.min(E, PF.mult * PF.inv); return p + PF.own * Math.max(0, E - p); };
+const pfCap = (E) => PF.cap > 0 ? Math.max(Math.min(pfPart(E), PF.cap * PF.inv), PF.own * E) : pfPart(E);
+// Two non-participating classes (Seed and A) and common. Each class converts if that pays it more, given what the other does.
+function pfStack(E, senior) {
+  const cl = [{ k: "A", inv: PF.aInv, own: PF.aOwn }, { k: "Seed", inv: PF.sInv, own: PF.sOwn }];
+  const run = (conv) => {
+    let left = E; const pay = {};
+    const takers = cl.filter((c, i) => !conv[i]);
+    if (senior) takers.forEach((c) => { pay[c.k] = Math.min(left, c.inv); left -= pay[c.k]; });
+    else { const tot = SIM.sum(takers.map((c) => c.inv)), paid = Math.min(left, tot); takers.forEach((c) => (pay[c.k] = tot ? paid * c.inv / tot : 0)); left -= paid; }
+    const sh = 1 - SIM.sum(takers.map((c) => c.own));
+    cl.forEach((c, i) => { if (conv[i]) pay[c.k] = left * c.own / sh; });
+    pay.Common = left * (1 - PF.aOwn - PF.sOwn) / sh;
+    return pay;
+  };
+  const combos = [[0, 0], [1, 0], [0, 1], [1, 1]];
+  for (const cv of combos) { const p = run(cv); if (cl.every((c, i) => { const alt = cv.slice(); alt[i] = 1 - alt[i]; return p[c.k] >= run(alt)[c.k] - 1; })) return { pay: p, conv: cv }; }
+  return { pay: run([1, 1]), conv: [1, 1] };
+}
+function prefView() {
+  if (!PFTABS.some(([k]) => k === PFTAB)) PFTAB = "part";
+  setTimeout(() => {
+    const root = document.getElementById("pf"); if (!root) return;
+    root.addEventListener("input", (e) => { const k = e.target.dataset.x; if (!k) return; const u = e.target.dataset.u; let v = parseFloat(e.target.value); if (isNaN(v)) return; PF[k] = u === "M" ? v * 1e6 : u === "%" ? v / 100 : v; store.set("vcl-pref1", PF); paintPF(); });
+    root.addEventListener("click", (e) => { const b = e.target.closest("[data-pf]"); if (b) { PFTAB = b.dataset.pf; store.set("vcl-pftab", PFTAB); route(); } if (e.target.id === "pfreset") { Object.assign(PF, PF_DEFAULT); store.set("vcl-pref1", PF); route(); } });
+    paintPF();
+  });
+  const fld = (k, u, l) => `<label class="f">${l}${u === "M" ? " ($M)" : u === "%" ? " (%)" : u === "$" ? " ($)" : ""}<input type="number" step="any" data-x="${k}" data-u="${u}" value="${u === "M" ? PF[k] / 1e6 : u === "%" ? +(PF[k] * 100).toFixed(2) : PF[k]}"></label>`;
+  const seg = `<div class="seg" role="tablist" aria-label="Topic">${PFTABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === PFTAB}" class="${k === PFTAB ? "on" : ""}" data-pf="${k}">${l}</button>`).join("")}</div>`;
+  let ctl = "", sub = "";
+  if (PFTAB === "part") { sub = "An investor buys preferred stock. Compare what it takes in a sale if the stock is non-participating, participating, or participating up to a cap."; ctl = `<fieldset><legend>The investment</legend>${fld("inv", "M", "Invested")}${fld("own", "%", "Owns, as converted")}${fld("mult", "n", "Preference ×")}${fld("cap", "n", "Participation cap × (0 for none)")}</fieldset><fieldset><legend>The sale</legend>${fld("exit", "M", "Sale price")}</fieldset>`; }
+  if (PFTAB === "stack") { sub = "Two rounds of preferred, both 1x non-participating. Compare a senior Series A, paid first, with the two series paid side by side (pari passu)."; ctl = `<fieldset><legend>Seed preferred</legend>${fld("sInv", "M", "Invested")}${fld("sOwn", "%", "Owns")}</fieldset><fieldset><legend>Series A preferred</legend>${fld("aInv", "M", "Invested")}${fld("aOwn", "%", "Owns")}</fieldset><fieldset><legend>The sale</legend>${fld("sale", "M", "Sale price")}</fieldset>`; }
+  if (PFTAB === "anti") { sub = "The next round is priced below the Series A. Compare a full ratchet with broad-based weighted average: how many extra shares the Series A gets, and who pays for them."; ctl = `<fieldset><legend>The Series A</legend>${fld("aPrice", "$", "Price per share")}${fld("aShares", "n", "Shares bought")}${fld("fd", "n", "Shares outstanding before the new round (fully diluted)")}</fieldset><fieldset><legend>The down round</legend>${fld("dPrice", "$", "New price per share")}${fld("dInv", "M", "Raised")}</fieldset>`; }
+  return `${tabs("pref")}<div id="pf">${seg}<p class="sub" style="margin-top:14px">${sub}</p>
+  <div class="tool"><form class="ctl" onsubmit="return false">${ctl}<p><button type="button" class="ghost" id="pfreset">Start over</button></p></form><div class="res" id="pfout"></div></div></div>`;
+}
+function paintPF() {
+  const el = document.getElementById("pfout"); if (!el) return;
+  const tr = (cells, b) => `<tr>${cells.map((c, i) => i ? `<td class="n"${b ? ' style="font-weight:700"' : ""}>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`;
+  if (PFTAB === "part") {
+    const E = PF.exit, a = pfNon(E), b = pfPart(E), c = pfCap(E), capOn = PF.cap > 0;
+    const exits = [0.5, 1, 2.5, 5, 10, 25].map((m) => m * PF.inv * PF.mult).concat(E).filter((v, i, s) => s.indexOf(v) === i).sort((x, y) => x - y);
+    let h = `<p class="quiet" style="margin:0">At a ${money(E)} sale, participation costs the common</p><div class="big">${money(b - a)}</div>
+    <div class="kpis"><div><b>${money(a)}</b><span>Non-participating</span></div><div><b>${money(b)}</b><span>Participating</span></div>${capOn ? `<div><b>${money(c)}</b><span>Participating, capped at ${PF.cap}×</span></div>` : ""}</div>
+    <p>Non-participating takes the greater of ${money(PF.mult * PF.inv)} (its preference) or ${pct(PF.own, 0)} of the sale. Participating takes ${money(Math.min(E, PF.mult * PF.inv))} and then ${pct(PF.own, 0)} of the ${money(Math.max(0, E - PF.mult * PF.inv))} left.${capOn ? ` The cap stops participation once the investor has ${money(PF.cap * PF.inv)}; above that, it converts when ${pct(PF.own, 0)} pays more.` : ""}</p>
+    <h3>What the investor takes</h3><div class="fig"><svg id="pfsvg" role="img" aria-label="Investor proceeds by sale price"></svg></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Non-participating</span><span><i style="background:var(--red)"></i>Participating</span>${capOn ? `<span><i style="background:var(--olive,#354214)"></i>Capped at ${PF.cap}×</span>` : ""}</div>
+    <div class="scroll"><table><thead><tr><th>Sale</th><th class="n">Non-participating</th><th class="n">Participating</th>${capOn ? `<th class="n">Capped</th>` : ""}<th class="n">Common loses to participation</th></tr></thead><tbody>
+    ${exits.map((x) => tr([money(x), money(pfNon(x)), money(pfPart(x))].concat(capOn ? [money(pfCap(x))] : [], [money(pfPart(x) - pfNon(x))]), x === E)).join("")}</tbody></table></div>
+    <p class="quiet">One preferred class against common; no debt or fees. Bold is the sale price above.</p>`;
+    el.innerHTML = h;
+    const svg = document.getElementById("pfsvg"), draw = () => {
+      const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+      const m = { l: 56, r: 10, t: 10, b: 28 }, iw = W - m.l - m.r, ih = H - m.t - m.b, top = Math.max(E * 1.5, PF.inv * PF.mult * 8, PF.cap > 0 && PF.own > 0 ? PF.cap * PF.inv / PF.own * 1.6 : 0), N = 160;
+      const xs = Array.from({ length: N + 1 }, (_, i) => top * i / N), ymax = Math.max(...xs.map(pfPart)) || 1;
+      const X = (v) => m.l + v / top * iw, Y = (v) => m.t + ih * (1 - v / ymax);
+      const line = (f, col, w, d) => `<polyline fill="none" stroke="${col}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ""} points="${xs.map((x) => `${X(x)},${Y(f(x))}`).join(" ")}"/>`;
+      const yt = [0, 0.5, 1].map((v) => `<text x="${m.l - 6}" y="${Y(v * ymax) + 4}" text-anchor="end">${money(v * ymax)}</text>`).join("");
+      const xt = [0.25, 0.5, 0.75, 1].filter((v, i) => W > 520 || i % 2).map((v) => `<text x="${m.l + v * iw}" y="${H - 8}" text-anchor="${v === 1 ? "end" : "middle"}">${money(top * v)}</text>`).join("");
+      svg.innerHTML = line(pfNon, "var(--blue)", 3) + line(pfPart, "var(--red)", 3) + (capOn ? line(pfCap, "#354214", 3, "8 6") : "") + yt + xt + `<line x1="${X(E)}" x2="${X(E)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--ink)" stroke-width="2"/><text x="${Math.min(X(E) + 6, W - 70)}" y="${m.t + 14}" class="halo">This sale</text>`;
+    };
+    if (window._pfro) window._pfro.disconnect(); window._pfro = new ResizeObserver(draw); window._pfro.observe(svg);
+  }
+  if (PFTAB === "stack") {
+    const E = PF.sale, s = pfStack(E, true), p = pfStack(E, false), stack = PF.aInv + PF.sInv;
+    const cv = (r) => ["A", "Seed"].filter((k, i) => r.conv[i]).map((k) => k === "A" ? "the Series A" : "the Seed").join(" and ");
+    el.innerHTML = `<p class="quiet" style="margin:0">The pref stack</p><div class="big">${money(stack)}</div>
+    <p>${E < stack ? `In a ${money(E)} sale, below the stack, the common gets nothing either way. The only question is how the preferred split it.` : `In a ${money(E)} sale, the stack is covered, so ranking stops mattering.`}</p>
+    <div class="scroll"><table><thead><tr><th></th><th class="n">Series A senior</th><th class="n">Pari passu</th></tr></thead><tbody>
+    ${tr(["Series A (" + money(PF.aInv) + ")", money(s.pay.A), money(p.pay.A)])}${tr(["Seed (" + money(PF.sInv) + ")", money(s.pay.Seed), money(p.pay.Seed)])}${tr(["Common", money(s.pay.Common), money(p.pay.Common)])}</tbody></table></div>
+    ${cv(s) || cv(p) ? `<p class="quiet">At this price ${cv(p) || cv(s)} ${(cv(p) || cv(s)).includes(" and ") ? "convert" : "converts"} to common, because its share is worth more than its preference.</p>` : ""}
+    <p>Senior: the Series A takes its ${money(PF.aInv)} first, and the Seed gets what is left. Pari passu: they share pro rata to what each put in. Early rounds are usually pari passu; later investors often ask to be senior.</p>`;
+  }
+  if (PFTAB === "anti") {
+    const A = PF.fd, B = PF.dInv / PF.aPrice, C = PF.dInv / PF.dPrice, wa = PF.aPrice * (A + B) / (A + C);
+    const inv = PF.aPrice * PF.aShares, fr = inv / PF.dPrice - PF.aShares, wx = inv / wa - PF.aShares, tot = A + C;
+    el.innerHTML = `<p class="quiet" style="margin:0">Extra shares to the Series A, full ratchet v. weighted average</p><div class="big" style="font-size:clamp(30px,3.6vw,52px)">${Math.round(fr).toLocaleString()} v. ${Math.round(wx).toLocaleString()}</div>
+    <div class="kpis"><div><b>${money(PF.dPrice)}</b><span>Full ratchet: new conversion price</span></div><div><b>${money(wa)}</b><span>Weighted average: new conversion price</span></div></div>
+    <p class="pmath">CP2 = CP1 × (A + B) ÷ (A + C) = ${money(PF.aPrice)} × (${Math.round(A).toLocaleString()} + ${Math.round(B).toLocaleString()}) ÷ (${Math.round(A).toLocaleString()} + ${Math.round(C).toLocaleString()}) = <b>${money(wa)}</b></p>
+    <p>A is the shares outstanding before the round, B is what the new money would buy at the old price, and C is what it actually buys. A full ratchet resets the price to ${money(PF.dPrice)} no matter how small the round. Weighted average moves it only as far as the new money matters.</p>
+    <div class="scroll"><table><thead><tr><th></th><th class="n">Full ratchet</th><th class="n">Weighted average</th></tr></thead><tbody>
+    ${tr(["Series A converts into", Math.round(PF.aShares + fr).toLocaleString(), Math.round(PF.aShares + wx).toLocaleString()])}
+    ${tr(["Extra shares", Math.round(fr).toLocaleString(), Math.round(wx).toLocaleString()])}
+    ${tr(["Everyone else’s stake shrinks by", pct(fr / (tot + fr), 1), pct(wx / (tot + wx), 1)])}</tbody></table></div>
+    <p class="quiet">The extra shares come out of the common and any preferred without the protection. Broad-based counts options and the pool in A; narrow-based doesn’t, which helps the investor.</p>`;
+  }
 }
 
 /* ---------- Story timeline ---------- */
@@ -1296,7 +1406,7 @@ function glossaryView() {
 }
 
 const ALIAS = { readings: "library", documents: "library", exercises: "case" };
-const SECTION = { values: "schedule", "values-results": "schedule", dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", tax: "tools", fund: "tools" };
+const SECTION = { values: "schedule", "values-results": "schedule", dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", pref: "tools", tax: "tools", fund: "tools" };
 function route() {
   let h = (location.hash || (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) ? "#teacher" : "#home")).slice(1); h = ALIAS[h] || h;
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);

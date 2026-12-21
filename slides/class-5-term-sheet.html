@@ -194,7 +194,7 @@ const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([bi
 const CL = (term, quote, pts) => `<div class="cl"><div class="clq"><span class="clk">${term}</span><blockquote>“${quote}”</blockquote></div><div class="cln">${pts.map(([k, v, hot], i) => `<div${hot ? ' class="hot"' : ""} data-step="${i + 1}"><b>${k}</b>${v}</div>`).join("")}</div></div>`;
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">The NVCA term sheet, term by term, and what to negotiate.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
-  { cls: "learn", items: ["Preferred v. common, and preferred’s four economic features","The NVCA term sheet and the two terms that bind","Pre-money v. post-money: where the pool and SAFEs go","The liquidation preference, the pref stack, seniority and participation","Dividends, anti-dilution, conversion, pay-to-play and redemption","Price v. terms: what to negotiate"] },
+  { cls: "learn", items: ["Preferred v. common, and preferred’s four economic features","The NVCA term sheet and the two terms that bind","Pre-money v. post-money: where the pool and SAFEs go","The liquidation preference, the pref stack, senior v. pari passu, participating v. non-participating","Dividends, anti-dilution, conversion, pay-to-play and redemption","Price v. terms: what to negotiate"] },
 
 
   { k: "Preferred v. common", h: "Investors buy preferred. Founders hold common.",

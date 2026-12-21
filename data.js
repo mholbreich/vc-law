@@ -89,7 +89,7 @@ window.WEEKS = [
     guest: "Venture financing partner",
     prep: "NVCA Model Term Sheet; the one-page sample Series A term sheet; Scott Kupor, Secrets of Sand Hill Road, chapters 9 and 11.",
     readings: ["nvca-ts", "ts-one-page", "kupor-9", "kupor-11"],
-    scenarios: [{ label: "Three Series A term sheets", tool: "termsheets", s: "a" }, { label: "The Series A pool shuffle", tool: "dilution", d: "Series A" }],
+    scenarios: [{ label: "Three Series A term sheets", tool: "termsheets", s: "a" }, { label: "The Series A pool shuffle", tool: "dilution", d: "Series A" }, { label: "Participating v. non-participating", tool: "pref", pf: "part" }, { label: "Senior v. pari passu", tool: "pref", pf: "stack" }, { label: "Full ratchet v. weighted average", tool: "pref", pf: "anti" }],
     tools: ["termsheets", "dilution", "waterfall"], caseCh: "seriesA", exercises: ["ex-term-sheets"] },
   { n: 6, date: "Feb 18", stage: "priced", title: "Priced Equity II: The Term Sheet, Governance and Rights",
     focus: "Who controls the company after the Series A, and where it is written down: board composition, protective provisions, charter versus stockholder agreement, drag-along, information rights, pro rata, ROFR and co-sale, registration rights; what a director owes, and who company counsel represents.",
@@ -244,9 +244,9 @@ window.CASE = {
 
 /* Series A term sheets for the comparator. Illustrative case facts. */
 window.TERM_SHEETS = [
-  { id: "a", name: "Investor 1: Kestrel Capital", pre: 880e6, inv: 120e6, pool: 0.12, pref: 1, participating: false, cap: 0, antidilution: "Broad-based weighted average", board: "2 common, 2 Series A, 1 independent", protective: "NVCA standard list", other: "Pro rata for Major Investors; no redemption" },
-  { id: "b", name: "Investor 2: highest headline price", pre: 1.2e9, inv: 150e6, pool: 0.15, pref: 1.5, participating: true, cap: 3, antidilution: "Full ratchet for 18 months, then broad-based", board: "2 common, 2 Series A, 1 independent chosen by Series A", protective: "Expanded list including budget approval and hiring of officers", other: "Redemption at holder’s option after 5 years; super pro rata" },
-  { id: "c", name: "Investor 3: insider-friendly", pre: 750e6, inv: 100e6, pool: 0.10, pref: 1, participating: false, cap: 0, antidilution: "Broad-based weighted average", board: "3 common, 1 Series A, 1 independent", protective: "NVCA standard list", other: "Founder secondary of $25M allowed at closing" }
+  { id: "a", name: "Investor 1: Kestrel Capital", pre: 880e6, inv: 120e6, pool: 0.12, pref: 1, participating: false, cap: 0, rank: "Pari passu with the Seed", antidilution: "Broad-based weighted average", board: "2 common, 2 Series A, 1 independent", protective: "NVCA standard list", other: "Pro rata for Major Investors; no redemption" },
+  { id: "b", name: "Investor 2: highest headline price", pre: 1.2e9, inv: 150e6, pool: 0.15, pref: 1.5, participating: true, cap: 3, rank: "Senior to the Seed", antidilution: "Full ratchet for 18 months, then broad-based", board: "2 common, 2 Series A, 1 independent chosen by Series A", protective: "Expanded list including budget approval and hiring of officers", other: "Redemption at holder’s option after 5 years; super pro rata" },
+  { id: "c", name: "Investor 3: insider-friendly", pre: 750e6, inv: 100e6, pool: 0.10, pref: 1, participating: false, cap: 0, rank: "Pari passu with the Seed", antidilution: "Broad-based weighted average", board: "3 common, 1 Series A, 1 independent", protective: "NVCA standard list", other: "Founder secondary of $25M allowed at closing" }
 ];
 
 window.EXERCISES = [
