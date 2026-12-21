@@ -118,9 +118,8 @@ window.PLANS = {
       [10, "The case: “The bill”", ["Recap the chapter"]],
       [15, "Notes versus SAFEs", ["Interest, maturity, conversion", "Why notes came back"]],
       [15, "Venture debt", ["Warrants and covenants", "The lender’s economics", "Waterfall: $600M sale, $250M debt"]],
-      [10, "Down rounds and the board", ["Insider bridges", "Fiduciary questions when cash is low"]],
-      [10, "The recap: clearing the preference stack", ["Why: the stack is above any realistic sale, so common and the team get nothing", "How: preferred converts to common on a vote of the Requisite Holders; pay-to-play; reverse split", "New money comes in as a new senior series; a new pool for the team", "Process: charter amendment (DGCL § 242), class votes, rights offering to all holders, special committee"]],
-      [15, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: the covenant trip; the 2x bridge; note v. SAFE"]],
+      [15, "Down rounds and the board", ["Insider bridges", "Clearing the pref stack: convert the preferred to common; pay-to-play", "Fiduciary questions when cash is low"]],
+      [20, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: the covenant trip; the 2x bridge; note v. SAFE"]],
       [10, "Break", []],
       [55, "Guest: Elliott Portnoy", ["Elliott Portnoy, founding global CEO of Dentons", "Building the largest law firm", "Where the business of law is going"]],
       [5, "Close and next week", ["Next week: M&A", "Read chapter 10", "Dinner at 7:30"]]
@@ -179,4 +178,5 @@ window.SLIDES = {
   3: [["The SAFE", "slides/class-3-safe.html"]],
   4: [["Employee equity", "slides/class-4-employee-equity.html"]],
   5: [["The term sheet", "slides/class-5-term-sheet.html"]],
+  10: [["Debt and distress", "slides/class-10-debt-distress.html"]],
 };

@@ -120,7 +120,7 @@ window.WEEKS = [
     scenarios: [{ label: "QSBS on a $25M gain", tool: "tax", x: "qsbs" }],
     tools: ["tax"], caseCh: "departure", exercises: ["ex-departure"] },
   { n: 10, date: "Mar 25", stage: "exit", title: "Debt, Convertible Notes, and Distressed Financing", guestName: "Elliott Portnoy (Dentons), 6 to 7 pm, Room 206",
-    focus: "Convertible notes versus SAFEs; venture debt, warrants, covenants and lender economics; insider bridge, down rounds and low-cash board decisions; recapitalizations: how to clear the preference stack (converting preferred to common, pay-to-play, a reverse split, a new senior series) and how to do it (charter amendment, class votes, a rights offering open to all holders, and fiduciary duties when insiders lead).",
+    focus: "Convertible notes versus SAFEs; venture debt, warrants, covenants and lender economics; insider bridge, down rounds and low-cash board decisions and fiduciary considerations; recapitalizations: converting preferred to common to clear the preference stack, and pay-to-play.",
     prep: "Convertible note and venture debt term sheets; distressed bridge scenario.",
     readings: ["form-note-ts", "form-note", "form-vd-ts", "form-warrant", "res-yc-safe", "res-nvca"],
     scenarios: [{ label: "A $600M sale with $250M of venture debt", tool: "waterfall", c: { wf: { exit: 600e6, debt: 250e6, seniority: "stacked" } } }],
