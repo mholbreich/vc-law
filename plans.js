@@ -31,7 +31,7 @@ window.PLANS = {
       [55, "Guest: Erick Rabin", ["Erick Rabin, GCVC and Bilt", "What founders get wrong at formation", "The vesting fight he sees most", "Open to the room after ~25 minutes"]],
       [5, "Close and next week", ["Next week: SAFEs", "Read chapter 2 and the YC SAFE guide", "Dinner with Erick, 7:30"]]
     ] },
-  3: { note: "Focus on the post-money valuation-cap SAFE. Students read it before class and you go through it live. The message all class: the SAFE is simple, so take the standard form and don’t negotiate it.",
+  3: { note: "Niko Woischnik speaks from 6:00 to 6:55. Dinner is at 7:30. Focus on the post-money valuation-cap SAFE. Students read it before class and you go through it live. The message all class: the SAFE is simple, so take the standard form and don’t negotiate it.",
     rows: [
       [5, "Open", ["Who has signed or seen a SAFE?", "Angels on MFN SAFEs; Marcus lowballs"]],
       [10, "Where the SAFE came from, and today’s forms", ["Convertible notes before 2013", "YC’s SAFE, 2013 (pre-money)", "Post-money SAFE, 2018", "Today: cap, discount, MFN; pro rata side letter", "Data: 91% post-money; 73% cap only"]],
@@ -41,8 +41,8 @@ window.PLANS = {
       [10, "Who can buy: accredited investors", ["Rule 501(a): $200K / $300K income, $1M net worth", "Series 7, 65, 82; entities with $5M", "506(b); Form D in 15 days", "The friend who isn’t accredited"]],
       [25, "Practice inbox", ["Inbox on the screen; go in order", "Draft a few minutes, compare with the model, score it", "Stop at 5:50; the rest is homework", "Spares: two SAFEs, two caps; the friend who isn’t accredited; the side letter that ate the round"]],
       [10, "Break", []],
-      [55, "Guest: seed investor or early-stage lawyer", ["Seed investor or early-stage lawyer", "Fallback: mock pitch, students as angels"]],
-      [5, "Close and next week", ["Next week: employee equity", "Read chapter 3 and Kupor 103–106"]]
+      [55, "Guest: Niko Woischnik (Allocator One)", ["Angel investing: how he picks seed deals", "Allocator One: backing new fund managers, where LPs and GPs meet", "Tech Open Air and the Berlin ecosystem"]],
+      [5, "Close and next week", ["Next week: employee equity", "Read chapter 3 and Kupor 103–106", "Dinner at 7:30"]]
     ] },
   4: { rows: [
       [5, "Open", ["What would you want to know before taking options?"]],

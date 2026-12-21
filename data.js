@@ -70,7 +70,7 @@ window.WEEKS = [
     readings: ["kupor-6", "res-cooley", "irc-83", "regs-83-2", "irc-1202"],
     scenarios: [{ label: "The founder split and option pool", tool: "dilution", d: "Incorporation" }, { label: "Should the founders file 83(b) elections?", tool: "tax", x: "83b" }],
     tools: ["captable", "tax"], caseCh: "formation" },
-  { n: 3, date: "Jan 28", stage: "found", title: "Seed Financing: SAFEs and Early Capital",
+  { n: 3, date: "Jan 28", stage: "found", title: "Seed Financing: SAFEs and Early Capital", guestName: "Niko Woischnik (Allocator One), 6 to 7 pm, Room 206",
     focus: "The SAFE: where it came from, what it is, and why the standard post-money valuation-cap form is the default. Reading the form line by line, conversion and dilution, why you take the form as written, and who can buy: accredited investors.",
     guest: "Seed investor or emerging-company lawyer",
     prep: "Paul Graham, How to Raise Money; YC SAFE forms and user guide; sample cap table.",
@@ -272,7 +272,7 @@ window.GUESTS = [
   { name: "Jamie Anderson", title: "Chief legal officer, Midi Health", when: "Class 12 · Thursday, Apr 8 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/jamie-anderson.jpg", with: "Megan Baier", org: "Midi Health", li: "https://www.linkedin.com/in/jamie-anderson-6018b930/", bio: "Chief legal officer of Midi Health. A healthcare lawyer for more than 20 years, she was previously chief legal officer of Virta Health, spent nearly a decade at DaVita, rising to associate general counsel, and began her career at Akin Gump. She studied at George Washington University and American University’s Washington College of Law." },
   { name: "Elliott Portnoy", title: "Founding global CEO, Dentons", when: "Class 10 · Thursday, Mar 25 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/elliott-portnoy.jpg", org: "", li: "https://www.linkedin.com/in/elliottportnoy/", bio: "Founding global CEO of Dentons, which he built into the world’s largest law firm by headcount, leading it from its 2013 formation until 2024. Before that he chaired Sonnenschein and led SNR Denton." },
   { name: "Michelle Longmire", org: "Medable", li: "https://www.linkedin.com/in/michellelongmire/", photo: "https://milkeninstitute.org/sites/default/files/2024-01/Michelle%20Longmire%20OG%20Headshot.png", bio: "Co-founder and CEO of Medable, which builds technology for clinical trials that patients can join from home. A Stanford-trained physician-scientist, she has raised about $500 million in venture capital." },
-  { name: "Niko Woischnik", org: "Allocator One", photo: "guests/niko-woischnik.jpg", li: "", bio: "Founder of Tech Open Air (TOA), the Berlin technology festival, and now at Allocator One, which backs emerging venture fund managers. A well-known angel investor, he works where LPs and GPs meet." },
+  { name: "Niko Woischnik", title: "Allocator One; founder, Tech Open Air", when: "Class 3 · Thursday, Jan 28 · 6 to 7 pm, Room 206 · dinner 7:30 pm", org: "Allocator One", photo: "guests/niko-woischnik.jpg", li: "", bio: "Founder of Tech Open Air (TOA), the Berlin technology festival, and now at Allocator One, which backs emerging venture fund managers. A well-known angel investor, he works where LPs and GPs meet." },
   { name: "A VC coach", org: "", maybe: true, li: "", bio: "An executive coach to founders and venture investors. Likely Jerry Colonna, co-founder and CEO of Reboot and author of Reboot, or Alexis d’Amecourt, CEO of Mochary Method. To be confirmed." }
 ];
 
