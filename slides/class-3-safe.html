@@ -202,6 +202,18 @@ const SLIDES = [
     disc: ["p2", ["Why does an investor want a low cap?", "Who decides the right cap?"]],
     src: src("qs") },
 
+  { k: "Dilution", h: "Dilution: a smaller slice of a bigger pie.",
+    lede: "New shares for new money. Everyone else owns a smaller percentage.",
+    chart: DUO([["100%", "founders today"], ["80%", "after $20M at a $100M cap"], ["64%", "after a Series A selling 20%", true]], "Each round takes its percentage from everyone who came before."),
+    disc: ["p1", ["Is dilution bad?", "Why do founders accept it every round?"]],
+    src: src("qs") },
+
+  { k: "Impact of dilution", h: "Dilution is fine if the pie grows.",
+    lede: "What matters is the value of your slice, not its size.",
+    chart: P([["Ownership", "Goes down every round"], ["Value", "Goes up if the price per share rises"], ["Control", "Votes and board seats shrink"], ["The bad kind", "A low cap, a down round, too much raised", 4, true]]),
+    disc: ["p2", ["When does dilution hurt?", "How much should a founder own at the IPO?"]],
+    src: src("qs") },
+
   { k: "Dilution", h: "New SAFEs come out of the founders.",
     lede: "With post-money SAFEs, earlier SAFE holders keep their %.",
     chart: P([["Each new SAFE", "Comes out of the founders and the pool"], ["Earlier SAFEs", "Keep their %"], ["The next round", "Dilutes everyone", 3, true]]),
