@@ -77,6 +77,7 @@ table.cap td{padding:9px 10px;border-top:1px solid var(--line);color:var(--carbo
 table.cap td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
 table.cap tr.r td:first-child{color:var(--red);font-weight:600}
 table.cap tr.b td:first-child{color:var(--blue);font-weight:600}
+table.cap.pp td:nth-child(3),table.cap.pp td:nth-child(4){color:var(--red);font-weight:600}
 table.cap tr.sub td{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;color:var(--ink);border-top:2px solid var(--ink)}
 .cl{display:flex;flex-direction:column;justify-content:center;gap:26px;flex:1;width:100%;padding:0 6px}
 .clq{background:var(--paper);border-left:6px solid var(--blue);border-radius:6px;padding:18px 24px}
@@ -116,6 +117,11 @@ table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}ta
 table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
+.learn .foot{margin-top:auto}
+.learn h2{font-size:72px;margin-bottom:30px}
+.learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+.learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
 .title .lede{color:var(--sig);font-size:34px;max-width:30ch}
@@ -188,6 +194,8 @@ const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([bi
 const CL = (term, quote, pts) => `<div class="cl"><div class="clq"><span class="clk">${term}</span><blockquote>“${quote}”</blockquote></div><div class="cln">${pts.map(([k, v, hot], i) => `<div${hot ? ' class="hot"' : ""} data-step="${i + 1}"><b>${k}</b>${v}</div>`).join("")}</div></div>`;
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">The NVCA term sheet, term by term, and what to negotiate.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
+  { cls: "learn", items: ["Preferred v. common, and preferred’s four economic features","The NVCA term sheet and the two terms that bind","Pre-money v. post-money: where the pool and SAFEs go","The liquidation preference, the pref stack, seniority and participation","Dividends, anti-dilution, conversion, pay-to-play and redemption","Price v. terms: what to negotiate"] },
+
 
   { k: "Preferred v. common", h: "Investors buy preferred. Founders hold common.",
     lede: "Same company, different stock. Preferred pays more per share because it gets more.",
@@ -279,6 +287,12 @@ const SLIDES = [
     disc: ["p4", ["Who pays for participation?", "At what exit does a cap stop mattering?"]],
     src: src("nvca", "coi") },
 
+  { k: "Participating v. non-participating", h: "Participating preferred is paid back, then paid again.",
+    lede: "An investor puts in $20M for 20%, with a 1x preference.",
+    chart: `<div class="capw"><table class="cap pp"><thead><tr><th style="text-align:left">Sale</th><th>Non-participating</th><th>Participating</th><th>Common loses</th></tr></thead><tbody><tr><td>$50M</td><td>$20M</td><td>$26M</td><td>$6M</td></tr><tr data-step="1"><td>$100M</td><td>$20M</td><td>$36M</td><td>$16M</td></tr><tr data-step="2"><td>$500M</td><td>$100M</td><td>$116M</td><td>$16M</td></tr></tbody></table><p class="callout" data-step="3">Non-participating takes the greater of $20M or 20%. Participating takes $20M, then 20% of what is left. A cap (say 3x, $60M) ends the double dip in a big sale.</p></div>`,
+    disc: ["p2", ["Why does the gap stop growing?", "Why would a founder ever agree to participation?"]],
+    src: src("coi") },
+
   { k: "Deemed liquidation", h: "A sale counts as a liquidation.",
     lede: "The preference is paid in a merger, not just a wind-down.",
     chart: CL("Liquidation Preference", "A deemed liquidation event will trigger payment of the liquidation preferences unless … the Requisite Holders … elect otherwise", [["What counts", "Merger, sale of assets, exclusive license"], ["Who can waive", "The Requisite Holders"], ["Earnouts and escrow", "Don’t reduce the preference", true]]),
@@ -338,6 +352,7 @@ const deck = document.getElementById("deck");
 /* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 5 · The Term Sheet · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
   `<section class="slide"><p class="kick"><span>Class 5 · The Term Sheet · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
    <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");

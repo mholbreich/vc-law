@@ -94,6 +94,11 @@ table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}ta
 table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
+.learn .foot{margin-top:auto}
+.learn h2{font-size:72px;margin-bottom:30px}
+.learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+.learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
 .title .lede{color:var(--sig);font-size:34px;max-width:30ch}
@@ -165,6 +170,8 @@ const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<
 const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 3</span></p><h1>The SAFE</h1><p class="lede">How startups raise their first money.</p><p class="meta">Thursday, January 28, 2027 · Seed Financing: SAFEs and Early Capital</p>` },
+  { cls: "learn", items: ["A priced round v. a SAFE","Pre-money + new money = post-money","The valuation cap and what the investor owns","Dilution, and why it’s fine if the pie grows","Pro rata and rolling closes","Who can buy, and how you can sell"] },
+
 
   { k: "Two ways to raise", h: "Price it now, or price it later.",
     lede: "Early money comes one of two ways.",
@@ -279,6 +286,7 @@ const deck = document.getElementById("deck");
 /* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 3 · The SAFE · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
   `<section class="slide"><p class="kick"><span>Class 3 · The SAFE · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
    <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");

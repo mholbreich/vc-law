@@ -82,6 +82,11 @@ table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}ta
 table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
+.learn .foot{margin-top:auto}
+.learn h2{font-size:72px;margin-bottom:30px}
+.learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+.learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
 .title .lede{color:var(--sig);font-size:34px;max-width:30ch}
@@ -159,6 +164,8 @@ function duel(rows) {
 }
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 1</span></p><h1>How venture works</h1><p class="lede">Values, incentives, the ecosystem, and four laws of venture.</p><p class="meta">Thursday, January 14, 2027 · Venture Capital as an Asset Class</p>` },
+  { cls: "learn", items: ["The power law: a few deals return the fund","Access: brand and community bring the deals","Incentives: founders, funds and LPs want different things","Venture prizes independent thinking, and still herds","The VC lawyer’s job: read it","How this course works"] },
+
 
   { k: "Values", h: "Start with what you value.",
     lede: "Groups of four. Pick five values, then cut to three.",
@@ -365,6 +372,7 @@ const deck = document.getElementById("deck");
 /* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
 const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 1 · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
   `<section class="slide"><p class="kick"><span>Class 1 · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
    <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
    <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
