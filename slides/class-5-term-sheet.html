@@ -240,6 +240,12 @@ const SLIDES = [
     disc: ["p4", ["Why does the stack matter more each round?", "Who watches the stack most closely?"]],
     src: src("nvca", "vd") },
 
+  { k: "Debt", h: "Debt sits above the whole stack.",
+    lede: "Creditors are paid before any stock. So investors want the debt gone at closing.",
+    chart: P([["Debt first", "Lenders are paid before any preferred"], ["Convert it", "Notes convert into the new round at closing"], ["The result", "The new preferred sits at the top"], ["The exception", "Ordinary-course bank debt stays", 4, true]]),
+    disc: ["p2", ["Why does the new investor insist the notes convert?", "Which debt can stay, and why?"]],
+    src: src("nvca", "vd") },
+
   { k: "Senior or pari passu", h: "Senior or pari passu: who stands first in line.",
     lede: "A $40M sale. The stack is $50M: seed $10M, Series A $40M.",
     chart: VS(["Pari passu", "b", ["All preferred shares pro rata", "A gets $32M, seed $8M", "Common in early rounds"]], ["Senior", "r", ["Last money in, first out", "A gets $40M, seed $0", "Asked for in late or hard rounds"]]),
