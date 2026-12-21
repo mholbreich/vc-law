@@ -56,13 +56,13 @@ window.PLANS = {
       [55, "Guest: executive compensation or employment lawyer", ["Executive comp or employment lawyer", "Fallback: negotiate an extended exercise period"]],
       [5, "Close and next week", ["Next week: the Series A", "Read the NVCA Model Term Sheet, the one-page sample and Kupor chapters 9 and 11"]]
     ] },
-  5: { note: "Ron Zori speaks from 6:00 to 7:00. Dinner is at 7:30. Teach slides 2 to 18 before the break; the inbox is homework if time runs short.",
+  5: { note: "Ron Zori speaks from 6:00 to 7:00. Dinner is at 7:30. Teach slides 2 to 20 before the break; the inbox is homework if time runs short.",
     rows: [
       [5, "Open", ["Three term sheets: which would you sign, before any math?"]],
       [5, "The case: “Three term sheets”", ["Recap the chapter"]],
-      [25, "Slides 2 to 7: the offering and the price", ["Binding terms: exclusivity", "SAFEs inside or outside the round", "The pool and the convertibles in the pre-money", "Tool: the Series A pool shuffle"]],
-      [30, "Slides 8 to 18: the preferred’s economics", ["Preference, participation, deemed liquidation", "Dividends, anti-dilution, conversion, pay-to-play, redemption, fees", "Term sheets tool: three offers at $600M, $2B, $6B", "Hold v. trade"]],
-      [20, "Practice inbox", ["Bernard: $1.2B pre", "Diane: the comparison table", "Charlie: the down round", "Stop at 5:55; the rest is homework"]],
+      [30, "Slides 2 to 9: preferred stock, the offering and the price", ["Preferred v. common; preferred’s four economic features", "Binding terms: exclusivity", "SAFEs inside or outside the round", "The pool and the convertibles in the pre-money", "Tool: the Series A pool shuffle"]],
+      [30, "Slides 10 to 20: the preferred’s economics", ["Preference, participation, deemed liquidation", "Dividends, anti-dilution, conversion, pay-to-play, redemption, fees", "Term sheets tool: three offers at $600M, $2B, $6B", "Hold v. trade"]],
+      [15, "Practice inbox", ["Bernard: $1.2B pre", "Diane: the comparison table", "Charlie: the down round", "Stop at 5:50; the rest is homework"]],
       [10, "Break", []],
       [50, "Guest: Ron Zori (Lerer Hippeau)", ["How a term sheet really gets negotiated", "The term founders regret most", "Fallback: hypotheticals, then a mock negotiation of Investor 2’s sheet"]],
       [5, "Close and next week", ["Next week: governance and rights", "Read Kupor chapter 10 and the governance half of the term sheet"]]

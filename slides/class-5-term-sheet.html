@@ -180,6 +180,18 @@ const CL = (term, quote, pts) => `<div class="cl"><div class="clq"><span class="
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 5</span></p><h1>The Term Sheet: Economics</h1><p class="lede">The NVCA term sheet, term by term, and what to negotiate.</p><p class="meta">Thursday, February 11, 2027 · Priced Equity I</p>` },
 
+  { k: "Preferred v. common", h: "Investors buy preferred. Founders hold common.",
+    lede: "Same company, different stock. Preferred pays more per share because it gets more.",
+    chart: VS(["Common", "b", ["Founders and employees", "Paid last", "Cheap: a low 409A price"]], ["Preferred", "r", ["Investors in a priced round", "Paid first, with protections", "The round price"]]),
+    disc: ["p2", ["Why won’t investors buy common?", "Why is common worth less per share?"]],
+    src: src("coi", "vd") },
+
+  { k: "Preferred’s economic features", h: "Preferred gets four economic features.",
+    lede: "Each one is a term to negotiate. We’ll take them one at a time.",
+    chart: P([["Liquidation preference", "Money back first in a sale"], ["Conversion", "Switch to common when that pays more"], ["Anti-dilution", "A better price if the next round is cheaper"], ["Dividends", "Usually only if declared", 4]]),
+    disc: ["p3", ["Which feature matters most in a bad exit?", "Which one matters in a great exit?"]],
+    src: src("coi", "vd") },
+
   { k: "The form", h: "The NVCA term sheet is two pages.",
     lede: "Most terms are set by reference to the NVCA charter and agreements.",
     chart: CL("Preferred Rights", "customary dividend, antidilution, voting … rights, in each case, consistent with the NVCA model documents", [["Short on purpose", "The detail lives in the charter"], ["Bracketed choices", "Each bracket is a negotiation"], ["Fight now", "After signing, it’s “what we agreed”", true]]),
