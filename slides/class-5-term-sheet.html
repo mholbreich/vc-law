@@ -70,6 +70,14 @@ h2{font-size:56px}
 .flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
 .flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
 .eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
+.capw{display:flex;flex-direction:column;justify-content:center;gap:22px;flex:1;width:100%}
+table.cap{width:100%;border-collapse:collapse;font-size:25px}
+table.cap th{font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 10px 8px}
+table.cap td{padding:9px 10px;border-top:1px solid var(--line);color:var(--carbon)}
+table.cap td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+table.cap tr.r td:first-child{color:var(--red);font-weight:600}
+table.cap tr.b td:first-child{color:var(--blue);font-weight:600}
+table.cap tr.sub td{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;color:var(--ink);border-top:2px solid var(--ink)}
 .cl{display:flex;flex-direction:column;justify-content:center;gap:26px;flex:1;width:100%;padding:0 6px}
 .clq{background:var(--paper);border-left:6px solid var(--blue);border-radius:6px;padding:18px 24px}
 .clk{display:block;font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -222,6 +230,12 @@ const SLIDES = [
     chart: DUO([["$80M", "pre-money"], ["$20M", "new money"], ["20%", "the investor owns", true]], "$20M ÷ $100M post-money. The fund needs its percentage."),
     disc: ["p4", ["Which number do founders brag about?", "Which number does the fund care about?"]],
     src: src("nvca", "vd") },
+
+  { k: "What goes in", h: "What goes in the pre-money, and what the round adds.",
+    lede: "$80M pre-money, $20M new money, $100M post-money.",
+    chart: `<div class="capw"><table class="cap"><thead><tr><th></th><th>Shares</th><th>After the round</th></tr></thead><tbody><tr class=""><td>Founders’ common</td><td>5,500,000</td><td>55%</td></tr><tr class=""><td>Options already granted</td><td>500,000</td><td>5%</td></tr><tr class="r"><td>New option pool (unallocated)</td><td>1,000,000</td><td>10%</td></tr><tr class="r"><td>SAFEs converting</td><td>1,000,000</td><td>10%</td></tr><tr class="sub"><td>Pre-money, fully diluted</td><td>8,000,000</td><td>80%</td></tr><tr class="b" data-step="1"><td>Series A (new money)</td><td>2,000,000</td><td>20%</td></tr><tr class="sub" data-step="1"><td>Post-money</td><td>10,000,000</td><td>100%</td></tr></tbody></table><p class="callout" data-step="2">Price = $80M pre-money ÷ 8,000,000 pre-money shares = $10.00. The Series A buys 2,000,000 shares for $20M.</p></div>`,
+    disc: ["p3", ["Why are the pool and SAFEs in the pre-money?", "Who would want them in the post-money?"]],
+    src: src("nvca") },
 
   { k: "The pool", h: "The pool sits in the pre-money.",
     lede: "So the existing holders pay for it, not the investor.",
