@@ -234,6 +234,18 @@ const SLIDES = [
     disc: ["p3", ["Why should investors go first?", "Why does the seed care about seniority?"]],
     src: src("nvca") },
 
+  { k: "The pref stack", h: "The pref stack: every round’s preference, added up.",
+    lede: "Each round adds its preference to the pile the common must clear first.",
+    chart: DUO([["$10M", "seed preference"], ["$40M", "Series A preference"], ["$50M", "the pref stack", true]], "In a sale for less than $50M, the common gets nothing."),
+    disc: ["p4", ["Why does the stack matter more each round?", "Who watches the stack most closely?"]],
+    src: src("nvca", "vd") },
+
+  { k: "Senior or pari passu", h: "Senior or pari passu: who stands first in line.",
+    lede: "A $40M sale. The stack is $50M: seed $10M, Series A $40M.",
+    chart: VS(["Pari passu", "b", ["All preferred shares pro rata", "A gets $32M, seed $8M", "Common in early rounds"]], ["Senior", "r", ["Last money in, first out", "A gets $40M, seed $0", "Asked for in late or hard rounds"]]),
+    disc: ["p1", ["Why would the new investor ask for seniority?", "What should the seed investors say?"]],
+    src: src("nvca", "vd") },
+
   { k: "Participation", h: "Don’t let investors get paid twice.",
     lede: "Participating preferred takes its money back, then shares in the rest.",
     chart: VS(["Non-participating", "b", ["The NVCA default", "Money back or convert", "Market"]], ["Participating", "r", ["Charter alternative", "Money back, then a share", "If you must, cap it"]]),
