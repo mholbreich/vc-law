@@ -132,6 +132,10 @@ window.HYPOS = {
       a: "Selling within one year of exercise (or two years of grant) is a disqualifying disposition. The ISO treatment is lost, and the spread at exercise is ordinary income. Mention AMT at exercise. Company-side: withholding and reporting." }
   ],
   10: [
+    { t: "Wipe the stack",
+      f: "The company has $1B of preferences and might sell for $300M. Two insider funds will put in $50M, but only if all existing preferred converts to common and the new money comes in as a senior Series C.",
+      q: "How do you clear the old preferences, and how do you protect the deal?",
+      a: "Use the charter: the preferred converts to common on a vote of the Requisite Holders, so no single holder can block it; add pay-to-play for holders who don’t invest. Amend the charter (DGCL § 242) with the class votes it requires, and a reverse split if needed. Insiders on both sides mean entire fairness (Carsanaro v. Bloodhound): offer the round to every holder through a rights offering, use a special committee, and get a market check. Refresh the pool so the team stays." },
     { t: "The covenant trip",
       f: "Cash falls below the $150M minimum in the $250M venture loan. The lender calls and says it will waive the default for more warrants.",
       q: "What does company counsel do first?",

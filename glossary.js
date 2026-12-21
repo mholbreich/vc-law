@@ -1,5 +1,6 @@
 /* Plain-English glossary. Terms are underlined on first use on each page. */
 window.GLOSSARY = {
+  "recapitalization": "Restructuring a company’s capital, usually in distress. Existing preferred converts to common, which wipes out its preferences, and new money comes in as a new senior series. Often called a recap.",
   "SAFE": "Simple Agreement for Future Equity. An investor pays now and gets shares later, usually when the company raises a priced round. It isn't debt and has no interest or maturity date.",
   "post-money SAFE": "A SAFE whose cap fixes the investor's percentage of the company just before the next round, counting all SAFEs. The founders bear the dilution from every SAFE.",
   "pre-money SAFE": "An older SAFE form whose cap is measured before any SAFEs convert, so SAFE holders dilute each other as well as the founders.",
