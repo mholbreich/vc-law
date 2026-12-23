@@ -72,7 +72,7 @@ window.PLANS = {
       [5, "The case: “Who decides”", ["Recap the chapter"]],
       [20, "Slides 2 to 11: the board, the stockholders, and managing the board", ["Board v. stockholders: who decides what", "Why it’s murky: the same people wear both hats", "A director’s duty runs to the company, not the fund", "Board rights on paper v. boards in reality", "Your stories: a board that worked, one that didn’t"]],
       [15, "Slides 12 to 18: board composition", ["Three kinds of seats; 2-2-1", "The then-serving CEO v. a named founder", "Fire the CEO: what happens to the board", "Who picks the independent", "Founders lose the board over time"]],
-      [25, "Slides 19 to 28: protective provisions", ["A stockholder veto, on top of the board", "Read the NVCA list aloud, 1 to 9, one click each", "Operating vetoes: strike or set floors", "Who approves what", "No series-by-series votes; a new senior series isn’t adverse treatment"]],
+      [25, "Slides 19 to 28: protective provisions", ["The point: protect the preferred’s economic rights", "A stockholder veto, on top of the board", "Read the NVCA list aloud, 1 to 9, one click each", "Operating vetoes: strike or set floors", "Who approves what", "No series-by-series votes; a new senior series isn’t adverse treatment"]],
       [5, "Other investor rights", ["Drag-along, information, pro rata, ROFR and co-sale: point to the reading", "No slides yet"]],
       [10, "Practice inbox", ["Inbox on the screen; go in order", "Stop at 5:55; the rest is homework"]],
       [10, "Break", []],
