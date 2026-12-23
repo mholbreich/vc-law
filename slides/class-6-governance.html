@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Governance · Class 6 · Venture Capital Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Same brand as the course site. Every colored surface uses one brand pair (background / ink):
+   Brand sheet pairs (accent with its darker shade): red #EA342A / wax #450A10 · lime #D3F565 / olive #354214 · grey #A9B0B2 / carbon #303A3E · blue #467DFF / navy #19285C
+   wax #450A10 / red #EA342A · sig navy #19285C / blue #467DFF · olive #354214 / lime #D3F565.
+   Charts: blue = focus, red = the one highlight, copy grey #A9B0B2 = everything else. */
+:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#303A3E;--line:#A9B0B2;--card:#fff;
+  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#A9B0B2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1600px;height:900px;background:var(--paper);border-radius:22px;padding:44px 64px 30px;display:none;flex-direction:column;transform-origin:center}
+.slide.on{display:flex}
+.kick{display:flex;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:56px}
+.lede{font-size:27px;line-height:1.35;color:var(--carbon);margin:12px 0 0;max-width:60ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:40px;margin-top:26px;min-height:0}
+.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:26px 32px 22px;display:flex;flex-direction:column;min-height:0}
+.chart a,.callout a{color:var(--sig);text-decoration-color:var(--blue);text-underline-offset:3px}
+.ct{font-size:23px;font-weight:700;margin:0 0 4px}.cs{font-size:18px;color:var(--mute);margin:0 0 12px}
+.disc{border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.disc .lab{font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:inherit}
+.disc ol{margin:0;padding-left:1.15em;font-size:29px;font-weight:500;line-height:1.28;display:flex;flex-direction:column;gap:24px}
+.disc .note{margin:auto 0 0;font-size:21px;line-height:1.38}
+.disc a{color:inherit}
+.p1{background:var(--wax);color:var(--red)}
+.p2{background:var(--olive);color:var(--lime)}
+.p3{background:var(--sig);color:var(--blue)}
+.p4{background:var(--carbon);color:var(--copy)}
+.src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
+.src a{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.pg{font-size:15px;color:var(--mute);white-space:nowrap}
+/* Paired share bars: share of the group v. share of the result */
+.prs{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}
+.pr .pl{font-size:21px;font-weight:700;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:5px 0}
+.pb>span{font-size:18px;color:var(--mute);text-align:right}
+.bar{display:flex;height:40px;gap:2px}
+.bar i{display:flex;align-items:center;font-style:normal;font-size:19px;font-weight:700;padding:0 12px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
+.bar i.f{background:var(--blue);color:var(--sig)}.bar i.h{background:var(--red);color:var(--wax)}.bar i.r{background:var(--rest);color:var(--carbon);justify-content:flex-end}
+.bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
+.bar .ol{align-self:center;font-size:19px;font-weight:700;margin-left:10px;white-space:nowrap}
+/* Columns */
+.cols{flex:1 1 0;display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--carbon);padding-top:30px;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.col .v{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
+.col .stk{display:flex;flex-direction:column;gap:2px;min-height:4px}
+.col .stk b{display:block;border-radius:4px 4px 0 0;background:var(--blue)}
+.col .stk b+b{border-radius:0}
+.col .stk b.r{background:var(--rest)}.col .stk b.h{background:var(--red)}
+.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:18px;color:var(--mute);line-height:1.25}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:17px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
+.stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
+.callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+.flow{display:flex;gap:0;align-items:stretch;margin:6px 0 4px}
+.flow>div{flex:1;background:var(--paper);border-radius:12px;padding:16px 16px;font-size:19px;line-height:1.3;color:var(--carbon)}
+.flow>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:6px;color:var(--ink)}
+.flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
+.flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
+.eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
+.capw{display:flex;flex-direction:column;justify-content:center;gap:22px;flex:1;width:100%}
+table.cap{width:100%;border-collapse:collapse;font-size:25px}
+table.cap th{font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 10px 8px}
+table.cap td{padding:9px 10px;border-top:1px solid var(--line);color:var(--carbon)}
+table.cap td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+table.cap tr.r td:first-child{color:var(--red);font-weight:600}
+table.cap tr.b td:first-child{color:var(--blue);font-weight:600}
+table.cap.pp td:nth-child(3),table.cap.pp td:nth-child(4){color:var(--red);font-weight:600}
+table.cap tr.sub td{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;color:var(--ink);border-top:2px solid var(--ink)}
+.cl{display:flex;flex-direction:column;justify-content:center;gap:26px;flex:1;width:100%;padding:0 6px}
+.clq{background:var(--paper);border-left:6px solid var(--blue);border-radius:6px;padding:18px 24px}
+.clk{display:block;font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.clq blockquote{margin:8px 0 0;font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1.28;color:var(--ink)}
+.cln{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cln>div{font-size:24px;line-height:1.3;color:var(--carbon)}
+.cln>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:var(--ink);margin-bottom:4px}
+.cln>.hot b{color:var(--red)}
+.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
+.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
+.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
+.pts>div.hot b{color:var(--red)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
+.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
+.vs>div .pill{margin-bottom:16px}
+.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
+.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
+.duo>div.r b{color:var(--red)}
+.duo.n3{gap:28px}.duo.n3>div b{font-size:78px}.duo.n4{gap:30px}.duo.n4>div b{font-size:72px}
+[data-step]{transition:opacity .35s}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
+.cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
+.cards>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:6px;color:var(--ink)}
+.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--wax)}
+/* Clause walk-through slides: narrow questions, wide clause table */
+.body.wide{grid-template-columns:minmax(0,.62fr) minmax(0,2.1fr);gap:28px}
+.wide .disc{padding:26px 24px}.wide .disc ol{font-size:25px}
+table.pv{width:100%;border-collapse:collapse}
+table.pv th{font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 20px 8px 0}
+table.pv td{padding:15px 20px 15px 0;border-top:1px solid var(--line);vertical-align:top;font-size:23px;line-height:1.3;color:var(--carbon)}
+table.pv td:first-child{font-weight:700;color:var(--red);width:34px}
+table.pv td:nth-child(2){font-family:"Newsreader",Georgia,serif;font-size:26px;line-height:1.25;color:var(--ink);width:54%}
+table.pv.k td:nth-child(4){width:150px;padding-right:0}
+/* Text tables: first column is the row label, the rest are left-aligned words */
+table.txt{width:100%;border-collapse:collapse;font-size:25px;line-height:1.25}
+table.txt th{font:700 14px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 12px 8px 0}
+table.txt td{padding:12px 12px 12px 0;border-top:1px solid var(--line);color:var(--carbon);vertical-align:top}
+table.txt td:first-child{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;line-height:1.1;color:var(--ink)}
+table.txt tr.hot td:first-child,table.txt td.hot{color:var(--red);font-weight:600}
+/* Two labeled columns of cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pill{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.pill.b{background:var(--blue);color:var(--sig)}.pill.r{background:var(--red);color:var(--wax)}
+.vc{background:var(--paper);border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.vc.r{border-left-color:var(--red)}
+.vc b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
+.vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
+table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
+.hide,.disc .note.hide{opacity:0;pointer-events:none}
+/* Title slide: blue / ink */
+.learn .foot{margin-top:auto}
+.learn h2{font-size:72px;margin-bottom:30px}
+.learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+.learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
+.title{background:var(--blue);color:var(--sig);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
+.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
+.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
+.title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
+/* Tooltip, controls, gate */
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
+#nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
+#nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--wax);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
+#gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
+@media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
+  .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+</style>
+</head>
+<body>
+<div id="tbar">Teacher view. Students can open these slides after class on Thursday, February 18.</div>
+<div id="gate"><div><h1>These slides open after class</h1><p>The Class 6 slides appear here after class on Thursday, February 18, 2027.</p><p><a href="../#week-6">Back to Class 6</a></p></div></div>
+<div id="deck"></div>
+<div id="tip" role="tooltip"></div>
+<div id="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+<script>
+/* ---------- Data. Quoted language is from the source cited on its slide. ---------- */
+const S = {
+  nvca: ["NVCA Model Term Sheet (Dec. 2026)", "https://nvca.org/document/nvca-model-term-sheet-december-2026-2/"],
+  coi: ["NVCA Model Certificate of Incorporation (Fall 2026)", "https://nvca.org/document/certificate-of-incorporation-fall-2026/"],
+  va: ["NVCA Model Voting Agreement (June 2026)", "https://nvca.org/wp-content/uploads/2026/06/Voting-Agreement-Updated-June-2026.docx"],
+  d141: ["8 Del. C. §§ 141–142", "https://delcode.delaware.gov/title8/c001/sc04/index.html"],
+  d220: ["8 Del. C. § 220(d)", "https://delcode.delaware.gov/title8/c001/sc07/index.html"],
+  d242: ["8 Del. C. § 242", "https://delcode.delaware.gov/title8/c001/sc08/index.html"],
+  d251: ["§ 251", "https://delcode.delaware.gov/title8/c001/sc09/index.html"],
+  d271: ["§ 271", "https://delcode.delaware.gov/title8/c001/sc10/index.html"],
+  em: ["Ewens and Malenko, Board Dynamics over the Startup Life Cycle, J. Fin. (2026)", "https://www.nber.org/papers/w27769"],
+  ts1: ["Kestrel Series A term sheet (class sample)", "../readings/series-a-term-sheet.html"],
+  k10: ["Kupor, Secrets of Sand Hill Road, ch. 10", "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/"]
+};
+const TRADOS = ["<i>In re Trados Inc. S’holder Litig.</i>, 73 A.3d 17 (Del. Ch. 2013)"];
+const DICKEY = ["<i>Hartford Accident &amp; Indem. Co. v. W.S. Dickey Clay Mfg. Co.</i>, 24 A.2d 315 (Del. 1942)"];
+const PRACTICE = ["common practice, not a rule"];
+
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
+const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
+const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
+const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
+const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
+const CL = (term, quote, pts) => `<div class="cl"><div class="clq"><span class="clk">${term}</span><blockquote>“${quote}”</blockquote></div><div class="cln">${pts.map(([k, v, hot], i) => `<div${hot ? ' class="hot"' : ""} data-step="${i + 1}"><b>${k}</b>${v}</div>`).join("")}</div></div>`;
+/* Text table. rows: [cells, step, hot]; an optional callout appears last. */
+const T = (head, rows, note, noteStep) => `<div class="capw"><table class="txt"><thead><tr>${head.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(([c, step, hot]) => `<tr${hot ? ' class="hot"' : ""}${step ? ` data-step="${step}"` : ""}>${c.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>${note ? `<p class="callout" data-step="${noteStep}">${note}</p>` : ""}</div>`;
+
+/* Clause walk-through: one provision per click. rows: [number, quoted language, plain meaning, in Kestrel's sheet?] */
+const PP = (rows, third) => `<div class="capw"><table class="pv${third ? " k" : ""}"><thead><tr><th></th><th>The charter says</th><th>In plain English</th>${third ? `<th>${third}</th>` : ""}</tr></thead><tbody>${rows.map(([n, q, m, k], i) => `<tr${i ? ` data-step="${i}"` : ""}><td>${n}</td><td>“${q}”</td><td>${m}</td>${third ? `<td>${k}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
+
+const SLIDES = [
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 6</span></p><h1>The Term Sheet: Governance</h1><p class="lede">Who decides, and who can say no.</p><p class="meta">Thursday, February 18, 2027 · Priced Equity II</p>` },
+  { cls: "learn", items: ["The board v. the stockholders: who decides what", "Why the line is murky in venture: the same people wear both hats", "Managing the board: rights on paper v. boards in reality", "Board composition: common, preferred and independent seats", "The CEO seat: the then-serving CEO v. a named founder", "Protective provisions: the preferred’s veto, and why it votes as one class"] },
+
+  /* 1. Board v. stockholders */
+  { k: "Board v. stockholders", h: "The stockholders own it. The board runs it.",
+    lede: "Two bodies, two jobs. Always ask which one is deciding.",
+    chart: VS(["The board", "b", ["Directors, one vote each", "Hires and fires the CEO", "Owes fiduciary duties"]], ["The stockholders", "r", ["Holders, votes by share", "Elect the directors", "Vote on a short list of big events"]]),
+    disc: ["p2", ["Why not let the owners run the company?", "Who can fire Bernard?"]],
+    src: src("d141") },
+
+  { k: "The board’s power", h: "By default, the board decides.",
+    lede: "Delaware gives the power to the directors, not to the owners.",
+    chart: CL("8 Del. C. § 141(a)", "The business and affairs of every corporation … shall be managed by or under the direction of a board of directors", [["The board", "Budgets, financings, stock and option grants, the CEO"], ["The officers", "Everything day to day, as the board allows"], ["The stockholders", "Can’t order the board to act", true]]),
+    disc: ["p3", ["What does “under the direction of” let the board hand off?", "What can an unhappy majority owner do?"]],
+    src: src("d141") },
+
+  { k: "The stockholders’ vote", h: "Stockholders vote on a short list.",
+    lede: "The statute sends only a few decisions to the owners.",
+    chart: P([["Directors", "Elect them, and remove them"], ["The charter", "Amend it, which is how a Series A gets created"], ["The end", "A merger, a sale of substantially all the assets, or dissolution", 2, true]]),
+    disc: ["p1", ["Why these and not the budget?", "Why does a Series A need a stockholder vote?"]],
+    src: src("d141", "d242", "d251", "d271") },
+
+  { k: "Why it’s murky", h: "In venture, the same people are both.",
+    lede: "Mostly Human after the Series A.",
+    chart: T(["", "On the board", "As a stockholder"], [
+      [["Bernard", "Director, and the CEO", "Common"]],
+      [["Abigail", "Director, and the CTO", "Common"]],
+      [["Lena", "Director", "Her fund, Kestrel, holds Series A"], 1],
+      [["Tom", "Director", "His fund, Juniper, holds Seed"], 1],
+      [["Dana", "No seat", "Options, then common"], 2, true]], "Four of these five decide at the board, then vote again as owners. Dana relies on them.", 3),
+    disc: ["p4", ["When Lena says “we’re not comfortable,” who is speaking?", "Who looks out for Dana?"]],
+    src: src("ts1") },
+
+  { k: "Two hats", h: "Two hats, two sets of rules.",
+    lede: "Lena can vote no twice, for different reasons.",
+    chart: VS(["As a director", "b", ["Duty to the company and all its stockholders", "Not to the fund that chose her", "Conflicted? Say so, step out"]], ["As a stockholder", "r", ["Generally free to vote her fund’s interest", "Generally no duty to the others", "Unless the fund controls the company"]]),
+    disc: ["p2", ["A sale pays the preferred and leaves the common nothing. How does Lena vote in each hat?", "Which hat would you rather she wear?"]],
+    src: src(TRADOS) },
+
+  { k: "The documents blur it", h: "The deal documents blur the line further.",
+    lede: "A Series A moves power between the two bodies.",
+    chart: P([["Protective provisions", "Some board decisions now need a stockholder vote too"], ["Preferred Director approval", "On some matters, one director’s yes can be required"], ["The voting agreement", "Stockholders promise in advance whom to elect", 2, true]]),
+    disc: ["p3", ["If one director’s yes is required, is it still one vote each?", "Who has gained power here? Who has lost it?"]],
+    src: src("coi", "va") },
+
+  /* 2. Managing the board */
+  { k: "Managing the board: on paper", h: "On paper, the board is a set of rights.",
+    lede: "What the statute and the charter give each director.",
+    chart: P([["A vote", "A majority of those present, at a meeting with a quorum"], ["A veto on written consents", "Without a meeting, every director must sign"], ["The books", "Access for any purpose tied to the job"], ["The seat", "Without cause, only the class that elected you can remove you", 3, true]]),
+    disc: ["p1", ["One director won’t sign the consent. Now what?", "Can the CEO keep a difficult director in the dark?"]],
+    src: src("d141", "d220", "coi") },
+
+  { k: "Managing the board: in reality", h: "In reality, the vote is the last step.",
+    lede: "The same questions, on paper and in the room.",
+    chart: T(["", "On paper", "In reality"], [
+      [["The agenda", "The board’s", "The CEO writes it, with counsel"]],
+      [["The decision", "Majority vote", "Settled in calls before the meeting"], 1],
+      [["Dissent", "Vote no", "A call to the CEO; a split vote is an alarm"], 2],
+      [["Power", "One vote each", "The investor who can fund the next round"], 3, true]]),
+    disc: ["p4", ["Why do most board votes come out unanimous?", "What does a 3-2 vote tell you about the company?"]],
+    src: src(PRACTICE, "k10") },
+
+  { k: "Managing the board: the job", h: "Manage the board: no surprises.",
+    lede: "What a CEO does, and what company counsel does alongside.",
+    chart: P([["Before", "Call every director. Send the deck days early."], ["At the meeting", "Take minutes. Conflicted directors step out."], ["After", "Paper it: the consents, the grants, the minutes"], ["Bad news", "Early, and to everyone at once", 3, true]]),
+    disc: ["p2", ["What belongs in the minutes? What doesn’t?", "Bernard wants to tell Lena bad news but not Tom. Your advice?"]],
+    src: src(PRACTICE, "k10") },
+
+  /* 3. Composition */
+  { k: "Composition", h: "The term sheet fills three kinds of seats.",
+    lede: "Each blank is a number. Together they decide control.",
+    chart: CL("Board", "[__] elected by holders of preferred stock … [__] elected by holders of Common Stock … and [__] elected by holders of Common Stock and Preferred Stock voting together", [["Preferred seats", "Designated by the lead investor"], ["Common seats", "The CEO, and often a founder"], ["Everyone’s seats", "The independent", true]]),
+    disc: ["p3", ["Which blank would you fill in first?", "Who controls a vote of common and preferred together?"]],
+    src: src("nvca") },
+
+  { k: "2-2-1", h: "In a 2-2-1 board, nobody has control alone.",
+    lede: "Kestrel’s Series A: five seats, three votes to win.",
+    chart: DUO([["2", "common"], ["2", "investors"], ["1", "independent", true]], "While the fifth seat is empty, it’s 2-2. Either side can block. Neither can act."),
+    disc: ["p1", ["Who likes the empty seat?", "What would you give up to keep a founder majority?"]],
+    src: src("ts1") },
+
+  { k: "The CEO seat", h: "The CEO seat belongs to the job.",
+    lede: "Look at two words: “then-serving.”",
+    chart: CL("Board", "[__] elected by holders of Common Stock … one of which shall be the then-serving CEO", [["Then-serving", "Whoever is CEO at that moment"], ["Not a name", "Bernard has it only while he’s CEO"], ["Still a “common” seat", "But the board picks who fills it", true]]),
+    disc: ["p4", ["Is the CEO seat really a founder seat?", "Why would an investor insist on “then-serving”?"]],
+    src: src("nvca") },
+
+  { k: "Then-serving CEO v. named founder", h: "Then-serving CEO, or Bernard by name?",
+    lede: "The difference shows up on the day the CEO is fired.",
+    chart: VS(["Then-serving CEO", "b", ["Loses the job, loses the seat", "Holders must vote the old CEO off", "The new CEO takes the seat"]], ["Named founder", "r", ["Loses the job, keeps the seat", "The old CEO judges the new one", "Middle ground: only while still working there"]]),
+    disc: ["p2", ["You represent the company. Which is better for it?", "What would Bernard’s own lawyer ask for?"]],
+    src: src("va") },
+
+  { k: "The CEO is replaced", h: "Fire the CEO, and the board changes too.",
+    lede: "The NVCA “then-serving CEO” language, before and after.",
+    chart: T(["Seat", "Before", "After"], [
+      [["Common: CEO", "Bernard", "The new CEO, chosen by the board"], 0, true],
+      [["Common", "Abigail", "Abigail"]],
+      [["Investors", "Lena, Tom", "Lena, Tom"]],
+      [["Independent", "The fifth director", "The fifth director"]]],
+      "The founders go from two votes to one. Kestrel’s sheet says only “initially the CEO and the CTO.” So would Bernard have to leave?", 1),
+    disc: ["p3", ["Three votes fire the CEO. Whose three?", "How would you fix the word “initially”?"]],
+    src: src("ts1", "va") },
+
+  { k: "The independent", h: "The independent breaks the tie.",
+    lede: "So the real fight is over who picks that person.",
+    chart: CL("Board", "individuals [who are not employed by the Company][who are mutually acceptable to the other directors then-serving]", [["Mutual", "Each side can veto the other’s pick"], ["Investor’s pick", "That’s an investor board"], ["Best answer", "Agree on a name before closing", true]]),
+    disc: ["p1", ["Lena proposes a former Kestrel partner. Independent?", "Who will the independent want to please?"]],
+    src: src("nvca") },
+
+  { k: "Control over time", h: "Founders start with the board. They rarely keep it.",
+    lede: "Who holds most of the seats, U.S. venture-backed startups.",
+    chart: DUO([["48%", "entrepreneur-controlled after round 1"], ["20%", "VC-controlled after round 1"], ["62%", "VC-controlled by round 4", true]], "In between, control is often shared, and the independent holds the deciding vote. Startups financed 2002 to 2017."),
+    disc: ["p4", ["Each round adds an investor seat. What should a founder ask for in return?", "Is losing the board the same as losing the company?"]],
+    src: src("em") },
+
+  /* 4. Protective provisions */
+  { k: "Protective provisions", h: "Protective provisions are a stockholder veto.",
+    lede: "The board can say yes, and the preferred can still say no.",
+    chart: CL("Charter § 3.3", "the Corporation shall not … effect any of the following acts or transactions without … the written consent or affirmative vote of the Requisite Holders", [["Who votes", "The preferred, as stockholders"], ["Block, not force", "They can stop a sale. They can’t make one."], ["Skip it", "The act can be void", true]]),
+    disc: ["p2", ["Why put this in the charter?", "The board approved a sale 5-0. Are you done?"]],
+    src: src("coi") },
+
+  { k: "The provisions, 1 to 3", h: "The list: selling, rewriting, trading down.", wide: true,
+    lede: "Without the preferred’s vote, the company can’t:",
+    chart: PP([
+      ["1", "liquidate, dissolve or wind-up the business and affairs of the Corporation or effect any Deemed Liquidation Event", "Sell the company or shut it down", "Yes"],
+      ["2", "amend, alter or repeal any provision of this Certificate of Incorporation or Bylaws … [in a manner that adversely affects the special rights, powers and preferences of the Preferred Stock …]", "Rewrite the deal. The bracket narrows it to changes that hurt the preferred.", "Only changes to Series A rights"],
+      ["3", "[effect any merger … pursuant to which the holders of the Corporation’s Preferred Stock … are issued securities … that have special rights … that are materially less favorable …]", "Swap the preferred for something worse in a merger", "No"]], "In Kestrel’s sheet?"),
+    disc: ["p1", ["Who wants the bracket in no. 2?", "Bernard has a buyer Lena dislikes. Now what?"]],
+    src: src("coi", "ts1") },
+
+  { k: "The provisions, 4 to 6", h: "The list: new stock and cash out the door.", wide: true,
+    lede: "Without the preferred’s vote, the company can’t:",
+    chart: PP([
+      ["4", "create any capital stock unless the same ranks junior to [or pari passu with] the Preferred Stock", "Put new money ahead of the preferred. The bracket decides whether equal is allowed.", "Yes: senior or equal"],
+      ["5", "increase [or decrease] the authorized number of shares of Common Stock, Preferred Stock, or any series thereof", "Make room to issue more shares", "Series A shares only"],
+      ["6", "purchase or redeem … or pay or declare any dividend or make any distribution on, any shares of capital stock", "Pay other holders first. Buying back a departing employee’s shares at cost is fine.", "Yes"]], "In Kestrel’s sheet?"),
+    disc: ["p2", ["Which of these can block the Series B?", "Why carve out buybacks at cost?"]],
+    src: src("coi", "ts1") },
+
+  { k: "The provisions, 7 to 9", h: "The list: subsidiaries, board seats, acquihires.", wide: true,
+    lede: "Without the preferred’s vote, the company can’t:",
+    chart: PP([
+      ["7", "create, or hold capital stock in, any subsidiary that is not wholly owned", "Move value into a side company", "No"],
+      ["8", "[increase or decrease the authorized number of directors constituting the Board of Directors …]", "Add seats and outvote the investors", "Yes"],
+      ["9", "[any license or transfer of the Corporation’s … intellectual property … in connection with which such third party … directly engages the services of any of the Corporation’s senior executives …]", "License the technology and hire the team, without “selling” the company. On the main list since November 2026.", "No"]], "In Kestrel’s sheet?"),
+    disc: ["p3", ["Why did NVCA just move no. 9 to the main list?", "Should Kestrel ask for it now?"]],
+    src: src("coi", "ts1") },
+
+  { k: "Operating vetoes", h: "Operating vetoes run the company.", wide: true,
+    lede: "No. 10 is a second list, all in brackets. Board approval, with a Preferred Director’s yes, can replace the vote.",
+    chart: PP([
+      ["a", "create, or issue, any debt security, create any lien … or incur other indebtedness for borrowed money", "Borrow, usually above a dollar floor"],
+      ["b", "create or adopt any equity (or equity-linked) compensation plan; [or … increase the number of shares …]", "Grow the option pool"],
+      ["e", "hire, terminate … or change the compensation of … the Chief Executive Officer", "Hire, fire or pay the top team"],
+      ["f", "approve the annual budget or any [material] amendment to the annual budget", "Set the spending plan"]]),
+    disc: ["p4", ["When does protection become control?", "Whose yes would you rather need: a director’s or a fund’s?"]],
+    src: src("coi") },
+
+  { k: "Operating vetoes, the rest", h: "The rest of the operating list.",
+    lede: "Company counsel: strike these, or set dollar floors.",
+    chart: `<div class="cards" style="align-content:center">${[["Loans", "To anyone, employees and directors included"], ["Guarantees", "Of someone else’s debt"], ["Special grants", "Off-schedule vesting for 1% holders"], ["Committees", "That leave out a Preferred Director"], ["Tokens", "Any crypto issuance"], ["Big contracts, long leases", "Above a dollar amount or three years"]].map(([a, b], i) => `<div${i > 1 ? ` data-step="${Math.floor(i / 2)}"` : ""}><b>${a}</b>${b}</div>`).join("")}</div>`,
+    disc: ["p1", ["Which of these would slow the company down most?", "Investor 2 wants budget and officer approval. Your answer?"]],
+    src: src("coi") },
+
+  { k: "Why both", h: "Why ask for a veto if you have a board seat?",
+    lede: "Back to the two hats.",
+    chart: P([["A seat can be outvoted", "Two investor votes out of five"], ["A seat comes with duties", "A director must put the company first"], ["A veto has neither problem", "A stockholder can generally vote its own interest", 2, true]]),
+    disc: ["p3", ["Which is worth more to Kestrel, the seat or the veto?", "Which one worries the founders more?"]],
+    src: src("coi", TRADOS) },
+
+  { k: "Who approves what", h: "Count the approvals before you close.",
+    lede: "One decision can need three separate yeses.",
+    chart: T(["", "Board", "All stockholders", "Preferred veto"], [
+      [["Hire a sales VP", "No", "No", "No"]],
+      [["The annual budget", "Yes", "No", "Only if bracketed in"], 1],
+      [["A new senior series", "Yes", "Yes", "Yes"], 2],
+      [["Sell the company", "Yes", "Yes", "Yes"], 3, true]], "Miss one and the deal can be defective. Build the checklist from the charter.", 4),
+    disc: ["p2", ["Tom is a director and a holder. How many times does he sign?", "Whose job is it to know this list?"]],
+    src: src("coi", "d141", "d242", "d251") },
+
+  { k: "No series-by-series votes", h: "The preferred votes together, not series by series.",
+    lede: "The general rule: one class, one vote. Don’t give each series its own veto.",
+    chart: VS(["One preferred vote", "b", ["The NVCA form: “voting together as a single class”", "One approval to get", "No small series can hold up a deal"]], ["Series by series", "r", ["Every round adds another veto", "By the Series C, three groups can say no", "Kestrel’s sheet asks for it: “a majority of the Series A.” Push back."]]) + `<p class="callout" data-step="2">A series sometimes gets its own vote on changes that treat it, and only it, adversely. But it’s settled Delaware law that layering a new senior series on top of the stack is not adverse treatment. To block senior stock, you need no. 4 on the list.</p>`,
+    disc: ["p3", ["Why would a small, early series want its own vote?", "When is a series vote fair? What if only one series is hurt?"]],
+    src: src("coi", "d242", DICKEY, "ts1") },
+
+  { k: "Negotiate", h: "Give the veto. Keep the company.",
+    lede: "Where company counsel should hold and where to trade.",
+    chart: P([["Hold", "A real independent, no series votes, no operating vetoes"], ["Trade", "The standard list, “then-serving CEO,” an observer seat"], ["Remember", "The next round starts from this one", 2, true]]),
+    disc: ["p1", ["Which would you give up first: a board seat or a veto?", "Who controls Mostly Human now? Write a name again."]],
+    src: src("nvca", "coi", "k10") },
+];
+/* ---------- Render ---------- */
+const deck = document.getElementById("deck");
+/* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
+const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
+deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 6 · Governance · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
+  `<section class="slide"><p class="kick"><span>Class 6 · Governance · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
+   <div class="body${s.wide ? " wide" : ""}">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
+   <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
+const els = [...deck.querySelectorAll(".slide")];
+const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
+let cur = 0, step = 0;
+function show() {
+  els.forEach((el, i) => el.classList.toggle("on", i === cur));
+  els[cur].querySelectorAll("[data-step]").forEach((x) => x.classList.toggle("hide", +x.dataset.step > step));
+  history.replaceState(null, "", "#" + (cur + 1) + (step ? "." + step : ""));
+  fit();
+}
+function go(d) {
+  if (d > 0) { if (step < steps(els[cur])) step++; else if (cur < els.length - 1) { cur++; step = 0; } }
+  else { if (step > 0) step--; else if (cur > 0) { cur--; step = steps(els[cur]); } }
+  show();
+}
+function fit() { const s = Math.min(innerWidth / 1640, innerHeight / 940); els.forEach((el) => (el.style.transform = `scale(${s})`)); }
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === "Home") { cur = 0; step = 0; show(); } else if (e.key === "End") { cur = els.length - 1; step = steps(els[cur]); show(); }
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+});
+deck.addEventListener("click", (e) => { if (e.target.closest("a")) return; go(e.clientX < innerWidth / 4 ? -1 : 1); });
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+const tip = document.getElementById("tip");
+deck.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); const s = t && t.dataset.tip; if (!s || t.classList.contains("hide")) { tip.style.display = "none"; return; } tip.textContent = s; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+deck.addEventListener("mouseleave", () => (tip.style.display = "none"));
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/); if (m) { cur = Math.min(+m[1] - 1, els.length - 1); step = Math.min(+(m[2] || 0), steps(els[cur])); }
+
+/* ---------- Release gate: teacher always; students after class ends. A light gate, like the rest of the site. ---------- */
+const RELEASE = new Date("2027-02-18T19:00:00-07:00");
+const TEACHER = "839bfa11a1c2e7421c2d477afc9d2c644ed72c8d377620802d6600a40b1350b5";
+let isT = false; try { isT = localStorage.getItem("vcl-teacher") === TEACHER; } catch (e) {}
+if (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname)) isT = true; // private Claude copy
+if (isT && new Date() < RELEASE) document.getElementById("tbar").style.display = "block";
+if (!isT && new Date() < RELEASE) { document.getElementById("gate").style.display = "flex"; deck.remove(); document.getElementById("nav").remove(); }
+else show();
+</script>
+<a id="backlink" href="../index.html#teacher" style="position:fixed;bottom:18px;left:18px;z-index:99;font:600 13px Hanken Grotesk,sans-serif;color:#A9B0B2;background:#303A3E;padding:6px 12px;border-radius:99px;text-decoration:none">← Teaching materials</a>
+</body>
+</html>

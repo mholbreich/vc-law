@@ -69,13 +69,14 @@ window.PLANS = {
     ] },
   6: { rows: [
       [5, "Open", ["Who controls the company after the Series A? Write a name."]],
-      [10, "The case: “Who decides”", ["Recap the chapter"]],
-      [20, "The board and the vetoes", ["2-2-1 and who picks the independent", "Protective provisions", "Charter or stockholder agreement"]],
-      [15, "Investor rights", ["Drag-along", "Information rights and Major Investors", "Pro rata · ROFR and co-sale · registration rights"]],
-      [10, "What a director owes", ["Duties run to the company, not the fund", "Company counsel represents the company"]],
-      [20, "Practice inbox", ["Inbox on the screen; go in order", "Stop at 5:50; the rest is homework"]],
+      [5, "The case: “Who decides”", ["Recap the chapter"]],
+      [20, "Slides 2 to 11: the board, the stockholders, and managing the board", ["Board v. stockholders: who decides what", "Why it’s murky: the same people wear both hats", "A director’s duty runs to the company, not the fund", "Board rights on paper v. boards in reality", "Your stories: a board that worked, one that didn’t"]],
+      [15, "Slides 12 to 18: board composition", ["Three kinds of seats; 2-2-1", "The then-serving CEO v. a named founder", "Fire the CEO: what happens to the board", "Who picks the independent", "Founders lose the board over time"]],
+      [25, "Slides 19 to 28: protective provisions", ["A stockholder veto, on top of the board", "Read the NVCA list aloud, 1 to 9, one click each", "Operating vetoes: strike or set floors", "Who approves what", "No series-by-series votes; a new senior series isn’t adverse treatment"]],
+      [5, "Other investor rights", ["Drag-along, information, pro rata, ROFR and co-sale: point to the reading", "No slides yet"]],
+      [10, "Practice inbox", ["Inbox on the screen; go in order", "Stop at 5:55; the rest is homework"]],
       [10, "Break", []],
-      [55, "Guest: venture financing partner or investor counsel", ["Which rights investors actually use", "Fallback: hypotheticals"]],
+      [50, "Guest: venture financing partner or investor counsel", ["Which rights investors actually use", "Fallback: hypotheticals"]],
       [5, "Close and next week", ["Next week: closing the Series A", "Skim the NVCA SPA and charter"]]
     ] },
   7: { note: "The class time may move to Friday, Feb 26. Check before the week starts.",
@@ -178,5 +179,6 @@ window.SLIDES = {
   3: [["The SAFE", "slides/class-3-safe.html"]],
   4: [["Employee equity", "slides/class-4-employee-equity.html"]],
   5: [["The term sheet", "slides/class-5-term-sheet.html"]],
+  6: [["Governance", "slides/class-6-governance.html"]],
   10: [["Debt and distress", "slides/class-10-debt-distress.html"]],
 };
