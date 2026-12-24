@@ -993,6 +993,9 @@ function inboxView(n) {
   const arrived = () => box.mail.filter((m) => S.all || (S.start && elapsed() >= m.at));
   const nextAt = () => { const up = box.mail.filter((m) => !S.all && S.start && elapsed() < m.at); return up.length ? Math.min(...up.map((m) => m.at)) : null; };
   const para = (t) => esc(t).split(/\n\n+/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
+  // Narrow screens show either the list or one email. Wide screens show both.
+  let listing = false, lastList = "";
+  const toMail = () => { const x = document.querySelector("#ibx .mail"); if (x && matchMedia("(max-width:900px)").matches) x.scrollIntoView({ block: "start" }); };
   function draw(paneToo = true) {
     const el = document.getElementById("ibx"); if (!el) { clearInterval(INBOX_TIMER); return; }
     const got = arrived(), na = nextAt();
@@ -1000,14 +1003,14 @@ function inboxView(n) {
     const clk = (m) => { if (!S.start) return ""; const d = new Date(S.start + m.at * 60000); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
     const prev = (m) => esc(m.body.replace(/^(Hi|Hey|Hello|Diane|Dear)[^\n]*\n+/i, "").replace(/\s+/g, " ").slice(0, 80)) + "…";
     S.read = S.read || {};
+    const m = got.find((x) => x.id === S.open);
+    if (m && !S.read[m.id]) { S.read[m.id] = 1; save2(); }
     const list = got.slice().reverse().map((m) => `<button type="button" class="ibm ${m.id === S.open ? "on" : ""} ${S.sent[m.id] ? "done" : ""} ${S.read[m.id] ? "" : "unread"}" data-open="${m.id}">${window.avatarSvg ? window.avatarSvg(m.from, 36) : ""}<span class="ibmt"><span class="ibmr"><b>${esc(m.from)}</b><small>${S.sent[m.id] ? "↩ " : ""}${clk(m)}</small></span><span class="ibms">${esc(m.subject)}</span><span class="ibmp">${prev(m)}</span></span></button>`).join("");
     const unread = got.filter((m) => !S.read[m.id]).length, nsent = Object.keys(S.sent).length;
     let status = "";
     if (!S.start && !S.all) status = `<p>Press Start when your instructor says go. Emails will arrive over the next ${Math.max(...box.mail.map((m) => m.at))} minutes or so.</p><p><button type="button" id="ibstart">Start</button></p>`;
     else if (na !== null) { const sec = Math.max(0, Math.round((na - elapsed()) * 60)); status = `<p class="quiet">Next email in ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</p>`; }
-    const m = got.find((x) => x.id === S.open);
-    if (m && !S.read[m.id]) { S.read[m.id] = 1; save2(); }
-    let pane = `<p class="quiet">${got.length ? "Pick an email on the left." : "No email yet."}</p>`;
+    let pane = `<p class="quiet">${got.length ? "Pick an email from the list." : "No email yet."}</p>`;
     if (m) {
       const r = S.sent[m.id];
       pane = `<h2 class="ibsubj">${esc(m.subject)}</h2><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.from)}</b><span>${esc(m.role)} · To: You · ${clk(m)}</span></div>${!r ? `<button type="button" class="ghost ibreply" onclick="document.getElementById('ibtext').focus()">↩ Reply</button>` : ""}</div><div class="ibbody">${para(m.body)}</div>`;
@@ -1017,10 +1020,14 @@ function inboxView(n) {
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
     }
-    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="mail"><div class="mtop"><span class="mapp">Hart &amp; Lowell Mail</span><span class="msearch">Search mail</span><span class="mme">${window.avatarSvg ? window.avatarSvg("You", 28) : "You"}</span></div><div class="inbox"><nav class="mfold"><span class="mnew">New message</span><span class="on">Inbox <i class="mun"></i></span><span>Sent <i class="msn"></i></span><span>Drafts</span><span>Archive</span></nav><div class="iblist"></div><div class="ibpane">${pane}</div></div></div>`;
+    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="mail"><div class="mtop"><span class="mapp">Hart &amp; Lowell Mail</span><span class="msearch">Search mail</span><span class="mme">${window.avatarSvg ? window.avatarSvg("You", 28) : "You"}</span></div><div class="inbox"><nav class="mfold"><span class="mnew">New message</span><span class="on">Inbox <i class="mun"></i></span><span>Sent <i class="msn"></i></span><span>Drafts</span><span>Archive</span></nav><div class="iblist"></div><div class="ibpane"><button type="button" class="ghost ibback" id="ibback"></button>${pane}</div></div></div>`;
     const mu = el.querySelector(".mun"), ms = el.querySelector(".msn"); if (mu) mu.textContent = unread || ""; if (ms) ms.textContent = nsent || "";
     el.querySelector(".ibstatus").innerHTML = status;
-    el.querySelector(".iblist").innerHTML = list || '<p class="quiet">Inbox empty.</p>';
+    el.querySelector(".mail").classList.toggle("listing", listing || !m);
+    el.querySelector(".ibback").textContent = "← Inbox" + (unread ? ` (${unread} new)` : "");
+    // The timer calls this every second. Replacing unchanged rows can swallow a tap.
+    const lb = el.querySelector(".iblist");
+    if (list !== lastList || !lb.innerHTML) { lb.innerHTML = list || '<p class="quiet">Inbox empty.</p>'; lastList = list; }
   }
   setTimeout(() => {
     const el = document.getElementById("ibx");
@@ -1028,14 +1035,15 @@ function inboxView(n) {
     el.addEventListener("change", (e) => { const i = e.target.dataset && e.target.dataset.sc; if (i === undefined) return; S.score = S.score || {}; const a = S.score[S.open] = S.score[S.open] || []; a[+i] = e.target.checked; save2(); const t = el.querySelector(".ibtally"); if (t) t.textContent = `${a.filter(Boolean).length} of ${el.querySelectorAll("[data-sc]").length} points`; });
     el.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.open) { S.open = t.dataset.open; save2(); draw(); }
+      if (t.dataset.open) { S.open = t.dataset.open; listing = false; save2(); draw(); toMail(); }
+      if (t.id === "ibback") { listing = true; draw(false); toMail(); }
       if (t.id === "ibstart") { S.start = Date.now(); const first = box.mail.find((x) => x.at === 0); if (first) S.open = first.id; save2(); draw(); }
       if (t.id === "ibsend") { const v = (document.getElementById("ibtext").value || "").trim(); if (!v) return; S.sent[S.open] = { text: v, at: Date.now() }; save2(); draw(); }
       if (t.id === "ibredo") { delete S.sent[S.open]; if (S.score) delete S.score[S.open]; save2(); draw(); }
     });
-    document.getElementById("iball").addEventListener("click", () => { S.all = true; save2(); draw(); });
-    document.getElementById("ibnext").addEventListener("click", () => { if (!S.start) S.start = Date.now(); const na = nextAt(); if (na === null) return; S.start -= Math.ceil((na - elapsed()) * 60000) + 50; const nm = box.mail.find((x) => x.at === na); if (nm) S.open = nm.id; save2(); draw(); });
-    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; save2(); draw(); });
+    document.getElementById("iball").addEventListener("click", () => { S.all = true; listing = true; save2(); draw(); toMail(); });
+    document.getElementById("ibnext").addEventListener("click", () => { if (!S.start) S.start = Date.now(); const na = nextAt(); if (na === null) return; S.start -= Math.ceil((na - elapsed()) * 60000) + 50; const nm = box.mail.find((x) => x.at === na); if (nm) S.open = nm.id; listing = false; save2(); draw(); toMail(); });
+    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; listing = false; save2(); draw(); });
     clearInterval(INBOX_TIMER);
     INBOX_TIMER = setInterval(() => { if (!document.getElementById("ibx")) { clearInterval(INBOX_TIMER); return; } if (S.start && !S.all && nextAt() !== null || S.start && !S.all) draw(false); }, 1000);
     draw();
