@@ -634,10 +634,10 @@ main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 .mail .inbox{display:grid;grid-template-columns:150px minmax(220px,320px) minmax(0,1fr);border:0;border-radius:0;margin:0;min-height:520px}
 .mfold{display:flex;flex-direction:column;gap:2px;padding:12px 8px;background:rgba(127,127,127,.07);border-right:1px solid var(--line);font-size:14px}.mfold span{padding:7px 10px;border-radius:6px;display:flex;justify-content:space-between}.mfold span.on{background:rgba(70,125,255,.16);font-weight:700}.mfold i{font-style:normal;font-weight:700;color:#467DFF}.mfold .mnew{background:#467DFF;color:#fff;font-weight:700;justify-content:center;margin-bottom:8px}
 .mail .iblist{border-right:1px solid var(--line);border-bottom:0;overflow:auto;max-height:640px}
-.mail .ibm{padding:10px 12px}.ibmr{display:flex;justify-content:space-between;gap:8px}.ibmr small{white-space:nowrap}.ibms{font-size:14px}.ibmp{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail .ibm{padding:10px 12px;flex:none}.mail .ibback{display:none;margin:0 0 12px;font-size:15px}.ibmr{display:flex;justify-content:space-between;gap:8px}.ibmr small{white-space:nowrap}.ibms{font-size:14px}.ibmp{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mail .ibm.unread{box-shadow:inset 3px 0 0 #467DFF}.mail .ibm.unread .ibms{font-weight:700;color:#467DFF}.mail .ibm.on{background:rgba(70,125,255,.12);box-shadow:inset 3px 0 0 #19285C}
-.ibsubj{font-size:22px;margin:0 0 14px;font-family:inherit;font-weight:700}.ibreply{margin-left:auto}
-@media (max-width:900px){.mail .inbox{grid-template-columns:minmax(0,1fr)}.mfold{display:none}.mail .iblist{border-right:0;border-bottom:1px solid var(--line);max-height:260px}.msearch{display:none}}
+.ibsubj{font-size:22px;margin:0 0 14px;font-family:inherit;font-weight:700}.ibreply{margin-left:auto;flex:none;white-space:nowrap}
+@media (max-width:900px){.mail .inbox{grid-template-columns:minmax(0,1fr)}.mfold{display:none}.mail .iblist{border-right:0;max-height:none}.msearch{display:none}.mail.listing .ibpane,.mail:not(.listing) .iblist{display:none}.mail .ibback{display:inline-flex;align-items:center}.mail .inbox{min-height:0;scroll-margin-top:12px}.mail .ibpane{padding:12px 16px 20px}}
 @media (max-width:520px){.gcards{grid-template-columns:1fr}}
 .gdcall{background:#303A3E;color:#EFEFEC;border-left:0;border-radius:var(--r);padding:16px 20px}
 .gdcall .btn{background:var(--hl);color:var(--olive);border-color:var(--hl)}
@@ -663,6 +663,6 @@ main:has(.thero) .kpis>div:nth-child(n) b{color:var(--tn)}
 <script src="plans.js?v=1222u" onerror="this.remove()"></script>
 <script src="teacher.js?v=1222u" onerror="this.remove()"></script>
 <script src="story.js?v=1222u"></script>
-<script src="app.js?v=1222u"></script>
+<script src="app.js?v=1224a"></script>
 </body>
 </html>
