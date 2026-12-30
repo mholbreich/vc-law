@@ -40,7 +40,7 @@ window.GLOSSARY = {
   "early exercise": "Buying option shares before they vest, so they become restricted stock and an 83(b) election can start the tax clocks sooner.",
   "QSBS": "Qualified small business stock under Section 1202. Gain on qualifying startup stock can be partly or fully excluded from federal tax if held long enough.",
   "secondary": "A sale of existing shares by a stockholder, rather than new shares sold by the company. The company gets no money.",
-  "tender offer": "An offer to buy shares from many holders at once on the same terms. Tender offer rules require it to stay open at least 20 business days.",
+  "tender offer": "An offer to buy shares from many holders at once on the same terms. Tender offer rules usually require it to stay open at least 20 business days. Since April 2026, some all-cash offers can close in 10.",
   "continuation fund": "A new vehicle, run by the same VC firm, that buys a stake from the firm's older fund so its investors can cash out.",
   "DPI": "Distributions to paid-in capital. How much cash a fund has actually returned, per dollar its investors put in.",
   "MOIC": "Multiple on invested capital. Total value divided by the money invested.",

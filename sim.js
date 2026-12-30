@@ -227,6 +227,57 @@
     return { early, now, atSale };
   }
 
-  const api = { pricedRound, secondary, ownership, waterfall, fund, qsbs, eightyThreeB, options, exercise, sum };
+  /* Who gets what in a sale. prefs: [{inv, sh, rank}] are 1x non-participating (rank 0 is paid first; equal ranks share).
+     common: shares; opts: [{sh, strike}]. Each preferred takes the greater of its preference or its as-converted share,
+     and an option is exercised only when the common price beats its strike. Solves for the common price per share. */
+  function salePayout(E, prefs, common, opts) {
+    const ask = (p) => sum(prefs.map((x) => Math.max(x.inv, p * x.sh))) + p * common + sum(opts.map((o) => Math.max(0, p - o.strike) * o.sh));
+    const stack = sum(prefs.map((x) => x.inv));
+    if (E <= stack) {
+      let left = E; const pay = prefs.map(() => 0);
+      [...new Set(prefs.map((x) => x.rank))].sort((a, b) => a - b).forEach((r) => {
+        const need = sum(prefs.map((x) => (x.rank === r ? x.inv : 0))), paid = Math.min(left, need);
+        prefs.forEach((x, i) => { if (x.rank === r && need) pay[i] = paid * x.inv / need; });
+        left -= paid;
+      });
+      return { price: 0, prefs: pay, common: 0, opts: opts.map(() => 0) };
+    }
+    let lo = 0, hi = 1;
+    while (ask(hi) < E && hi < 1e15) hi *= 2;
+    for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (ask(m) < E) lo = m; else hi = m; }
+    const p = (lo + hi) / 2;
+    return { price: p, prefs: prefs.map((x) => Math.max(x.inv, p * x.sh)), common: p * common, opts: opts.map((o) => Math.max(0, p - o.strike) * o.sh) };
+  }
+
+  /* A recapitalization: every share of old preferred converts to common one for one, a new senior series is sold at a low
+     pre-money, and the pool is refilled inside that pre-money. pullShare of the old preferred is held by investors who fund
+     the round; pullBack of their old preference is restored, ranking behind the new series. Refilled options are treated as granted.
+     d: { founders, options, strike, aInv, aSh, bInv, bSh, pre, raise, pool, pullShare, pullBack, reprice, newStrike, sale } */
+  function recap(d) {
+    const oldSh = d.founders + d.options + d.aSh + d.bSh, post = d.pre + d.raise;
+    const newPct = d.raise / post, oldPct = 1 - newPct - d.pool;
+    if (!(d.pre > 0 && d.raise > 0 && oldSh > 0 && oldPct > 0)) return null;
+    const total = oldSh / oldPct, price = post / total, newSh = newPct * total, poolSh = d.pool * total;
+    const strike = d.reprice ? d.newStrike : d.strike;
+    const back = [["aInv", "aSh"], ["bInv", "bSh"]].map(([i, s]) => ({ inv: d[i] * d.pullShare * d.pullBack, sh: d.pullBack > 0 ? d[s] * d.pullShare : 0, rank: 1 }));
+    const oldPrefSh = d.aSh + d.bSh, backSh = sum(back.map((x) => x.sh));
+    const before = salePayout(d.sale, [{ inv: d.aInv, sh: d.aSh, rank: 0 }, { inv: d.bInv, sh: d.bSh, rank: 0 }], d.founders, [{ sh: d.options, strike: d.strike }]);
+    const after = salePayout(d.sale, [{ inv: d.raise, sh: newSh, rank: 0 }, ...back], d.founders + oldPrefSh - backSh, [{ sh: d.options, strike }, { sh: poolSh, strike: d.newStrike }]);
+    return {
+      total, price, newSh, poolSh, post, strike,
+      stackBefore: d.aInv + d.bInv, stackAfter: d.raise + sum(back.map((x) => x.inv)),
+      own: {
+        before: { founders: d.founders / oldSh, options: d.options / oldSh, pool: 0, old: oldPrefSh / oldSh, fresh: 0 },
+        after: { founders: d.founders / total, options: d.options / total, pool: d.pool, old: oldPrefSh / total, fresh: newPct }
+      },
+      pay: {
+        before: { founders: before.common, options: before.opts[0], pool: 0, old: sum(before.prefs), fresh: 0 },
+        after: { founders: after.price * d.founders, options: after.opts[0], pool: after.opts[1], old: after.price * (oldPrefSh - backSh) + sum(after.prefs.slice(1)), fresh: after.prefs[0] }
+      },
+      common: { before: before.price, after: after.price }
+    };
+  }
+
+  const api = { salePayout, recap, pricedRound, secondary, ownership, waterfall, fund, qsbs, eightyThreeB, options, exercise, sum };
   if (typeof module !== "undefined") module.exports = api; else root.SIM = api;
 })(typeof window !== "undefined" ? window : globalThis);

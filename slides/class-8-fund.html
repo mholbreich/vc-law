@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Fund · Class 8 · Venture Capital Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Same brand as the course site. Every colored surface uses one brand pair (background / ink):
+   Brand sheet pairs (accent with its darker shade): red #EA342A / wax #450A10 · lime #D3F565 / olive #354214 · grey #A9B0B2 / carbon #303A3E · blue #467DFF / navy #19285C
+   wax #450A10 / red #EA342A · sig navy #19285C / blue #467DFF · olive #354214 / lime #D3F565.
+   Charts: blue = focus, red = the one highlight, copy grey #A9B0B2 = everything else. */
+:root{--paper:#EFEFEC;--ink:#10110F;--carbon:#303A3E;--copy:#A9B0B2;--mute:#303A3E;--line:#A9B0B2;--card:#fff;
+  --blue:#467DFF;--sig:#19285C;--red:#EA342A;--wax:#450A10;--lime:#D3F565;--olive:#354214;--rest:#A9B0B2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--carbon);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.slide{position:absolute;width:1600px;height:900px;background:var(--paper);border-radius:22px;padding:44px 64px 30px;display:none;flex-direction:column;transform-origin:center}
+.slide.on{display:flex}
+.kick{display:flex;justify-content:space-between;font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:56px}
+.lede{font-size:27px;line-height:1.35;color:var(--carbon);margin:12px 0 0;max-width:60ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:40px;margin-top:26px;min-height:0}
+.chart{overflow:hidden;background:var(--card);border-radius:18px;padding:26px 32px 22px;display:flex;flex-direction:column;min-height:0}
+.chart a,.callout a{color:var(--sig);text-decoration-color:var(--blue);text-underline-offset:3px}
+.ct{font-size:23px;font-weight:700;margin:0 0 4px}.cs{font-size:18px;color:var(--mute);margin:0 0 12px}
+.disc{border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.disc .lab{font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:inherit}
+.disc ol{margin:0;padding-left:1.15em;font-size:29px;font-weight:500;line-height:1.28;display:flex;flex-direction:column;gap:24px}
+.disc .note{margin:auto 0 0;font-size:21px;line-height:1.38}
+.disc a{color:inherit}
+.p1{background:var(--wax);color:var(--red)}
+.p2{background:var(--olive);color:var(--lime)}
+.p3{background:var(--sig);color:var(--blue)}
+.p4{background:var(--carbon);color:var(--copy)}
+.src{font-size:14px;color:var(--mute);margin:14px 0 0;line-height:1.45}
+.src a{color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.pg{font-size:15px;color:var(--mute);white-space:nowrap}
+/* Paired share bars: share of the group v. share of the result */
+.prs{display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}
+.pr .pl{font-size:21px;font-weight:700;margin-bottom:4px}
+.pb{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:14px;margin:5px 0}
+.pb>span{font-size:18px;color:var(--mute);text-align:right}
+.bar{display:flex;height:40px;gap:2px}
+.bar i{display:flex;align-items:center;font-style:normal;font-size:19px;font-weight:700;padding:0 12px;white-space:nowrap;border-radius:4px;min-width:6px;color:var(--ink)}
+.bar i.f{background:var(--blue);color:var(--sig)}.bar i.h{background:var(--red);color:var(--wax)}.bar i.r{background:var(--rest);color:var(--carbon);justify-content:flex-end}
+.bar i.out{color:transparent;padding:0}.bar i.r.rs{justify-content:flex-start}
+.bar .ol{align-self:center;font-size:19px;font-weight:700;margin-left:10px;white-space:nowrap}
+/* Columns */
+.cols{flex:1 1 0;display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--carbon);padding-top:30px;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.col .v{font-size:20px;font-weight:700;text-align:center;margin-bottom:6px;white-space:nowrap}
+.col .stk{display:flex;flex-direction:column;gap:2px;min-height:4px}
+.col .stk b{display:block;border-radius:4px 4px 0 0;background:var(--blue)}
+.col .stk b+b{border-radius:0}
+.col .stk b.r{background:var(--rest)}.col .stk b.h{background:var(--red)}
+.xl{display:flex;gap:14px;margin-top:8px}.xl span{flex:1;text-align:center;font-size:18px;color:var(--mute);line-height:1.25}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:17px;color:var(--mute);margin:0 0 6px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+.big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
+.stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
+.callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
+[data-step]{transition:opacity .35s}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
+.cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
+.cards>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:6px;color:var(--ink)}
+.cards>div.hot,.cards>div.hot b{background:var(--red);color:var(--wax)}
+/* Two labeled columns of cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pill{display:inline-block;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:12px}
+.pill.b{background:var(--blue);color:var(--sig)}.pill.r{background:var(--red);color:var(--wax)}
+.vc{background:var(--paper);border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.vc.r{border-left-color:var(--red)}
+.vc b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin-bottom:4px}
+.vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
+.vest text{font:17px "Hanken Grotesk",sans-serif;fill:var(--mute)}.vest .lbl{font-size:18px;font-weight:700;fill:var(--ink)}
+table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
+.hide,.disc .note.hide{opacity:0;pointer-events:none}
+/* Title slide: blue / ink */
+.learn .foot{margin-top:auto}
+.learn h2{font-size:72px;margin-bottom:30px}
+.learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
+.learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
+.quote{justify-content:center;padding:56px 96px}
+.quote .kick{position:absolute;top:56px;left:96px;right:96px}
+.quote blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:80px;line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+.quote blockquote.long{font-size:64px;max-width:30ch}
+.quote .who{margin:40px 0 0;font-size:26px;font-weight:600}
+.quote .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.quote .foot,.quote .foot a,.quote .src,.quote .src a,.quote .pg,.quote .kick{color:inherit;opacity:.9}
+.quote.red{background:var(--red);color:var(--wax)}
+.quote.lime{background:var(--lime);color:var(--olive)}
+.quote blockquote.xl{font-size:50px;line-height:1.16;max-width:38ch}
+.quote.grey{background:var(--rest);color:var(--carbon)}
+.quote.navy{background:var(--sig);color:var(--blue)}
+.quote.blue{background:var(--blue);color:var(--sig)}
+.big{justify-content:center;padding:56px 96px}
+.big .kick{position:absolute;top:56px;left:96px;right:96px;color:inherit;opacity:.9}
+.big h2{font-size:96px;line-height:1.04;letter-spacing:-.02em;color:inherit;max-width:16ch;margin:0}
+.big .bpts{margin:40px 0 0;padding:0;list-style:none;font-size:34px;line-height:1.35;font-weight:500}
+.big .bpts li+li{margin-top:8px}
+.big .bcols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:48px;margin-top:56px}
+.big .bcols b{display:block;font-family:"Newsreader",Georgia,serif;font-size:56px;line-height:1;margin-bottom:14px}
+.big .bcols.stat b{font-size:120px;letter-spacing:-.02em}
+.big .bcols span{display:block;font-size:28px;line-height:1.3}
+.big .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.big .foot,.big .foot a,.big .src,.big .src a,.big .pg{color:inherit;opacity:.9}
+.big.red{background:var(--red);color:var(--wax)}.big.lime{background:var(--lime);color:var(--olive)}.big.grey{background:var(--rest);color:var(--carbon)}.big.navy{background:var(--sig);color:var(--blue)}.big.blue{background:var(--blue);color:var(--sig)}
+.title{background:var(--blue);color:var(--sig);justify-content:center}
+.title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
+.title .lede{color:var(--sig);font-size:34px;max-width:30ch}
+.title .kick{color:var(--sig);position:absolute;top:56px;left:72px;right:72px}
+.title .meta{position:absolute;left:72px;bottom:48px;font-size:20px;font-weight:600}
+/* Tooltip, controls, gate */
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;padding:8px 11px;border-radius:6px;max-width:320px;display:none;z-index:9}
+#nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}#nav:hover{opacity:1}
+#nav button{font:600 15px "Hanken Grotesk",sans-serif;background:var(--paper);color:var(--ink);border:0;border-radius:6px;min-width:44px;min-height:40px;cursor:pointer}
+#tbar{position:fixed;top:0;left:0;right:0;background:var(--red);color:var(--wax);font-size:14px;font-weight:600;text-align:center;padding:5px;z-index:6;display:none}
+#gate{position:fixed;inset:0;background:var(--paper);display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:8}
+#gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
+@media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
+  .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+/* Class 2 additions: denser big slides */
+.big .bpts+.bcols{margin-top:44px}
+.big.dense h2{font-size:84px;max-width:20ch}
+.big.dense .bpts{margin-top:30px;font-size:30px}
+.big.dense .bcols{gap:40px;margin-top:44px}
+.big.dense .bcols b{font-size:44px;line-height:1.05}
+.big.dense .bcols span{font-size:27px}
+.big.div h2{font-size:120px;max-width:14ch}
+.big.div .bpts{font-size:40px}
+.learn li{font-size:34px;padding-top:13px}.learn ol{gap:14px}.learn h2{margin-bottom:22px}
+/* Class 8: one kept chart on a big slide */
+.big.chs{justify-content:flex-start;padding-top:112px;padding-bottom:84px}
+.big.chs h2{max-width:none}
+.big.chs .bpts{margin-top:22px;font-size:29px}
+.bchart{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:26px}
+.bchart .cols{border-bottom-color:currentColor;padding-top:44px}
+.bchart .col .v{font-size:30px;font-family:"Newsreader",Georgia,serif;color:var(--ink)}
+.bchart .xl span{font-size:22px;color:var(--carbon)}.bchart .xl b{font-size:25px;color:var(--ink)}
+.big.wide:not(.div) h2{max-width:26ch}
+.big.div.wide h2{font-size:104px;max-width:22ch}
+/* Asides (from Class 2) */
+.big.has-side.on{display:grid}.big.has-side{grid-template-columns:1.25fr 1fr;column-gap:72px;align-content:center}
+.big.has-side .bmain{min-width:0}.big.has-side h2{font-size:80px;max-width:none}.big.has-side .bpts{font-size:30px}.big.has-side .bcols{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:40px}.big.has-side .bcols b{font-size:40px}.big.has-side .bcols span{font-size:25px}
+.bside{align-self:center;border-left:6px solid currentColor;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:0 18px 18px 0;padding:34px 38px}
+.bside .sk{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
+.bside blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.18;font-weight:500}
+.bside .who{margin:16px 0 0;font-size:20px;font-weight:600;opacity:.9}
+.bside .st{margin:0;font-size:30px;line-height:1.3;font-weight:500}
+.bside .flow{display:flex;flex-direction:column;gap:10px}
+.bside .flow div{font-size:27px;font-weight:600;padding:12px 18px;border:2px solid currentColor;border-radius:12px}
+.bside .flow i{font-style:normal;font-size:26px;text-align:center;line-height:1;opacity:.8}
+.bside .bars div{margin:0 0 16px}.bside .bars span{display:flex;justify-content:space-between;font-size:22px;font-weight:600;margin-bottom:6px}
+.bside .bars b{display:block;height:22px;background:currentColor;border-radius:4px}
+.bside .tl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:24px;line-height:1.25}.bside .tl b{font-family:"Newsreader",Georgia,serif;font-size:30px;white-space:nowrap}
+.big.paper{background:var(--paper);color:var(--ink)}.big.paper .kick,.big.paper .src,.big.paper .pg{color:var(--mute)}
+
+/* ---------- Shared look for Classes 6 to 14 (matches Classes 1 to 4) ---------- */
+.cht{padding:56px 96px 30px}
+.cht .kick{color:inherit;opacity:.9;margin:0 0 18px}
+.cht h2{font-size:72px;line-height:1.05;letter-spacing:-.02em;color:inherit;max-width:26ch}
+.cht .cb{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:10px 0 0}
+.cht table{width:100%;border-collapse:collapse;color:inherit}
+.cht th{font:700 16px "Hanken Grotesk",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:0 28px 10px 0;opacity:.85}
+.cht td{padding:16px 28px 16px 0;border-top:2px solid color-mix(in srgb,currentColor 35%,transparent);vertical-align:top;font-size:28px;line-height:1.28}
+.cht td:first-child{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:34px;line-height:1.1}
+.cht tr.hot td{font-weight:700}
+.cht table.pv td{font-size:25px}
+.cht table.pv td:first-child{font:700 30px "Hanken Grotesk",sans-serif;width:56px}
+.cht table.pv td:nth-child(2){font-family:"Newsreader",Georgia,serif;font-size:27px;line-height:1.24;width:58%}
+.cht .bpts{margin:26px 0 0;padding:0;list-style:none;font-size:30px;line-height:1.3;font-weight:500}
+.cht .bpts li+li{margin-top:6px}
+.cht .foot{margin-top:auto}
+.cht .foot,.cht .foot a,.cht .src,.cht .src a,.cht .pg{color:inherit;opacity:.9}
+.cht.red{background:var(--red);color:var(--wax)}.cht.lime{background:var(--lime);color:var(--olive)}.cht.grey{background:var(--rest);color:var(--carbon)}.cht.navy{background:var(--sig);color:var(--blue)}.cht.blue{background:var(--blue);color:var(--sig)}
+/* ---------- Design pass (critique fixes) ---------- */
+/* 1. Body copy on "big" slides is Hanken Grotesk, not the serif (the .big stat-number rule leaked into every big slide). */
+.slide.big{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.35;padding:56px 104px}
+.slide.big h2{font-family:"Newsreader",Georgia,serif}
+/* 2. One readable furniture scale: kicker, sources, page number. */
+.slide .kick{font-size:18px;letter-spacing:.09em;font-weight:700}
+.slide .src{font-size:17px;line-height:1.4;max-width:110ch}
+.slide .pg{font-size:18px;font-weight:600}
+.slide.big .kick,.quote .kick{top:52px;left:104px;right:104px}
+.slide.big .foot,.quote .foot{left:104px;right:104px;bottom:36px}
+/* 3. Consistent headline and body scale on content slides. */
+.slide.big h2{font-size:88px;line-height:1.02;max-width:17ch}
+.slide.big.dense h2{font-size:80px;max-width:20ch}
+.slide.big .bpts{font-size:34px;line-height:1.32;font-weight:500;margin-top:36px;max-width:58ch}
+.slide.big .bpts li+li{margin-top:14px}
+.slide.big.dense .bpts{font-size:30px;margin-top:26px}
+.slide.big .bpts.after{font-size:28px;margin-top:36px;padding-top:24px;border-top:2px solid currentColor;max-width:none}
+.slide.big.div h2{font-size:132px;max-width:14ch}
+.slide.big.div .bpts{font-size:40px;margin-top:40px}
+/* 4. Columns: each item sits under a rule, so grids read as a table, not loose text. */
+.slide.big .bcols{gap:40px;margin-top:48px}
+.slide.big .bpts+.bcols{margin-top:40px}
+.slide.big .bcols>div{border-top:3px solid currentColor;padding-top:18px}
+.slide.big .bcols b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:42px;line-height:1.06;margin-bottom:12px}
+.slide.big .bcols span{font-size:26px;line-height:1.32}
+.slide.big .bcols.grid4{gap:34px 36px}
+.slide.big .bcols.grid4 b{font-size:36px}
+.slide.big .bcols.grid4 span{font-size:24px}
+.slide.big .bcols.grid3{gap:36px 48px}
+.slide.big .bcols.grid3 b{font-size:38px}
+.slide.big .bcols.grid3 span{font-size:25px}
+/* 5. Side panels: a wider main column, a solid tinted panel, larger type. */
+.slide.big.has-side{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:64px}
+.slide.big.has-side h2{font-size:76px;max-width:none}
+.slide.big.has-side .bpts{font-size:29px;max-width:none}
+.slide.big.has-side .bcols{gap:30px 40px;margin-top:40px}
+.slide.big.has-side .bcols b{font-size:36px}
+.slide.big.has-side .bcols span{font-size:24px}
+.bside{border:0;border-radius:16px;background:color-mix(in srgb,currentColor 12%,transparent);padding:36px 40px}
+.bside .sk{font-size:17px;letter-spacing:.09em;opacity:1;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid currentColor}
+.bside .st{font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.2;font-weight:500}
+.bside blockquote{font-size:36px;line-height:1.2}
+.bside blockquote.doc{font-size:29px;line-height:1.36}
+.bside .who{font-size:19px;margin-top:18px}
+.bside .flow{gap:8px}
+.bside .flow div{font-size:28px;padding:16px 22px;border-width:3px;border-radius:12px}
+.bside .flow i{font-size:28px}
+.bside .bars div{margin:0 0 20px}.bside .bars div:last-child{margin:0}
+.bside .bars span{font-size:24px;margin-bottom:8px}
+.bside .bars b{height:30px;border-radius:4px}
+.bside .bars b[style="width:0%"]{height:2px;width:100%!important;opacity:.4}
+.bside .stack{display:flex;height:96px;gap:4px;margin:4px 0 22px}
+.bside .stack b{display:flex;align-items:flex-end;padding:10px 12px;border-radius:4px;background:currentColor}
+.bside .stack b+b{opacity:.55}.bside .stack b+b+b{opacity:.3}
+.bside .skey{display:grid;grid-template-columns:auto 1fr auto;gap:12px 14px;align-items:center;font-size:24px;font-weight:600}
+.bside .skey i{width:22px;height:22px;border-radius:4px;background:currentColor}
+.bside .skey i.o2{opacity:.55}.bside .skey i.o3{opacity:.3}
+.bside .skey em{font-style:normal;font-family:"Newsreader",Georgia,serif;font-size:30px}
+/* 6. Key concepts: larger list that uses the page. */
+.learn{padding:52px 104px 36px}
+.learn h2{font-size:76px;margin:6px 0 26px}
+.learn ol{flex:1;justify-content:space-between;gap:0;margin-bottom:22px}
+.learn li{font-size:38px;padding-top:14px;gap:34px}
+.learn li::before{font-size:24px;min-width:32px}
+/* ---------- Class 3 design pass ---------- */
+/* Dividers: the title sits on one line, the same size on every divider. */
+.slide.big.div h2{font-size:120px;max-width:none;white-space:nowrap}
+/* Readability on navy: blue for the headline, labels and accents; paper for everything you read. */
+.slide.big.navy .bpts,.slide.big.navy .bcols span,.slide.big.navy .bside .st,.slide.big.navy .bside blockquote,.slide.big.navy .bside .tl span{color:var(--paper)}
+.slide.big.navy .bcols>div,.slide.big.navy .bpts.after{border-color:var(--blue)}
+.slide.big.navy .bside{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.slide.big.navy .bside .who{color:var(--paper);opacity:.8}
+.slide.big.navy .foot,.slide.big.navy .src,.slide.big.navy .src a,.slide.big.navy .pg{color:var(--paper);opacity:.75}
+.slide.big.navy .kick{opacity:1}
+/* Side-panel timelines: larger, ruled rows. */
+.bside .tl{gap:0 24px;font-size:25px}.bside .tl>*{padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.bside .tl>:nth-child(-n+2){border-top:0;padding-top:0}.bside .tl b{font-size:30px;line-height:1.15}
+.slide.big.navy .bside .tl>*{border-top-color:color-mix(in srgb,var(--blue) 45%,transparent)}.slide.big.navy .bside .tl>:nth-child(-n+2){border-top:0}
+/* Two-by-two option grid (The YC SAFEs). */
+.slide.big .bcols.grid2{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:44px 80px}
+.slide.big .bcols.grid2 b{font-size:46px}.slide.big .bcols.grid2 span{font-size:28px}
+/* Stacked equation (pre- and post-money). */
+.eq{display:grid;grid-template-columns:72px max-content max-content;column-gap:0;align-items:baseline;margin-top:34px;width:max-content;max-width:100%}
+.eq>*{padding:10px 0}
+.eq .op,.eq .lb{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--blue)}
+.eq .op{font-size:56px;text-align:left}.eq .lb{padding-right:40px}
+.eq .vl{font-size:26px;line-height:1.3;color:var(--paper)}
+.eq .vl b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:54px;line-height:1;margin-right:20px;color:var(--paper)}
+.eq .rule{grid-column:1/-1;height:3px;background:var(--blue);padding:0;margin:6px 0 4px}
+.eq .res{padding-top:30px}.eq .res.vl{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1}
+/* Stat columns: the numbers stay large. */
+.slide.big .bcols.stat>div{max-width:none;color:inherit}.slide.big .bcols.stat b{font-size:112px;line-height:1;letter-spacing:-.02em;color:inherit;margin-bottom:14px}.slide.big .bcols.stat span{font-size:27px}
+.slide.big.eq-s .bpts{margin-top:22px}.slide.big.eq-s h2{max-width:none;font-size:76px}
+.slide.big.eq-s .bpts.after{margin-top:28px}
+/* ---------- Class 4 design pass ---------- */
+/* Grids that wrap into rows. */
+.slide.big .bcols.grid4{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide.big .bcols.grid3{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* The closing line: the same rule-topped line as Classes 2 and 3. */
+.slide.big .bnote{font-size:28px;line-height:1.35;font-weight:500;margin-top:44px;padding-top:24px;border-top:2px solid currentColor;max-width:none}
+.slide.big.dense .bnote{margin-top:36px}
+.slide.big.has-side .bnote{font-size:26px;margin-top:32px}
+.slide.big.navy .bnote{color:var(--paper);border-color:var(--blue)}
+.slide.big.navy .bside .flow div{color:var(--paper);border-color:var(--blue)}
+.slide.big.navy .bside .flow i{color:var(--blue)}
+/* The kept chart on paper. */
+.slide.big.paper{padding-top:110px}
+.slide.big.paper h2{font-size:84px;max-width:none}
+.slide.big.paper .bpts{font-size:32px;margin-top:20px;color:var(--carbon);max-width:none}
+/* Slide 9: the spread as arithmetic. */
+.slide.big.eq-s .eq{margin-top:14px}
+.eq .vl em{font-style:normal;font-size:30px;margin-right:14px;opacity:.85}
+.eq .res.vl{font-family:"Hanken Grotesk",sans-serif;font-weight:500;font-size:26px}
+.eq .res.vl b{color:var(--paper)}
+.slide.big.eq-s .bnote{margin-top:30px}
+/* Side panels: an odd last column item spans the row instead of sitting alone. */
+.slide.big.has-side .bcols>div:last-child:nth-child(odd){grid-column:1/-1}
+/* Vesting chart on the deck's type scale. */
+/* White body text on red and blue too: headlines and labels stay dark, what you read is paper. */
+.slide.big.red .bpts,.slide.big.red .bcols span,.slide.big.red .bside .st,.slide.big.red .bside blockquote,.slide.big.red .bside .tl span,.slide.big.red .bside .skey span,.slide.big.red .bside .bars em,.slide.big.red .bside .flow div,.slide.big.red .bcols em.bx,
+.slide.big.blue .bpts,.slide.big.blue .bcols span,.slide.big.blue .bside .st,.slide.big.blue .bside blockquote,.slide.big.blue .bside .tl span,.slide.big.blue .bside .skey span,.slide.big.blue .bside .bars em,.slide.big.blue .bside .flow div,.slide.big.blue .bcols em.bx{color:var(--paper)}
+.slide.big.red .bside .who,.slide.big.blue .bside .who,.quote.red .who,.quote.blue .who{color:var(--paper);opacity:.85}
+.quote.red blockquote,.quote.blue blockquote{color:var(--paper)}
+.slide.big.red .bnote,.slide.big.blue .bnote,.slide.big.red .bpts.after li,.slide.big.blue .bpts.after li{color:var(--paper)}
+.slide.big .bcols.stat b{font-size:84px}
+/* ---------- Classes 6 to 14: the same pass for the slide types Classes 1 to 5 do not have ---------- */
+/* A. Paper body text on navy, red and blue: tables, quotes, side bars, closing lines. */
+.slide:is(.cht,.keep,.cs2):is(.navy,.red,.blue) :is(td,.bpts,.knote,.lede){color:var(--paper)}
+.slide:is(.cht,.keep,.cs2):is(.navy,.red,.blue) td:first-child{color:inherit}
+.slide:is(.keep,.cs2):is(.navy,.red,.blue,.lime,.grey) :is(.kcard,.chart) td{color:var(--ink)}
+.slide:is(.keep,.cs2):is(.navy,.red,.blue,.lime,.grey) :is(.kcard,.chart) tr.hot td:first-child{color:var(--red)}
+.quote:is(.navy,.red,.blue) :is(blockquote,.who,.qpts){color:var(--paper)}
+.slide.big:is(.navy,.red,.blue) :is(.bside .bars em,.bside .skey span,.bside .flow div,.bside .tl span,.bpost,.bpts.after li,.bpts.bnote li){color:var(--paper)}
+:is(.cht,.keep,.cs2,.quote).navy :is(.foot,.src,.src a,.pg){color:var(--paper);opacity:.75}
+/* B. Stat numbers use the slide's own dark color, never black. */
+.slide.big .bcols.stat>div,.slide.big .bcols.stat b:not(.hot){color:inherit;max-width:none}
+/* C. Columns: rows of two, three or four under rules; an odd last item in a side slide spans the row. */
+.slide.big .bcols b{text-wrap:balance}
+.slide.big.has-side .bcols{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+.slide.big.dense .bcols b{font-size:38px}.slide.big.dense .bcols span{font-size:25px}
+.slide.big.dense .bcols.stat b{font-size:84px;line-height:1}
+.slide.big.dense5 .bcols{gap:28px}.slide.big.dense5 .bcols b{font-size:34px}.slide.big.dense5 .bcols span{font-size:23px}
+/* D. Closing lines, whatever each deck calls them. */
+.slide.big :is(.bpost,ul.bnote){margin:36px 0 0;padding:24px 0 0;list-style:none;font-size:28px;line-height:1.35;font-weight:500;border-top:2px solid currentColor;max-width:none}
+.slide.big.navy :is(.bpost,ul.bnote){border-color:var(--blue)}
+.slide.big.has-side :is(.bpost,ul.bnote,.bpts.after){font-size:26px;margin-top:30px}
+/* E. Dividers: one line, always, the same size on all of them. Up to about 32 characters fit. */
+.slide.big.div h2,.slide.big.div:is(.long,.lh,.wide,.dense) h2,.slide.big.div h2.dl{font-size:96px;max-width:none;white-space:nowrap}
+/* F. Headlines: wide enough to break where the sense breaks. */
+.slide.big:not(.div):not(.has-side) h2{max-width:24ch}
+.slide.big.long:not(.div):not(.has-side) h2{font-size:72px;max-width:32ch}
+/* G. Table slides: same margins and type as the rest; the table starts under the headline, not in the middle. */
+.slide:is(.cht,.keep,.cs2,.kc,.tbl){padding:52px 104px 36px}
+.slide:is(.cht,.keep,.cs2,.kc,.tbl) h2{font-size:72px;line-height:1.04;max-width:26ch}
+.cht .cb,.keep .kt,.tbl .capw{flex:0 1 auto;justify-content:flex-start;margin-top:36px;padding-top:0}
+.cht .foot,.keep .foot,.tbl .foot,.cs2 .foot,.kc .foot{margin-top:auto}
+.cht th,.keep th,.tbl th{font-size:18px!important}
+.cht td{font-size:30px}.cht td:first-child{font-size:36px}
+.cht table.pv td{font-size:26px}.cht table.pv td:nth-child(2){font-size:27px}
+.kc .kcard{flex:0 1 auto;margin-top:32px}
+.keep .knote{margin:30px 0 0;border-left:0;border-top:2px solid currentColor;padding:22px 0 0;font-size:28px}
+.slide.cs2 h2{font-size:64px;max-width:34ch}
+/* H. A table on paper, for number tables (set c:"paper"). */
+.cht.paper{background:var(--paper);color:var(--ink)}
+.cht.paper td{border-top-color:var(--line)}.cht.paper tr.hot td{color:var(--red)}
+/* I. Tool link, top right (from Classes 3 and 5). */
+.try{color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;letter-spacing:.06em}
+/* J. Stacked bars and pies (from Classes 5 and 1). */
+.sbars{display:grid;gap:26px;margin-top:36px}.sbars p{margin:0 0 8px;font:700 17px "Hanken Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.sbar{display:flex;height:72px;border-radius:10px;overflow:hidden;gap:3px}
+.sbar i{display:flex;align-items:center;justify-content:center;font:700 23px "Hanken Grotesk",sans-serif;white-space:nowrap;padding:0 12px;min-width:0}
+/* K. Flow boxes are outlines on every deck (Classes 9 and 12 had white boxes, which hide the paper text). */
+.slide.big .bside .flow div{background:transparent}
+.slide.big:is(.lime,.grey) .bside .flow div{color:inherit;border-color:currentColor}
+/* L. Column grids size themselves: 5 or 6 items make two rows of three, 7 or 8 make two rows of four. No JS flag needed. */
+.slide.big:not(.has-side) .bcols:not(.grid2):not(.dense5):has(>:nth-child(6)):not(:has(>:nth-child(7))){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}
+.slide.big:not(.has-side) .bcols:has(>:nth-child(7)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 36px}
+.slide.big:not(.has-side) .bcols:has(>:nth-child(7)) b{font-size:36px}.slide.big:not(.has-side) .bcols:has(>:nth-child(7)) span{font-size:24px}
+/* M. Class 8 slide 29: the bars have no height today because their parent isn't a flex column. */
+.slide.big.chs .bmain{flex:1;display:flex;flex-direction:column;min-height:0}
+.slide.big.chs .col .stk{flex:none}.slide.big.chs .xl{margin-bottom:34px}
+.slide.big.div{overflow:hidden} /* a title that is too long must not shrink the whole PDF */
+/* N. Bars: labels in paper on dark slides. */
+.slide.big:is(.navy,.red,.blue) .sbars p{color:var(--paper)}
+.sbar i{font-style:normal}
+/* O. Browser print (Ctrl-P): keep side boxes beside the text, and hide the back link. make-pdfs.js doesn't need this. */
+@media print{.slide.big.has-side{display:grid!important}#backlink{display:none!important}}
+
+/* P. Tables on paper: numbers on the right; the plain-English column reads first. */
+.cht table.num td:nth-child(n+2),.cht table.num th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:28px}
+.cht .bpts{margin-top:34px;font-size:30px}
+.cht table.txt td{border:0;border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}.cht table.txt td,.cht table.txt th{color:inherit}
+.cht:is(.lime,.grey) table.txt tr.hot td{color:inherit}.cht.paper table.txt td{border-top-color:var(--line)}.cht.paper table.txt tr.hot td{color:var(--red)}
+.cht table:has(tr:nth-child(6)) td{padding-top:9px;padding-bottom:9px;font-size:28px}.cht table:has(tr:nth-child(6)) td:first-child{font-size:32px}
+.cht:has(tr:nth-child(6)) .bpts{margin-top:20px}.cht:has(tr:nth-child(6)) .bpts.pre{margin:0 0 14px}
+.cht .bpts.pre{margin:0 0 26px}
+.slide:is(.cht,.keep,.cs2,.kc,.tbl)>.kick{margin-bottom:22px}
+.slide.big:not(.has-side):not(.div) .bpts:not(.after){max-width:78ch}
+.learn ol:has(>:nth-child(11)) li{font-size:33px;padding-top:9px}.learn ol:has(>:nth-child(11)){margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="tbar">Teacher view. Students can open these slides after class on Thursday, March 4.</div>
+<div id="gate"><div><h1>These slides open after class</h1><p>The Class 8 slides appear here after class on Thursday, March 4, 2027.</p><p><a href="../#week-8">Back to Class 8</a></p></div></div>
+<div id="deck"></div>
+<div id="tip" role="tooltip"></div>
+<div id="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+<script>
+/* ---------- Data. Every figure is from the source cited on its slide. ---------- */
+const S = {
+  vm: ["PitchBook-NVCA Venture Monitor, Q3 2026", "https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf"],
+  gk: ["Gompers, Gornall, Kaplan &amp; Strebulaev, How Do Venture Capitalists Make Decisions? (2020)", "https://corpgov.law.harvard.edu/2019/08/20/how-do-venture-capitalists-make-decisions"],
+  gk2: ["Ten Years Later, NBER 36114 (2026)", "https://www.nber.org/papers/w36114"],
+  ilpa: ["ILPA Principles 3.0", "https://ilpa.org/wp-content/uploads/2019/06/ILPA-Principles-3.0_2019.pdf"],
+  lpa: ["ILPA Model Limited Partnership Agreement", "https://ilpa.org/wp-content/uploads/2020/07/ILPA-Model-Limited-Partnership-Agreement-WOF.pdf"],
+  c3: ["15 U.S.C. § 80a-3(c)", "https://www.law.cornell.edu/uscode/text/15/80a-3"],
+  q12: ["Foley Hoag on the $12M limit (2024)", "https://foleyhoag.com/news-and-insights/publications/alerts-and-updates/2024/august/sec-updates-qualifying-venture-capital-fund-threshold-for-section-3(c)(1)-exemption-under-the-inve/"],
+  inv: ["Harvard Law forum on the INVEST Act (Jan. 2026)", "https://corpgov.law.harvard.edu/2026/01/11/house-passes-bipartisan-capital-formation-package-the-invest-act/"],
+  l1: ["17 C.F.R. § 275.203(l)-1", "https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.203(l)-1"],
+  carta: ["Carta, VC Fund Performance, Q3 2026", "https://carta.com/data/vc-fund-performance-q3-2026/"],
+  jef: ["Jefferies, Global Secondary Market Review (July 2026)", "https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf"],
+  k: ["Kupor, Secrets of Sand Hill Road, chs. 4–5", "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/"]
+};
+const TOOL = "our Fund economics tool: a $100M fund, 2% fee for ten years, 20% carry, no hurdle or recycling";
+const PRACTICE = "common practice, not a rule";
+
+/* Sources: an S key becomes a link; any other string is plain text. */
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => S[x] ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x).join("; ")}.</p>`;
+
+/* The one kept chart: median pre-money valuation by stage (PitchBook-NVCA). */
+const PRE = [["Seed", 16, 18.3], ["Series A", 48.1, 60.3], ["Series B", 140, 187], ["Series C", 308.5, 500], ["Series D+", 831.9, 1723.7]];
+const money = (v) => v >= 1000 ? `$${(v / 1000).toFixed(1)}B` : `$${Math.round(v)}M`;
+const PRECHART = `<div class="cols">${PRE.map(([, a, b], i) => `<div class="col"><span class="v">${money(b)}</span><div class="stk" style="height:${Math.max(4, b / 1723.7 * 82)}%"><b class="${i === 4 ? "h" : ""}" style="height:100%"></b></div></div>`).join("")}</div><div class="xl">${PRE.map(([n, a, b]) => `<span><b>${n}</b><br>+${Math.round((b / a - 1) * 100)}% from ${money(a)}</span>`).join("")}</div>`;
+
+const P1 = "How a fund works", P2 = "Fund economics", P3 = "LP terms", P4 = "Rules and market";
+/* Every slide shows all at once: no step reveals. */
+const side = (a) => `<aside class="bside">${a.k ? `<p class="sk">${a.k}</p>` : ""}${a.q ? `<blockquote>“${a.q}”</blockquote><p class="who">${a.who || ""}</p>` : ""}${a.t ? `<p class="st">${a.t}</p>` : ""}${a.flow ? `<div class="flow">${a.flow.map((x) => `<div>${x}</div>`).join("<i>↓</i>")}</div>` : ""}${a.bars ? `<div class="bars">${a.bars.map(([l, v, n]) => `<div><span><em style="font-style:normal">${l}</em><em style="font-style:normal">${n || ""}</em></span><b style="width:${v}%"></b></div>`).join("")}</div>` : ""}${a.tl ? `<div class="tl">${a.tl.map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}</aside>`;
+
+/* Tool link, stacked bars and a plain table, shared by Classes 6 to 14. */
+const tryit = (s) => s.tool ? `<a class="try" href="../index.html#${s.tool[0]}" target="_blank" rel="noopener">Try it: the ${s.tool[1]} →</a>` : "";
+const INK = { wax: "#450A10", navy: "#19285C", olive: "#354214", paper: "#EFEFEC", blue: "#467DFF", red: "#EA342A", lime: "#D3F565", grey: "#A9B0B2", carbon: "#303A3E" };
+/* rows: [label, [[text, share, background, ink], ...]] */
+const bars = (rows) => `<div class="sbars">${rows.map(([l, p]) => `<div><p>${l}</p><div class="sbar">${p.map(([t, w, b, c]) => `<i style="flex:${w} 1 0;background:${INK[b]};color:${INK[c]}">${t}</i>`).join("")}</div></div>`).join("")}</div>`;
+/* rows: [cells, hot]; num puts the numbers on the right */
+const TB = (head, rows, num) => `<table class="txt${num ? " num" : ""}"><thead><tr>${head.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(([c, hot]) => `<tr${hot ? ' class="hot"' : ""}>${c.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const UL = (a, x) => a && a.length ? `<ul class="bpts${x ? " " + x : ""}">${a.map((t) => `<li>${t}</li>`).join("")}</ul>` : "";
+const after = (s) => [...(s.ptsAfter ? s.pts : []), ...(s.after || []), ...(s.pts2 || []), ...(s.post || []), ...(s.note ? [s.note] : [])];
+const SLIDES = [
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 8</span></p><h1>The Fund</h1><p class="lede">Your investor has investors, and a clock.</p><p class="meta">Thursday, March 4, 2027 · The Life of a Venture Capitalist and the Fund</p>` },
+  { cls: "learn", items: ["The GP, the LPs and the management company", "The ten-year clock", "Capital calls", "Two and twenty", "Gross v. net", "Returning the fund", "The waterfall and clawback", "TVPI v. DPI", "LP terms and side letters", "Year eight and continuation funds", "The 1940 Act exemptions"] },
+
+  { cls: "big", c: "red", div: true, k: `${P1} · Part 1`, h: "Part 1: How a fund works", pts: ["Who’s who, the legal form, and the ten-year clock."] },
+  { cls: "big", c: "navy", dense: true, k: `${P1} · The job`, h: "What a VC does all day.", cols: [["Finding deals", "22 hours a week"], ["Helping companies", "18 hours a week"], ["Picking", "About 4 investments a year, out of 200 looked at"]], post: ["What decides it: the team, more than the product or the market.", "A 2026 follow-up found the same, and faster deals with less diligence."], src: src("gk", "gk2") },
+  { cls: "big", c: "lime", dense: true, k: `${P1} · Who’s who`, h: "Four names to know in every fund.", pts: ["The fund’s name goes on your client’s stock certificate."], cols: [["The fund", "Owns the stock. Gets the returns"], ["The LPs", "Pensions, endowments, families. Put in the money; get it back, then about 80% of the profit"], ["The GP", "The partners’ entity that runs the fund. Gets about 20% of the profit: the carry"], ["The management company", "Staff, office, brand. Gets the fee, about 2% a year"]], src: src("lpa", "k") },
+  { cls: "big", c: "grey", dense: true, k: `${P1} · The legal form`, h: "The fund is a limited partnership.", pts: ["Usually a Delaware limited partnership."], cols: [["The LPA", "The limited partnership agreement: the fund’s contract with its investors"], ["The LPs", "Passive investors. Liability limited to what they put in"], ["The GP", "Makes every decision. Liable for the fund’s debts, so it’s usually an LLC"], ["Tax", "Pass-through: gains flow to the partners, no tax at the fund level"]], src: src("Delaware LP Act §§ 17-303, 17-403", "k") },
+  { cls: "big", c: "blue", dense: true, k: `${P1} · The clock`, h: "A fund has about ten years.", pts: ["Your investor’s clock started before they met your client.", "Extensions are common: one or two years at a time, with LP or advisory committee consent."], aside: { k: "The ten-year clock", tl: [["Years 1–5", "The investment period: new companies"], ["Years 5–10", "Follow-on checks into the winners"], ["Years 8–10", "Sell, pay the LPs, wind up"]] }, src: src("ilpa", "k", PRACTICE) },
+  { cls: "big", c: "red", dense: true, k: `${P1} · Capital calls`, h: "LPs promise the money. The GP calls it in pieces.", cols: [["Commitment", "An LP signs up for $10M on day one"], ["Capital call", "The GP asks for part of it, usually on about 10 business days’ notice"], ["Default", "An LP who doesn’t pay can lose part of its stake"]], post: ["“Dry powder”: money committed but not yet called."], src: src("lpa", PRACTICE) },
+
+  { cls: "big", c: "blue", div: true, k: `${P2} · Part 2`, h: "Part 2: The fund’s economics", pts: ["Two and twenty, the power law, and how returns are measured."] },
+  { cls: "big", c: "navy", k: `${P2} · Two and twenty`, h: "Two and twenty.", cols: [["The fee: 2%", "Paid every year on the committed money. Pays salaries and rent"], ["The carry: 20%", "The GP’s share of the profit, after the LPs get their money back"], ["Step-down", "The fee often drops after the investment period"]], post: ["Carry gets long-term capital gain rates only if the assets are held more than three years (§ 1061)."], src: src("k", "IRC § 1061", PRACTICE), tool: ["fund", "Fund economics tool"] },
+  { cls: "big", c: "lime", dense: true, k: `${P2} · Market`, h: "What’s market.", cols: [["Economics", "2% fee, stepping down; 20% carry; no hurdle"], ["Waterfall", "Whole fund, with a clawback"], ["Term", "Ten years, plus extensions"], ["Protections", "Key person, GP commitment around 1%, an advisory committee"]], src: src("ilpa", "k", PRACTICE) },
+  { cls: "big", c: "red", k: `${P2} · Gross v. net`, h: "Gross v. net: follow the $100M.", dense: true, tool: ["fund", "Fund economics tool"], pts: ["Assume a 2% fee for ten years, 20% carry, no recycling. The companies return 3x."], html: bars([["The LPs put in $100M", [["$80M invested", 80, "wax", "paper"], ["$20M fees", 20, "paper", "wax"]]], ["The companies return $240M", [["$212M to the LPs", 212, "wax", "paper"], ["$28M carry", 28, "paper", "wax"]]]]), post: ["3x gross is 2.1x net. At 2x gross, the LPs get 1.5x."], src: src(TOOL) },
+  { cls: "big", c: "grey", k: `${P2} · Return the fund`, h: "One company has to return the fund.", dense: true, tool: ["fund", "Fund economics tool"], cols: [["A $100M fund", "Owns 10%. Needs a $1B sale"], ["A $1B fund", "Owns 10%. A $200M sale returns 2%"], ["The founder", "That same $200M may be life changing"]], post: ["The power law (Class 1). Fund size tells you what a good exit is."], src: src("k", "arithmetic is ours; round numbers") },
+  { cls: "big", c: "navy", dense: true, k: `${P2} · The waterfall`, h: "The waterfall: who gets paid first.", cols: [["Whole fund (“European”)", "LPs get all their money back first, then the GP takes carry. Safer for LPs; the venture norm"], ["Deal by deal (“American”)", "The GP takes carry on each winner as it sells. Losers may come later"], ["Clawback", "If the GP took too much early, it gives some back at the end"]], post: ["The same idea as a liquidation preference, one level up."], src: src("ilpa", "lpa") },
+  { cls: "big", c: "lime", k: `${P2} · Measuring returns`, h: "Four ways to measure a fund.", dense: true, cols: [["MOIC", "Value over what was invested, before fees"], ["TVPI", "Paper and cash, per dollar paid in"], ["DPI", "Cash only, per dollar paid in"], ["IRR", "How fast the money came back"]], post: ["LPs can’t spend TVPI. The median 2017 fund has paid back 37 cents of cash per dollar."], src: src("carta", "ilpa") },
+
+  { cls: "big", c: "blue", div: true, k: `${P3} · Part 3`, h: "Part 3: What LPs negotiate", pts: ["The terms in the LPA, and what happens when time runs out."] },
+  { cls: "big", c: "lime", dense: true, k: `${P3} · Protections`, h: "Four terms that keep the GP honest.", cols: [["Key person", "If a named partner leaves, new investing stops"], ["GP commitment", "The partners put in their own money, often about 1%"], ["Advisory committee", "A few LPs who approve conflicts of interest"], ["Recycling", "Early proceeds can be invested again, to make up for the fee"]], src: src("ilpa", "lpa") },
+  { cls: "big", c: "navy", k: `${P3} · Side letters`, h: "Big LPs get their own deal: the side letter.", cols: [["What they ask for", "A lower fee, reporting, the right to co-invest"], ["Most favored nation", "Other LPs can see the letters and elect the same terms"], ["Before you grant one", "Read every other side letter. One yes can become ten"]], post: ["You’ve seen an MFN before: the MFN SAFE (Class 3)."], src: src("ilpa", PRACTICE) },
+  { cls: "big", c: "grey", k: `${P3} · Year eight`, h: "Year eight: good company, no time left.", dense: true, cols: [["Extend", "Ask the LPs for more time"], ["Sell", "A secondary buyer, often at a discount"], ["Continuation fund", "A new fund, same GP, buys the stake"]], post: ["In a continuation fund, the GP is on both sides. The advisory committee approves; someone else checks the price."], src: src("ilpa", "jef") },
+
+  { cls: "big", c: "navy", div: true, k: `${P4} · Part 4`, h: "Part 4: Rules and market", pts: ["The exemptions every fund lives inside, and the market right now."] },
+  { cls: "big", c: "red", dense: true, k: `${P4} · The 1940 Act`, h: "Count the investors first.", cols: [["§ 3(c)(1)", "Up to 100 investors"], ["Small venture fund", "Up to 250, if the fund is $12M or less"], ["§ 3(c)(7)", "Qualified purchasers only (a person with $5M of investments), no set cap"]], post: ["An LLC formed to invest is looked through: four friends in one LLC count as four."], src: src("c3", "q12", "inv") },
+  { cls: "big", c: "grey", k: `${P4} · The adviser exemption`, h: "The 80/20 rule.", cols: [["80%", "Stock bought from the company"], ["20%", "Everything else, including secondaries"], ["Borrowing", "Up to 15%, for 120 days at most"]], post: ["Meet these, and the adviser skips full SEC registration (an “exempt reporting adviser”)."], src: src("l1", "Advisers Act § 203(l)"), pts: ["Why an investor may turn down a founder’s secondary."] },
+  { cls: "big", c: "paper", chart: PRECHART, k: `${P4} · The market: prices`, h: "Prices are up at every stage.", pts: ["Median pre-money valuation, 2025 v. Jan. to Sept. 2026. Mostly AI: 82.7% of the dollars.", "Venture funds raised $108.5B in that time."], src: src("vm") },
+  { cls: "big", c: "blue", k: `${P4} · Why it matters`, h: "Three questions to ask about your investor’s fund.", cols: [["What year is it in?", "Tells you how long they can wait"], ["How big is it?", "Tells you what a good exit looks like to them"], ["Is there money for the next round?", "Tells you what their pro rata right is worth"]], src: src("k", PRACTICE) }
+];
+/* ---------- Render ---------- */
+const deck = document.getElementById("deck");
+const pg = (i) => `<span class="pg">${i + 1} / ${SLIDES.length}</span>`;
+const ul = (a) => a ? `<ul class="bpts">${a.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
+deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 8 · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span>${pg(i)}</div></section>` :
+  s.cls === "tab" ? `<section class="slide cht ${s.c}"><p class="kick"><span>Class 8 · ${s.k}</span><span>${tryit(s)}</span></p><h2>${s.h}</h2><div class="cb">${s.pre ? UL(s.pre, "pre") : ""}${s.chart}${UL(s.pts)}</div><div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>` :
+  `<section class="slide big ${s.c}${s.dense ? " dense" : ""}${s.d5 ? " dense5" : ""}${s.div ? " div" : ""}${s.chart ? " chs" : ""}${s.aside ? " has-side" : ""}"><p class="kick"><span>Class 8 · ${s.k}</span><span>${tryit(s)}</span></p><div class="bmain"><h2>${s.h}</h2>${s.ptsAfter ? "" : UL(s.pts)}${s.cols ? `<div class="bcols${s.stat ? " stat" : ""}">${s.cols.map(([h, t], j) => `<div><b${s.hot === j ? ' class="hot"' : ""}>${h}</b><span>${t}</span></div>`).join("")}</div>` : ""}${s.chart ? `<div class="bchart">${s.chart}</div>` : ""}${s.html || ""}${UL(after(s), "after")}</div>${s.aside ? side(s.aside) : ""}<div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>`).join("");
+const els = [...deck.querySelectorAll(".slide")];
+const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
+let cur = 0, step = 0;
+function show() {
+  els.forEach((el, i) => el.classList.toggle("on", i === cur));
+  els[cur].querySelectorAll("[data-step]").forEach((x) => x.classList.toggle("hide", +x.dataset.step > step));
+  history.replaceState(null, "", "#" + (cur + 1) + (step ? "." + step : ""));
+  fit();
+}
+function go(d) {
+  if (d > 0) { if (step < steps(els[cur])) step++; else if (cur < els.length - 1) { cur++; step = 0; } }
+  else { if (step > 0) step--; else if (cur > 0) { cur--; step = steps(els[cur]); } }
+  show();
+}
+function fit() { const s = Math.min(innerWidth / 1640, innerHeight / 940); els.forEach((el) => (el.style.transform = `scale(${s})`)); }
+addEventListener("resize", fit);
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === "Home") { cur = 0; step = 0; show(); } else if (e.key === "End") { cur = els.length - 1; step = steps(els[cur]); show(); }
+  else if (e.key === "f") document.documentElement.requestFullscreen?.();
+});
+deck.addEventListener("click", (e) => { if (e.target.closest("a")) return; go(e.clientX < innerWidth / 4 ? -1 : 1); });
+document.getElementById("prev").onclick = () => go(-1);
+document.getElementById("next").onclick = () => go(1);
+const tip = document.getElementById("tip");
+deck.addEventListener("mousemove", (e) => { const t = e.target.closest("[data-tip]"); const s = t && t.dataset.tip; if (!s || t.classList.contains("hide")) { tip.style.display = "none"; return; } tip.textContent = s; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = e.clientY + 16 + "px"; });
+deck.addEventListener("mouseleave", () => (tip.style.display = "none"));
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/); if (m) { cur = Math.min(+m[1] - 1, els.length - 1); step = Math.min(+(m[2] || 0), steps(els[cur])); }
+
+/* ---------- Release gate: teacher always; students after class ends. A light gate, like the rest of the site. ---------- */
+const RELEASE = new Date("2027-03-04T19:00:00-07:00");
+const TEACHER = "839bfa11a1c2e7421c2d477afc9d2c644ed72c8d377620802d6600a40b1350b5";
+let isT = false; try { isT = localStorage.getItem("vcl-teacher") === TEACHER; } catch (e) {}
+if (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname)) isT = true; // private Claude copy
+if (isT && new Date() < RELEASE) document.getElementById("tbar").style.display = "block";
+if (!isT && new Date() < RELEASE) { document.getElementById("gate").style.display = "flex"; deck.remove(); document.getElementById("nav").remove(); }
+else show();
+</script>
+<a id="backlink" href="../index.html#teacher" style="position:fixed;bottom:18px;left:18px;z-index:99;font:600 13px Hanken Grotesk,sans-serif;color:#A9B0B2;background:#303A3E;padding:6px 12px;border-radius:99px;text-decoration:none">← Teaching materials</a>
+</body>
+</html>

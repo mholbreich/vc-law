@@ -7,6 +7,7 @@ window.COURSE = {
   policiesIntro: "Students are expected to know and abide by university policies and guidelines.",
   classTime: "4:30 to 7:00 pm",
   dinnerTime: "7:30 pm",
+  dinnerTimes: { "Erick Rabin": "Drinks, 7 pm" },
   tagline: "How startups raise money, who ends up owning what, and what the lawyers do in between.",
   title: "Venture Capital Law",
   term: "Spring 2027 · University of Colorado Law School",
@@ -20,8 +21,8 @@ window.COURSE = {
     "Exercise transactional judgment: distinguish material issues from negotiating noise and propose workable solutions.",
     "Determine whether venture capital is a path you’d like to pursue."
   ],
-  format: "Each class is split evenly. The first half is The Practice of Venture Capital Law: doctrine, discussion and practical exercises. After a 10-minute break, the second half is The Lived Experience of Venture Capital: a conversation with a guest.",
-  grading: [["Participation", 10], ["A written thought piece", 10], ["Final exam", 80]],
+  format: "Each class is split evenly. The first half is The Practice of Venture Capital Law: doctrine, discussion and practical exercises. After a 10-minute break, on many weeks, the second half is The Lived Experience of Venture Capital: a conversation with a guest.",
+  grading: [["Final exam", 70], ["First thought piece, one page", 10], ["Second thought piece, one page", 10], ["Attendance and participation", 10]],
   policies: [
     ["Attendance", "Colorado Law requires regular, punctual attendance. Missing or arriving late to more than 20% of classes can lower your grade.", "https://www.colorado.edu/law/media/9080", "Law School Rules"],
     ["Honor Code", "The Colorado Law Honor Code applies to all work in this course, along with the university statement below.", "https://www.colorado.edu/law/academics/honor-code", "Honor Code"],
@@ -55,28 +56,27 @@ window.STAGES = [
 
 /* weeks: focus, guest and prep are verbatim from the draft */
 window.WEEKS = [
-  { n: 1, date: "Jan 14", stage: "market", title: "Venture Capital as an Asset Class",
-    focus: "History, fund returns and power laws, portfolio construction, fund life cycles, IRR/MOIC/DPI, comparison with other asset classes. Introduce fictional company and the question of venture-backability.",
-    guest: "Experienced venture investor",
-    proposedGuests: "Ron Zori",
-    prep: "Peter Thiel, Zero to One (selections); Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?).",
-    readings: ["collison-luckey", "zero-to-one", "kupor-2", "venture-monitor"],
+  { n: 1, date: "Jan 14", stage: "market", title: "Introduction to Venture Capital",
+    focus: "An introduction to venture capital: what it is, the world it works in, and what this course will cover.",
+    guest: "No guest this week", noGuest: true,
+    prep: "Patrick Collison’s post and Palmer Luckey’s response; Peter Thiel, Zero to One, chapter 7 (Follow the Money: the power law); Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?).",
+    readings: ["collison-luckey", "zero-to-one-1-2", "kupor-2"],
     scenarios: [{ label: "What a $100M fund needs to return", tool: "fund" }],
     tools: [], caseCh: "intro" },
-  { n: 2, date: "Jan 21", stage: "found", title: "Incorporation, Founder Equity, and IP", guestName: "Erick Rabin (GCVC and Bilt)",
+  { n: 2, date: "Jan 21", stage: "found", title: "Incorporation and Founder Stock", guestName: "Erick Rabin (GCVC and Bilt), first half of class, 4:30 pm, Room 206; drinks Wednesday, Jan 20, 7 pm",
     focus: "Choosing the state of incorporation; C corporation versus LLC (raising capital, QSBS, pass-through taxation, employee equity); founder stock and founder preferred; vesting schedules and acceleration (single and double trigger); 83(b) elections; transfer restrictions and the right of first refusal; IP assignment.",
     guest: "Startup formation/IP counsel",
-    prep: "Formation checklist; founder restricted stock agreement; IP assignment excerpt.",
-    readings: ["kupor-6", "res-cooley", "irc-83", "regs-83-2", "irc-1202"],
+    prep: "Peter Thiel, Zero to One, chapters 9 (Foundations) and 14 (The Founder’s Paradox); Scott Kupor, Secrets of Sand Hill Road, chapter 6; the case, chapter 2 (Formation and founder equity). Sections 83 and 1202 are for reference, not required. After class, for Class 3: generate a set of formation documents on Cooley GO and read them.",
+    readings: ["zero-to-one-9", "kupor-6", "cooley-inc", "irc-83", "regs-83-2", "irc-1202"],
     scenarios: [{ label: "The founder split and option pool", tool: "dilution", d: "Incorporation" }, { label: "Should the founders file 83(b) elections?", tool: "tax", x: "83b" }],
     tools: ["captable", "tax"], caseCh: "formation" },
-  { n: 3, date: "Jan 28", stage: "found", title: "Seed Financing: SAFEs and Early Capital", guestName: "Niko Woischnik (Allocator One), 6 to 7 pm, Room 206",
+  { n: 3, date: "Jan 28", stage: "found", title: "Inception Capital / Pre-Seed Financing", guestName: "Niko Woischnik (Allocator One), 6 to 7 pm, Room 206",
     focus: "The SAFE: where it came from, what it is, and why the standard post-money valuation-cap form is the default. Reading the form line by line, conversion and dilution, why you take the form as written, and who can buy: accredited investors.",
     guest: "Seed investor or emerging-company lawyer",
-    prep: "Paul Graham, How to Raise Money; YC SAFE forms and user guide; sample cap table.",
-    readings: ["pg-raise", "yc-safe-guide", "res-yc-safe", "form-side-letter", "venture-deals", "reg-d-506", "sec-4a2"],
+    prep: "Fill out Cooley GO’s Delaware incorporation generator, then read the documents it makes and bring them to class; PitchBook-NVCA Venture Monitor, Q3 2026; Paul Graham, How to Raise Money; YC SAFE forms and user guide; sample cap table.",
+    readings: ["cooley-inc", "venture-monitor-q3", "pg-raise", "yc-safe-guide", "res-yc-safe", "form-side-letter", "venture-deals", "reg-d-506", "sec-4a2"],
     scenarios: [{ label: "SAFEs, then a Seed", tool: "dilution", d: "Pre-seed" }, { label: "The cap table after the Seed", tool: "captable", asof: "Seed" }],
-    tools: ["dilution", "captable"], caseCh: "safe", exercises: ["ex-safe-letters"] },
+    tools: ["dilution", "captable"], caseCh: "safe", exercises: ["ex-cooley-docs", "ex-safe-letters"] },
   { n: 4, date: "Feb 4", stage: "found", title: "Employee Equity",
     focus: "Hiring the first employees after the seed: the equity incentive plan; ISOs, NSOs and RSUs; 409A valuations and strike prices; vesting schedules, the one-year cliff and back-weighted vesting; early exercise, 83(b) and QSBS; post-termination exercise periods and how they are negotiated when people leave; Rule 701; and how to explain equity to an employee in plain English.",
     guest: "Executive compensation or employment lawyer",
@@ -121,10 +121,10 @@ window.WEEKS = [
     tools: ["tax"], caseCh: "departure", exercises: ["ex-departure"] },
   { n: 10, date: "Mar 25", stage: "exit", title: "Debt, Convertible Notes, and Distressed Financing", guestName: "Elliott Portnoy (Dentons), 6 to 7 pm, Room 206",
     focus: "Convertible notes versus SAFEs; venture debt, warrants, covenants and lender economics; insider bridge, down rounds and low-cash board decisions and fiduciary considerations; recapitalizations: converting preferred to common to clear the preference stack, and pay-to-play.",
-    prep: "Convertible note and venture debt term sheets; distressed bridge scenario.",
-    readings: ["form-note-ts", "form-note", "form-vd-ts", "form-warrant", "res-yc-safe", "res-nvca"],
-    scenarios: [{ label: "A $600M sale with $250M of venture debt", tool: "waterfall", c: { wf: { exit: 600e6, debt: 250e6, seniority: "stacked" } } }],
-    tools: ["waterfall", "captable"], caseCh: "debt", exercises: ["ex-bridge"] },
+    prep: "Scott Kupor, Secrets of Sand Hill Road, chapter 14; convertible note and venture debt term sheets; distressed bridge scenario.",
+    readings: ["kupor-14", "form-note-ts", "form-note", "form-vd-ts", "form-warrant", "res-yc-safe", "res-nvca"],
+    scenarios: [{ label: "A $600M sale with $250M of venture debt", tool: "waterfall", c: { wf: { exit: 600e6, debt: 250e6, seniority: "stacked" } } }, { label: "A recap: a $50M stack, reset", tool: "recap", rc: {} }],
+    tools: ["recap", "waterfall", "captable"], caseCh: "debt", exercises: ["ex-bridge"] },
   { n: 11, date: "Apr 1", stage: "exit", title: "M&A and Exit Negotiations",
     guest: "M&A partner",
     focus: "Board evaluation of competing asset-sale and stock-sale offers; purchase price and allocation; representations, indemnities, escrows, earnouts; targeted purchase-agreement negotiation and drafting.",
@@ -176,6 +176,8 @@ window.READINGS = {
   "form-vd-ts": { t: "Venture debt term sheet", kind: "Form", topic: "Financing", status: "draft", note: "To be added", url: "" },
   "aba-512": { t: "ABA Formal Opinion 512 on generative AI tools (2024), as summarized in Business Law Today", kind: "Resource", topic: "Practice", status: "suggested", note: "Competence, confidentiality, supervision and fees when lawyers use AI", url: "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-october/aba-ethics-opinion-generative-ai-offers-useful-framework/" },
   "res-cooley": { t: "Cooley GO", kind: "Resource", topic: "Formation", status: "draft", note: "Startup guides, explainers and free document generators", url: "https://www.cooleygo.com/" },
+  "zero-to-one-9": { t: "Peter Thiel with Blake Masters, Zero to One, chapters 9 (Foundations) and 14 (The Founder’s Paradox)", kind: "Book", topic: "Formation", status: "assigned", url: "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/" },
+  "zero-to-one-1-2": { t: "Peter Thiel with Blake Masters, Zero to One, chapter 7 (Follow the Money)", kind: "Book", topic: "Venture", status: "assigned", url: "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/" },
   "zero-to-one": { t: "Peter Thiel with Blake Masters, Zero to One", kind: "Book", topic: "Asset class", status: "draft", url: "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/" },
   "venture-deals": { t: "Brad Feld and Jason Mendelson, Venture Deals, 4th edition", kind: "Book", topic: "Financing", status: "draft", url: "https://www.oreilly.com/library/view/venture-deals-4th/9781119594826/" },
   "venture-deals-12": { t: "Brad Feld and Jason Mendelson, Venture Deals, 4th edition, chapter 12", kind: "Book", topic: "Funds", status: "assigned", url: "https://www.oreilly.com/library/view/venture-deals-4th/9781119594826/" },
@@ -183,6 +185,7 @@ window.READINGS = {
   "kupor-103": { t: "Scott Kupor, Secrets of Sand Hill Road, pages 103–106 (stock options)", kind: "Book", topic: "Employee equity", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "pg-raise": { t: "Paul Graham, How to Raise Money (2013)", kind: "Essay", topic: "Financing", status: "assigned", url: "http://paulgraham.com/fr.html" },
   "kupor-2": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?)", kind: "Book", topic: "Asset class", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
+  "cooley-inc": { t: "Cooley GO, Incorporation Package (Delaware)", kind: "Form", topic: "Formation", status: "assigned", note: "Generator: charter, bylaws, board consent, founder stock purchase and IP assignment, 83(b) form", url: "https://www.cooleygo.com/documents/incorporation-package-delaware/" },
   "cooley-iso-nso": { t: "Cooley GO, “ISOs v. NSOs: What’s the Difference?”", kind: "Resource", topic: "Employee equity", status: "assigned", url: "https://www.cooleygo.com/isos-v-nsos-whats-the-difference/" },
   "cooley-rsu": { t: "Cooley GO, “Restricted Stock Units: What You Should Know”", kind: "Resource", topic: "Employee equity", status: "assigned", url: "https://www.cooleygo.com/restricted-stock-units-what-you-should-know/" },
   "carta-options": { t: "Carta, “How Employee Stock Options Work”", kind: "Resource", topic: "Employee equity", status: "assigned", url: "https://carta.com/learn/equity/stock-options/" },
@@ -192,6 +195,7 @@ window.READINGS = {
   "kupor-9": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 9", kind: "Book", topic: "Financing", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "kupor-11": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 11", kind: "Book", topic: "Financing", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "kupor-10": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 10", kind: "Book", topic: "Financing", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
+  "kupor-14": { t: "Scott Kupor, Secrets of Sand Hill Road, chapter 14", kind: "Book", topic: "Financing", status: "assigned", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "kupor": { t: "Scott Kupor, Secrets of Sand Hill Road", kind: "Book", topic: "Asset class", status: "draft", url: "https://www.penguinrandomhouse.com/books/562394/secrets-of-sand-hill-road-by-scott-kupor/" },
   "regs-83-2": { t: "Treas. Reg. § 1.83-2 (how to make an 83(b) election)", kind: "Tax authority", topic: "Tax", status: "suggested", url: "https://www.law.cornell.edu/cfr/text/26/1.83-2" },
   "regs-83-3": { t: "Treas. Reg. § 1.83-3 (vesting and substantial risk of forfeiture)", kind: "Tax authority", topic: "Tax", status: "suggested", url: "https://www.law.cornell.edu/cfr/text/26/1.83-3" },
@@ -223,6 +227,7 @@ window.READINGS = {
   "christensen": { t: "Clayton Christensen, The Innovator’s Dilemma (selections)", kind: "Book", topic: "Ideas", status: "draft", url: "" },
   "mazzucato": { t: "Mariana Mazzucato, The Entrepreneurial State (selections)", kind: "Book", topic: "Ideas", status: "draft", url: "" },
   "mallaby": { t: "Sebastian Mallaby, The Power Law: Venture Capital and the Making of the New Future (introduction)", kind: "Book", topic: "Ideas", status: "draft", url: "" },
+  "venture-monitor-q3": { t: "PitchBook-NVCA Venture Monitor, Q3 2026", kind: "Market data", topic: "Market", status: "assigned", url: "readings/pitchbook-nvca-venture-monitor-q3-2026.pdf" },
   "venture-monitor": { t: "PitchBook-NVCA Venture Monitor (latest quarter)", kind: "Market data", topic: "Market", status: "suggested", url: "https://nvca.org/research/pitchbook-nvca-venture-monitor/" },
   "carta-data": { t: "Carta Data Desk", kind: "Market data", topic: "Market", status: "suggested", url: "https://carta.com/data/" },
 };
@@ -250,6 +255,7 @@ window.TERM_SHEETS = [
 ];
 
 window.EXERCISES = [
+  { id: "ex-cooley-docs", week: 3, title: "Generate the formation documents", role: "Company counsel", prompt: "Use Cooley GO’s Delaware incorporation generator to form the company in the case. Authorize 10,000,000 shares of common stock at $0.0001 par value. Issue 8,000,000 to Abigail, Bernard and Charlie, in the split you would recommend, at $0.0001 a share, vesting over 4 years with a 1-year cliff. Make up any other facts, and don’t use anyone’s real personal information. Read every document. Bring them to class with one question and one thing you would change. This is practice: don’t sign or file anything.", issues: ["Which document issues the stock, and which only authorizes it", "The repurchase right over unvested shares, and how escrow makes it work", "What the IP assignment covers, and what it leaves out", "Who files the 83(b), and by when"] },
   { id: "ex-safe-letters", week: 3, title: "Two SAFE side letters", role: "Company counsel", prompt: "Two seed investors want side letters: one asks for pro rata rights in the next round and monthly financials, the other asks for an MFN and a board observer seat. Mark up each request, say which you would accept, and write a five-sentence email to the CEO explaining the cost of each.", issues: ["MFN scope and how it interacts with later SAFEs", "Pro rata in the next priced round versus all future rounds", "Observer rights: confidentiality, privilege carve-outs, competitor exclusion", "Precedent effect for later seed investors"] },
   { id: "ex-term-sheets", week: 5, title: "Three competing Series A term sheets", role: "Company counsel, then investor counsel", prompt: "Use the term sheet comparator. Rank the three offers for the founders, then for the common stock as a whole, at exits of $600M, $2B and $6B. Identify the two terms in Investor 2’s sheet you would spend negotiating capital on, and what you would trade.", issues: ["Headline price versus effective price after the pool shuffle", "Participating preference with cap: where conversion kicks in", "Full ratchet exposure in a down round", "Redemption right as a lender-like claim", "Board control shifting through the independent seat"] },
   { id: "ex-control", week: 6, title: "Control documents markup", role: "Investor counsel", prompt: "Using the NVCA Voting Agreement and ROFR/Co-Sale Agreement, draft the board composition and drag-along provisions for the chosen lead. Then read Moelis and § 122(18) and flag any provision that would be better placed in the charter.", issues: ["Drag-along conditions (minimum price, same consideration, limits on reps)", "Board designation mechanics and removal", "Stockholder agreement limits on board authority after Moelis and § 122(18)"] },
@@ -261,12 +267,14 @@ window.EXERCISES = [
 
 /* Guests. Bios are drawn from public sources and should be checked with each
    guest. Nobody is confirmed yet. */
+window.GUEST_IDEAS = [];
+
 window.GUESTS = [
   { name: "Ron Zori", title: "Venture partner, Lerer Hippeau", when: "Class 5 · Thursday, Feb 11 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/ron-zori.jpg", org: "Lerer Hippeau", li: "https://www.linkedin.com/in/ron-zori-9b718681/", bio: "Venture partner at Lerer Hippeau, the New York seed firm, where he invests in fintech and consumer companies and builds the firm’s pipeline of Israeli and European startups. A former professional soccer player in Israel, he led revenue at Knotel and business development at Public, and has long been an angel investor." },
   { name: "Taylor Sargent", title: "Partner, Industrious Ventures", when: "Class 8 · Thursday, Mar 4 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/taylor-sargent.jpg", org: "Industrious Ventures", li: "https://www.linkedin.com/in/taylorcsargent/", bio: "Partner at Industrious Ventures, which leads early rounds in space, defense, robotics and deep tech. He was previously a lead scientist for satellite communications at NASA Goddard and a technical advisor managing about $130 million of DARPA investments." },
   { name: "Mason Angel", title: "Founding partner, Industrious Ventures", when: "Class 8 · Thursday, Mar 4 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/mason-angel.jpg", org: "Industrious Ventures", li: "", bio: "Founding partner of Industrious Ventures. He invests in commercial space, autonomous systems and technologies that support national defense and the industrial base, and is studying space resources at the Colorado School of Mines." },
   { name: "David Cohen", org: "Collaborative Fund", photo: "guests/david-cohen.jpg", li: "https://www.linkedin.com/in/dkcohen/", bio: "General partner and general counsel at Collaborative Fund, a New York consumer fund with over $2 billion under management. He was on the founding team of Reinvent Capital with Mark Pincus and Reid Hoffman, served as COO and chief legal officer of the family office Workplay Ventures, and helped Zynga with its turnaround. He studied at Middlebury and UVA Law." },
-  { name: "Erick Rabin", title: "General partner, GCVC; general counsel, Bilt", when: "Class 2 · Thursday, Jan 21", org: "GCVC", photo: "guests/erick-rabin.jpg", li: "https://www.linkedin.com/in/erick-rabin-472a9921/", bio: "General partner at GCVC, a venture fund backed by general counsels that invests in legal, regulatory and compliance technology. He is also general counsel and chief compliance officer of Bilt, and began his career at Davis Polk & Wardwell." },
+  { name: "Erick Rabin", title: "General partner, GCVC; general counsel, Bilt", when: "Class 2 · Thursday, Jan 21 · first half of class, from 4:30 pm, Room 206 · drinks Wednesday, Jan 20, 7 pm", org: "GCVC", photo: "guests/erick-rabin.jpg", li: "https://www.linkedin.com/in/erick-rabin-472a9921/", bio: "General partner at GCVC, a venture fund backed by general counsels that invests in legal, regulatory and compliance technology. He is also general counsel and chief compliance officer of Bilt, and began his career at Davis Polk & Wardwell." },
   { name: "Legal tech founder", org: "", li: "", placeholder: true, bio: "To be announced." },
   { name: "Megan Baier", title: "Co-CEO and chair, Wilson Sonsini", when: "Class 12 · Thursday, Apr 8 · 6 to 7 pm, Room 206 · dinner 7:30 pm", with: "Jamie Anderson", org: "Wilson Sonsini", photo: "guests/megan-baier.jpg", li: "https://www.linkedin.com/in/megan-baier-3389368/", bio: "Co-CEO and chairwoman of Wilson Sonsini. Based in New York, she has led many IPOs and public offerings, advises public companies on governance, and works with venture-backed companies as they grow." },
   { name: "Jamie Anderson", title: "Chief legal officer, Midi Health", when: "Class 12 · Thursday, Apr 8 · 6 to 7 pm, Room 206 · dinner 7:30 pm", photo: "guests/jamie-anderson.jpg", with: "Megan Baier", org: "Midi Health", li: "https://www.linkedin.com/in/jamie-anderson-6018b930/", bio: "Chief legal officer of Midi Health. A healthcare lawyer for more than 20 years, she was previously chief legal officer of Virta Health, spent nearly a decade at DaVita, rising to associate general counsel, and began her career at Akin Gump. She studied at George Washington University and American University’s Washington College of Law." },
@@ -276,8 +284,6 @@ window.GUESTS = [
   { name: "A VC coach", org: "", maybe: true, li: "", bio: "An executive coach to founders and venture investors. Likely Jerry Colonna, co-founder and CEO of Reboot and author of Reboot, or Alexis d’Amecourt, CEO of Mochary Method. To be confirmed." }
 ];
 
-/* The one-time Google Apps Script that builds the dinner sign-up form (also in dinners/setup-form.gs). */
-window.DINNER_SCRIPT = "/**\n * VC Law dinners: one-time setup.\n *\n * In the \"VC Law Dinners\" sheet: Extensions > Apps Script, paste this whole\n * file over what is there, save, choose \"setup\" in the toolbar and press Run.\n * Google asks you to allow access once. After that you never touch it again.\n *\n * What it does:\n *  - creates the sign-up form: their name, then five dropdowns to rank dinners 1 to 5\n *  - links the form to this sheet, so answers land in a \"Form Responses\" tab\n *  - fills the choices from the Dinners tab, and refreshes them every time\n *    you edit that tab\n *  - writes the form's link into cell D2 of the Dinners tab\n * Running setup again is safe: it reuses the same form.\n */\nvar DINNERS_TAB = 'Dinners';\nvar CHOICES = ['1st choice', '2nd choice', '3rd choice', '4th choice', '5th choice'];\n\nfunction setup() {\n  var ss = SpreadsheetApp.getActive();\n  var form;\n  var url = ss.getFormUrl();\n  if (url) {\n    form = FormApp.openByUrl(url);\n  } else {\n    form = FormApp.create('VC Law dinners: sign up');\n    form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());\n  }\n  form.setTitle('VC Law dinners: sign up');\n  form.setDescription('Put in your name, then rank the five dinners you would most like to attend, 1 being your favorite. Pick a different dinner in each box. Seats are assigned so that as many people as possible get one of their top choices. If you submit again, your latest answer counts.');\n  try { form.setRequireLogin(false); } catch (e) {}   // let students outside your organization answer\n  form.setCollectEmail(false);\n\n  // Build the questions: name, then 1st to 5th choice. Rebuilt if they don't match.\n  var titles = form.getItems().map(function (it) { return it.getTitle(); });\n  var want = ['Your name'].concat(CHOICES);\n  if (titles.join('|') !== want.join('|')) {\n    form.getItems().forEach(function (it) { form.deleteItem(it); });\n    form.addTextItem().setTitle('Your name').setRequired(true);\n    CHOICES.forEach(function (t) { form.addListItem().setTitle(t).setRequired(true); });\n  }\n  refreshChoices();\n\n  // Keep the choices in step with the Dinners tab.\n  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });\n  ScriptApp.newTrigger('refreshChoices').forSpreadsheet(ss).onEdit().create();\n  ScriptApp.newTrigger('refreshChoices').forSpreadsheet(ss).onChange().create();\n\n  ss.getSheetByName(DINNERS_TAB).getRange('D2').setValue(form.getPublishedUrl());\n  SpreadsheetApp.getUi().alert('Done. The form link is in cell D2 of the Dinners tab, and the course site will show it to students.');\n}\n\nfunction refreshChoices() {\n  var ss = SpreadsheetApp.getActive();\n  var url = ss.getFormUrl();\n  if (!url) return;\n  var sh = ss.getSheetByName(DINNERS_TAB);\n  var last = sh.getLastRow();\n  if (last \u003c 2) return;\n  var names = sh.getRange(2, 1, last - 1, 1).getValues()\n    .map(function (r) { return String(r[0]).trim(); })\n    .filter(function (n, i, a) { return n && a.indexOf(n) === i; });\n  if (!names.length) return;\n  var form = FormApp.openByUrl(url);\n  form.getItems(FormApp.ItemType.LIST).forEach(function (item) {\n    var list = item.asListItem();\n    if (CHOICES.indexOf(list.getTitle()) >= 0) list.setChoiceValues(names);\n  });\n}\n";
 
 /* Dinners as students see them on the sign-up page. The key must match the
    Guest column in the Google Sheet's Dinners tab exactly. */

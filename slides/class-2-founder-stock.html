@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Founder stock basics · Class 2 · Venture Capital Law</title>
+<title>Incorporation and Founder Stock · Class 2 · Venture Capital Law</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -64,18 +64,6 @@ h2{font-size:56px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
 .stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
-.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
-.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
-.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
-.pts>div.hot b{color:var(--red)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
-.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
-.vs>div .pill{margin-bottom:16px}
-.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
-.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
-.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
-.duo>div.r b{color:var(--red)}
-.duo.n3{gap:28px}.duo.n3>div b{font-size:78px}.duo.n4{gap:30px}.duo.n4>div b{font-size:72px}
 [data-step]{transition:opacity .35s}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
@@ -91,7 +79,7 @@ h2{font-size:56px}
 .vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
 .vest text{font:17px "Hanken Grotesk",sans-serif;fill:var(--mute)}.vest .lbl{font-size:18px;font-weight:700;fill:var(--ink)}
 table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
-table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
 .learn .foot{margin-top:auto}
@@ -99,6 +87,83 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 .learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
 .learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
 .learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
+.faces{justify-content:flex-start}
+.faces h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-.02em;margin:6px 0 0}
+.faces .fl{font-size:27px;line-height:1.3;margin:12px 0 0;max-width:56ch;opacity:.92}
+.fgrid{flex:1;display:grid;gap:26px;margin:30px 0 8px;min-height:0;align-content:center}
+.fgrid figure{margin:0;display:flex;flex-direction:column;min-width:0}.fgrid .ph{width:82%;margin:0 auto}
+.ph{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--d);isolation:isolate}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.35) brightness(1.18);mix-blend-mode:screen}
+.ph::after{content:"";position:absolute;inset:0;background:var(--l);mix-blend-mode:multiply;pointer-events:none}
+.ph .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 64px "Newsreader",Georgia,serif;color:var(--l);z-index:1}
+.ph.noimg::after{display:none}
+.fgrid figcaption{margin-top:14px;text-align:center}
+.fgrid figcaption b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;line-height:1.1}
+.fgrid figcaption span{display:block;font-size:18px;line-height:1.3;margin-top:4px;opacity:.85}
+.faces.n8 .fgrid{gap:20px 34px;margin-top:22px}.faces.n8 .ph{width:62%;margin:0 auto}.faces.n8 figcaption b{font-size:24px}.faces.n8 figcaption span{font-size:16px}
+.faces.blue{background:var(--blue);color:var(--sig);--l:var(--blue);--d:var(--sig)}
+.faces.red{background:var(--red);color:var(--wax);--l:var(--red);--d:var(--wax)}
+.faces.grey{background:var(--rest);color:var(--carbon);--l:var(--rest);--d:var(--carbon)}
+.faces .kick,.faces .pg,.faces .src,.faces .src a{color:inherit;opacity:.9}
+.faces.lime{background:var(--lime);color:var(--olive)}
+.dr{width:100%;aspect-ratio:1;background:currentColor;-webkit-mask:var(--img) center/contain no-repeat;mask:var(--img) center/contain no-repeat}
+.fgrid figure .dr{width:92%;margin:0 auto}
+.teams{justify-content:flex-start}
+.big .bcols.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:34px 36px}
+.big .bcols+.bpts.after{margin-top:40px}
+.big .bcols.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:34px 44px}
+.teams h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-.02em;margin:6px 0 0;max-width:20ch}
+.teams.grey{background:var(--rest);color:var(--carbon)}
+.teams .kick,.teams .pg,.teams .src{color:inherit;opacity:.9}
+.tblocks{flex:1;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;margin:34px 0 16px;min-height:0}
+.tb{background:rgba(48,58,62,.10);border-top:6px solid var(--carbon);border-radius:4px 4px 14px 14px;padding:24px 30px}
+.tt{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:52px;line-height:1;margin:0}
+.ts{font-size:21px;margin:8px 0 26px;opacity:.85}
+.tb ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}.tb ul.two{grid-template-columns:1fr 1fr;gap:22px 28px}
+.tb li b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:38px;line-height:1.1}
+.tb li span{display:block;font-size:21px;line-height:1.3;opacity:.85;margin-top:2px}
+.quote blockquote.withstats{font-size:46px;line-height:1.16;max-width:40ch}
+.qstats{display:flex;gap:56px;margin-top:40px;padding-top:26px;border-top:2px solid currentColor}
+.qstats div{max-width:15em;font-size:19px;line-height:1.3}
+.qstats b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:54px;line-height:1.05;margin-bottom:4px}
+.quote{justify-content:center;padding:56px 96px}
+.quote .kick{position:absolute;top:56px;left:96px;right:96px}
+.quote blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:80px;line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+.quote blockquote.long{font-size:64px;max-width:30ch}
+.quote .who{margin:40px 0 0;font-size:26px;font-weight:600}
+.quote .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.quote .foot,.quote .foot a,.quote .src,.quote .src a,.quote .pg,.quote .kick{color:inherit;opacity:.9}
+.quote.red{background:var(--red);color:var(--wax)}
+.quote.lime{background:var(--lime);color:var(--olive)}
+.quote blockquote.xl{font-size:50px;line-height:1.16;max-width:38ch}
+.quote.grey{background:var(--rest);color:var(--carbon)}
+.quote.navy{background:var(--sig);color:var(--blue)}
+.quote.blue{background:var(--blue);color:var(--sig)}
+.quote{justify-content:center;padding:56px 96px}
+.quote .kick{position:absolute;top:56px;left:96px;right:96px}
+.quote blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:80px;line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+.quote blockquote.long{font-size:64px;max-width:30ch}
+.quote .who{margin:40px 0 0;font-size:26px;font-weight:600}
+.quote .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.quote .foot,.quote .foot a,.quote .src,.quote .src a,.quote .pg,.quote .kick{color:inherit;opacity:.9}
+.quote.red{background:var(--red);color:var(--wax)}
+.quote.lime{background:var(--lime);color:var(--olive)}
+.quote blockquote.xl{font-size:50px;line-height:1.16;max-width:38ch}
+.quote.grey{background:var(--rest);color:var(--carbon)}
+.quote.navy{background:var(--sig);color:var(--blue)}
+.quote.blue{background:var(--blue);color:var(--sig)}
+.big{justify-content:center;padding:56px 96px}
+.big .kick{position:absolute;top:56px;left:96px;right:96px;color:inherit;opacity:.9}
+.big h2{font-size:96px;line-height:1.04;letter-spacing:-.02em;color:inherit;max-width:16ch;margin:0}
+.big .bpts{margin:40px 0 0;padding:0;list-style:none;font-size:34px;line-height:1.35;font-weight:500}
+.big .bpts li+li{margin-top:8px}
+.big .bcols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:48px;margin-top:56px}
+.big .bcols b{display:block;font-family:"Newsreader",Georgia,serif;font-size:56px;line-height:1;margin-bottom:14px}
+.big .bcols.stat b{font-size:120px;letter-spacing:-.02em}
+.big .bcols span{display:block;font-size:28px;line-height:1.3}
+.big .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.big .foot,.big .foot a,.big .src,.big .src a,.big .pg{color:inherit;opacity:.9}
+.big.red{background:var(--red);color:var(--wax)}.big.lime{background:var(--lime);color:var(--olive)}.big.grey{background:var(--rest);color:var(--carbon)}.big.navy{background:var(--sig);color:var(--blue)}.big.blue{background:var(--blue);color:var(--sig)}
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
 .title .lede{color:var(--sig);font-size:34px;max-width:30ch}
@@ -113,6 +178,149 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 #gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
 @media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
   .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+/* Class 2 additions: denser big slides */
+.big .bpts+.bcols{margin-top:44px}
+.big.dense h2{font-size:84px;max-width:20ch}
+.big.dense .bpts{margin-top:30px;font-size:30px}
+.big.dense .bcols{gap:40px;margin-top:44px}
+.big.dense .bcols b{font-size:44px;line-height:1.05}
+.big.dense .bcols span{font-size:27px}
+.big.has-side.on{display:grid}.big.has-side{grid-template-columns:1.25fr 1fr;column-gap:72px;align-content:center}
+.big.has-side .bmain{min-width:0}.big.has-side h2{font-size:80px;max-width:none}.big.has-side .bpts{font-size:30px}.big.has-side .bcols{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:40px}.big.has-side .bcols b{font-size:40px}.big.has-side .bcols span{font-size:25px}
+.bside{align-self:center;border-left:6px solid currentColor;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:0 18px 18px 0;padding:34px 38px}
+.bside .sk{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
+.bside blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.18;font-weight:500}
+.bside .who{margin:16px 0 0;font-size:20px;font-weight:600;opacity:.9}
+.bside .st{margin:0;font-size:30px;line-height:1.3;font-weight:500}
+.bside .flow{display:flex;flex-direction:column;gap:10px}
+.bside .flow div{font-size:27px;font-weight:600;padding:12px 18px;border:2px solid currentColor;border-radius:12px}
+.bside .flow i{font-style:normal;font-size:26px;text-align:center;line-height:1;opacity:.8}
+.bside .bars div{margin:0 0 16px}.bside .bars span{display:flex;justify-content:space-between;font-size:22px;font-weight:600;margin-bottom:6px}
+.bside .bars b{display:block;height:22px;background:currentColor;border-radius:4px}
+.bside .tl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:24px;line-height:1.25}.bside .tl b{font-family:"Newsreader",Georgia,serif;font-size:30px;white-space:nowrap}
+.big.div h2{font-size:120px;max-width:14ch}
+.big.div .bpts{font-size:40px}
+.learn li{font-size:34px;padding-top:13px}.learn ol{gap:14px}.learn h2{margin-bottom:22px}
+
+/* ---------- Design pass (critique fixes) ---------- */
+/* 1. Body copy on "big" slides is Hanken Grotesk, not the serif (the .big stat-number rule leaked into every big slide). */
+.slide.big{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.35;padding:56px 104px}
+.slide.big h2{font-family:"Newsreader",Georgia,serif}
+/* 2. One readable furniture scale: kicker, sources, page number. */
+.slide .kick{font-size:18px;letter-spacing:.09em;font-weight:700}
+.slide .src{font-size:17px;line-height:1.4;max-width:110ch}
+.slide .pg{font-size:18px;font-weight:600}
+.slide.big .kick,.quote .kick{top:52px;left:104px;right:104px}
+.slide.big .foot,.quote .foot{left:104px;right:104px;bottom:36px}
+/* 3. Consistent headline and body scale on content slides. */
+.slide.big h2{font-size:88px;line-height:1.02;max-width:17ch}
+.slide.big.dense h2{font-size:80px;max-width:20ch}
+.slide.big .bpts{font-size:34px;line-height:1.32;font-weight:500;margin-top:36px;max-width:58ch}
+.slide.big .bpts li+li{margin-top:14px}
+.slide.big.dense .bpts{font-size:30px;margin-top:26px}
+.slide.big .bpts.after{font-size:28px;margin-top:36px;padding-top:24px;border-top:2px solid currentColor;max-width:none}
+.slide.big.div h2{font-size:132px;max-width:14ch}
+.slide.big.div .bpts{font-size:40px;margin-top:40px}
+/* 4. Columns: each item sits under a rule, so grids read as a table, not loose text. */
+.slide.big .bcols{gap:40px;margin-top:48px}
+.slide.big .bpts+.bcols{margin-top:40px}
+.slide.big .bcols>div{border-top:3px solid currentColor;padding-top:18px}
+.slide.big .bcols b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:42px;line-height:1.06;margin-bottom:12px}
+.slide.big .bcols span{font-size:26px;line-height:1.32}
+.slide.big .bcols.grid4{gap:34px 36px}
+.slide.big .bcols.grid4 b{font-size:36px}
+.slide.big .bcols.grid4 span{font-size:24px}
+.slide.big .bcols.grid3{gap:36px 48px}
+.slide.big .bcols.grid3 b{font-size:38px}
+.slide.big .bcols.grid3 span{font-size:25px}
+/* 5. Side panels: a wider main column, a solid tinted panel, larger type. */
+.slide.big.has-side{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:64px}
+.slide.big.has-side h2{font-size:76px;max-width:none}
+.slide.big.has-side .bpts{font-size:29px;max-width:none}
+.slide.big.has-side .bcols{gap:30px 40px;margin-top:40px}
+.slide.big.has-side .bcols b{font-size:36px}
+.slide.big.has-side .bcols span{font-size:24px}
+.bside{border:0;border-radius:16px;background:color-mix(in srgb,currentColor 12%,transparent);padding:36px 40px}
+.bside .sk{font-size:17px;letter-spacing:.09em;opacity:1;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid currentColor}
+.bside .st{font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.2;font-weight:500}
+.bside blockquote{font-size:36px;line-height:1.2}
+.bside blockquote.doc{font-size:29px;line-height:1.36}
+.bside .who{font-size:19px;margin-top:18px}
+.bside .flow{gap:8px}
+.bside .flow div{font-size:28px;padding:16px 22px;border-width:3px;border-radius:12px}
+.bside .flow i{font-size:28px}
+.bside .bars div{margin:0 0 20px}.bside .bars div:last-child{margin:0}
+.bside .bars span{font-size:24px;margin-bottom:8px}
+.bside .bars b{height:30px;border-radius:4px}
+.bside .months{display:block;width:100%;height:auto;margin-top:8px}.bside .months rect{fill:currentColor}.bside .months path{stroke:currentColor;stroke-width:2}.bside .months text{font:600 21px "Hanken Grotesk",sans-serif;fill:var(--paper)}
+.bside .bars b[style="width:0%"]{height:2px;width:100%!important;opacity:.4}
+.bside .stack{display:flex;height:96px;gap:4px;margin:4px 0 22px}
+.bside .stack b{display:flex;align-items:flex-end;padding:10px 12px;border-radius:4px;background:currentColor}
+.bside .stack b+b{opacity:.55}.bside .stack b+b+b{opacity:.3}
+.bside .skey{display:grid;grid-template-columns:auto 1fr auto;gap:12px 14px;align-items:center;font-size:24px;font-weight:600}
+.bside .skey i{width:22px;height:22px;border-radius:4px;background:currentColor}
+.bside .skey i.o2{opacity:.55}.bside .skey i.o3{opacity:.3}
+.bside .skey em{font-style:normal;font-family:"Newsreader",Georgia,serif;font-size:30px}
+/* 6. Key concepts: larger list that uses the page. */
+.learn{padding:52px 104px 36px}
+.learn h2{font-size:76px;margin:6px 0 26px}
+.learn ol{flex:1;justify-content:space-between;gap:0;margin-bottom:22px}
+.learn li{font-size:38px;padding-top:14px;gap:34px}
+.learn li::before{font-size:24px;min-width:32px}
+/* 7. Quote slide: stats readable from the back. */
+.quote{padding:56px 104px}
+.quote blockquote.withstats{font-size:52px;line-height:1.16;max-width:36ch}
+.quote .who{font-size:26px;margin-top:30px}
+.qstats{gap:64px;margin-top:44px;padding-top:30px}
+.qstats div{font-size:23px;line-height:1.3;max-width:13em}
+.qstats b{font-size:72px;margin-bottom:8px}
+/* 8. Founder portraits: bigger drawings, clearer captions, the grid fills the slide. */
+.faces,.teams{padding:52px 104px 36px}
+.faces h2,.teams h2{font-size:80px;margin-top:8px}
+.faces .fl{font-size:30px;max-width:52ch}
+.fgrid{gap:28px;margin:24px 0 20px;align-content:end}
+.fgrid figure .dr{width:100%;max-height:420px}
+.fgrid figcaption{margin-top:18px;padding-top:16px;border-top:3px solid currentColor}
+.fgrid figcaption b{font-size:34px}
+.fgrid figcaption span{font-size:22px;opacity:1;margin-top:6px}
+/* Teams: two even blocks, names large enough to read. */
+.tblocks{grid-template-columns:1fr 1.55fr;gap:36px;margin:36px 0 20px}
+.tb{background:color-mix(in srgb,var(--carbon) 10%,transparent);border-top:6px solid var(--carbon);border-radius:4px 4px 16px 16px;padding:28px 36px}
+.tt{font-size:56px}
+.ts{font-size:22px;opacity:1;margin:10px 0 24px;padding-bottom:20px;border-bottom:2px solid currentColor}
+.tb ul{gap:20px}.tb ul.two{gap:20px 36px}
+.tb li b{font-size:36px}
+.tb li span{font-size:22px;opacity:1;margin-top:4px}
+/* Founder split: three pies with a caption under each. */
+.slide.big.split{justify-content:flex-start;padding-top:52px}
+.slide.big.split .bmain{margin-top:64px}
+.slide.big.split h2{font-size:76px;max-width:none}
+.pies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px;margin-top:40px}
+.pies figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pies .pie{width:300px;height:300px;display:block}
+.pies .pie text{font:700 36px "Hanken Grotesk",sans-serif}
+.pies figcaption{align-self:stretch;margin-top:26px;padding-top:16px;border-top:3px solid currentColor}
+.pies figcaption b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:40px;line-height:1.08;margin-bottom:8px}
+.pies figcaption span{display:block;font-size:25px;line-height:1.3}
+.slide.big.split .bpts.after{font-size:28px;margin-top:34px;padding-top:0;border-top:0;max-width:none}
+/* Class 3 readability fix, ported: dividers on one line; on navy, blue for headlines, labels and rules, paper for what you read. */
+.slide.big.div h2{font-size:120px;max-width:none;white-space:nowrap}
+.slide.big.navy .bpts,.slide.big.navy .bcols span,.slide.big.navy .bside .st,.slide.big.navy .bside blockquote,.slide.big.navy .bside .tl span,.slide.big.navy .bside .skey span,.slide.big.navy .bside .bars em{color:var(--paper)}
+.slide.big.navy .bcols>div,.slide.big.navy .bpts.after{border-color:var(--blue)}
+.slide.big.navy .bside{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.slide.big.navy .bside .who{color:var(--paper);opacity:.8}
+.slide.big.navy .foot,.slide.big.navy .src,.slide.big.navy .src a,.slide.big.navy .pg{color:var(--paper);opacity:.75}
+.slide.big.navy .kick{opacity:1}
+.quote.navy blockquote,.quote.navy .who,.quote.navy .qstats span{color:var(--paper)}
+.quote.navy .qstats{border-top-color:var(--blue)}
+.quote.navy .foot,.quote.navy .foot a,.quote.navy .src,.quote.navy .src a,.quote.navy .pg{color:var(--paper);opacity:.75}
+.quote.navy .kick{opacity:1}
+/* White body text on red and blue too: headlines and labels stay dark, what you read is paper. */
+.slide.big.red .bpts,.slide.big.red .bcols span,.slide.big.red .bside .st,.slide.big.red .bside blockquote,.slide.big.red .bside .tl span,.slide.big.red .bside .skey span,.slide.big.red .bside .bars em,.slide.big.red .bside .flow div,.slide.big.red .bcols em.bx,
+.slide.big.blue .bpts,.slide.big.blue .bcols span,.slide.big.blue .bside .st,.slide.big.blue .bside blockquote,.slide.big.blue .bside .tl span,.slide.big.blue .bside .skey span,.slide.big.blue .bside .bars em,.slide.big.blue .bside .flow div,.slide.big.blue .bcols em.bx{color:var(--paper)}
+.slide.big.red .bside .who,.slide.big.blue .bside .who,.quote.red .who,.quote.blue .who{color:var(--paper);opacity:.85}
+.quote.red blockquote,.quote.blue blockquote{color:var(--paper)}
+.slide.big.red .bnote,.slide.big.blue .bnote,.slide.big.red .bpts.after li,.slide.big.blue .bpts.after li{color:var(--paper)}
 </style>
 </head>
 <body>
@@ -124,6 +332,8 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 <script>
 /* ---------- Data. Every figure is from the source cited on its slide. ---------- */
 const S = {
+  cginc: ["Cooley GO, Incorporation Package (Delaware)", "https://www.cooleygo.com/documents/incorporation-package-delaware/"],
+  pc: ["Patrick Collison, post on X (Dec. 19, 2026)", "https://x.com/patrickc/status/2134345148951916692"],
   irc: ["26 U.S.C. § 83 (the § 83(b) election)", "https://www.law.cornell.edu/uscode/text/26/83"],
   reg: ["Treas. Reg. § 1.83-2 (30 days, filed with the IRS)", "https://www.law.cornell.edu/cfr/text/26/1.83-2"],
   dgcl: ["8 Del. C. § 202 (restrictions on transfer of stock)", "https://delcode.delaware.gov/title8/c001/sc05/index.html"],
@@ -134,122 +344,58 @@ const S = {
   gund: ["Gunderson Dettmer, Founder Equity Split Report (Apr. 2025)", "https://www.gunder.com/a/web/tcrpquDMkoQwUmZob1TeFr/gunderson-founder-equity-split-report-apr2025-final.pdf"]
 };
 
-/* Vesting chart: 4 years, 1-year cliff, monthly after. */
-function vest() {
-  const X = (m) => 70 + m * 15.5, Y = (p) => 300 - p * 2.6, v = (m) => m < 12 ? 0 : Math.min(100, 25 + (m - 12) * 75 / 36);
-  let d = `M${X(0)},${Y(0)} L${X(12)},${Y(0)}`; for (let m = 12; m <= 48; m++) d += ` L${X(m)},${Y(v(m))}` + (m < 48 ? ` L${X(m + 1)},${Y(v(m))}` : "");
-  const mark = (m, step, txt) => { const ty = m < 12 ? Y(62) : Y(100) + 20; return `<g data-step="${step}" data-tip="${txt}"><line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(100)}" stroke="#EA342A" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${X(m)}" cy="${Y(v(m))}" r="7" fill="#EA342A" stroke="#fff" stroke-width="2"/><text class="lbl" x="${X(m) + 10}" y="${ty}">Leaves at month ${m}</text><text x="${X(m) + 10}" y="${ty + 20}">${m < 12 ? "0% vested: all" : Math.round(v(m)) + "% vested, keeps it;"}</text><text x="${X(m) + 10}" y="${ty + 40}">${m < 12 ? "bought back at cost" : "rest bought back at cost"}</text></g>`; };
-  return `<svg class="vest" viewBox="20 30 830 300" style="width:100%;flex:1;min-height:0" role="img" aria-label="Share of founder stock vested by month: 0% until the 12-month cliff, then 25%, then monthly to 100% at 48 months">
-    ${[0, 25, 50, 75, 100].map((p) => `<line x1="${X(0)}" x2="${X(48)}" y1="${Y(p)}" y2="${Y(p)}" stroke="#A9B0B2" stroke-width="1"/><text x="${X(0) - 10}" y="${Y(p) + 5}" text-anchor="end">${p}%</text>`).join("")}
-    ${[0, 12, 24, 36, 48].map((m) => `<text x="${X(m)}" y="${Y(0) + 26}" text-anchor="middle">${m === 0 ? "Month 0" : m}</text>`).join("")}
-    <path d="${d}" fill="none" stroke="#467DFF" stroke-width="3"/>
-    <text class="lbl" x="${X(12) + 8}" y="${Y(8)}">← The cliff: 25% at month 12</text>
-    ${mark(8, 1, "Month 8: before the cliff, nothing has vested")}${mark(20, 2, "Month 20: 25% plus 8/36 of 75%, about 42%")}
-  </svg>`;
-}
-/* Paired bars. rows: {l: label, a: [groupLabel, focusShare, focusText, restText], b: [resultLabel, share, text, restText], h: true for red} */
-function pairs(rows) {
-  const bar = (pct, ft, rt, h, tip) => {
-    const small = pct < 9;
-    if (small) return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"} out" style="flex:0 0 ${Math.max(pct, .5)}%"></i><i class="r rs" style="flex:1">${ft}</i></div>`;
-    return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"}" style="flex:0 0 ${pct}%">${ft}</i>${pct < 99.5 ? `<i class="r" style="flex:1">${rt || ""}</i>` : ""}</div>`;
-  };
-  return `<div class="prs">${rows.map((r) => `<div class="pr"${r.step ? ` data-step="${r.step}"` : ""}><div class="pl">${r.l}</div>
-    <div class="pb"><span>${r.a[0]}</span>${bar(r.a[1], r.a[2], r.a[3], r.h, r.a[4] || "")}</div>
-    <div class="pb"><span>${r.b[0]}</span>${bar(r.b[1], r.b[2], r.b[3], r.h, r.b[4] || "")}</div></div>`).join("")}</div>`;
-}
-/* Columns. d: [{x, v, parts:[[value, cls, tip]], lab}] */
-function cols(d, max, fmt) {
-  return `<div class="cols">${d.map((c) => `<div class="col"${c.step ? ` data-step="${c.step}"` : ""} data-tip="${c.tip || ""}"><div class="v">${c.lab || fmt(c.v)}</div><div class="stk" style="height:${(c.v / max) * 86}%">${(c.parts || [[c.v, c.cls || ""]]).map(([v, cls]) => `<b class="${cls || ""}" style="flex:${v} 1 0"></b>`).join("")}</div></div>`).join("")}</div><div class="xl">${d.map((c) => `<span${c.step ? ` data-step="${c.step}"` : ""}>${c.x}</span>`).join("")}</div>`;
-}
-const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
-const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
-const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
-const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
+/* Sources: an S key becomes a link; any other string is plain text. */
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => S[x] ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x).join("; ")}.</p>`;
 
-const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
-const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
-const DUO = (items, note) => `<div class="duo n${items.length}">${items.map(([big, small, r], i) => `<div${r ? ' class="r"' : ""}${i ? ` data-step="${i}"` : ""}><b>${big}</b>${small}</div>`).join("")}</div>${note ? `<p class="callout" data-step="${items.length}">${note}</p>` : ""}`;
+/* Every slide shows all at once: no step reveals. */
+/* Side panel: a supporting point, a pull quote, or a simple diagram, on slides where one helps. */
+// One bar a month: what is still unvested. Nothing vests before the cliff, then 1/n each month
+const months = (n, cliff) => { const w = 480 / n, at = (m) => (m < cliff ? 1 : (n - m) / n); return `<svg class="months" viewBox="0 0 480 372" role="img" aria-label="Unvested shares stay at 100% until month ${cliff}, drop to 75%, then fall by one forty-eighth each month to none at month ${n}">${Array.from({ length: n }, (_, m) => { const h = 300 * at(m); return `<rect x="${m * w + 1}" y="${330 - h}" width="${w - 2}" height="${h}"/>`; }).join("")}<path d="M0 331H480"/><text x="0" y="22">Day 1: 100%</text><text x="${cliff * w + 8}" y="52">Month ${cliff}, the cliff:</text><text x="${cliff * w + 8}" y="78">25% vests at once</text><text x="${24 * w + 8}" y="${330 - 150 - 8}">Then 1/48 a month</text><text x="480" y="362" text-anchor="end">Month ${n}: 0%</text></svg>`; };
+const side = (a) => `<aside class="bside">${a.k ? `<p class="sk">${a.k}</p>` : ""}${a.months ? months(...a.months) : ""}${a.q ? `<blockquote${a.q.length > 160 ? ' class="doc"' : ""}>“${a.q}”</blockquote><p class="who">${a.who || ""}</p>` : ""}${a.t ? `<p class="st">${a.t}</p>` : ""}${a.flow ? `<div class="flow">${a.flow.map((x) => `<div>${x}</div>`).join("<i>↓</i>")}</div>` : ""}${a.bars && a.stack ? `<div class="stack">${a.bars.map(([l, v]) => `<b style="flex:${v}"></b>`).join("")}</div><div class="skey">${a.bars.map(([l, v, n], j) => `<i class="o${j + 1}"></i><span>${l}</span><em>${n || ""}</em>`).join("")}</div>` : ""}${a.bars && !a.stack ? `<div class="bars">${a.bars.map(([l, v, n]) => `<div><span><em style="font-style:normal">${l}</em><em style="font-style:normal">${n || ""}</em></span><b style="width:${v}%"></b></div>`).join("")}</div>` : ""}${a.tl ? `<div class="tl">${a.tl.map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}</aside>`;
+/* Founder-split pie: slices from the top, clockwise; largest dark, then mid, then paper. */
+const pie = (v) => { const R = 150, c = 160, t = v.reduce((a, b) => a + b, 0), fill = ["#450A10", "#8E1F1A", "#EFEFEC"], ink = ["#EFEFEC", "#EFEFEC", "#450A10"]; let a0 = -Math.PI / 2, out = "", lab = "";
+  v.forEach((x, j) => { const a1 = a0 + (x / t) * 2 * Math.PI, P = (a, r) => [(c + r * Math.cos(a)).toFixed(2), (c + r * Math.sin(a)).toFixed(2)], [x0, y0] = P(a0, R), [x1, y1] = P(a1, R), [lx, ly] = P((a0 + a1) / 2, R * 0.6);
+    out += `<path d="M${c} ${c}L${x0} ${y0}A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}Z" fill="${fill[j]}" stroke="#EA342A" stroke-width="5" stroke-linejoin="round"/>`;
+    lab += `<text x="${lx}" y="${ly}" fill="${ink[j]}" text-anchor="middle" dominant-baseline="central">${x}%</text>`; a0 = a1; });
+  return `<svg class="pie" viewBox="0 0 320 320" role="img" aria-label="${v.join(" / ")} percent">${out}${lab}</svg>`; };
 const SLIDES = [
-  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 2</span></p><h1>Founder stock basics</h1><p class="lede">Forming the company and giving the founders their stock.</p><p class="meta">Thursday, January 21, 2027 · Incorporation, Founder Equity, and IP</p>` },
-  { cls: "learn", items: ["You represent the company, not the founders","Form a Delaware C corp","The first cap table and the board","Founder stock: a nominal price, 4-year vesting, a 1-year cliff","The 83(b) election: 30 days","Acceleration, transfer limits and IP assignment"] },
-
-
-  { k: "The client", h: "You represent the company.",
-    lede: "Not the founders. Say so on day one.",
-    chart: P([["The company", "Is the client"], ["The founders", "Are its first constituents"], ["Work through the CEO", "One point of contact", 3, true]]),
-    disc: ["p1", ["What are your first three questions?", "A founder calls you alone. Now what?"]],
-    src: "" },
-
-  { k: "The entity", h: "Form a Delaware C corp.",
-    lede: "Still the default for venture-backed startups.",
-    chart: P([["Investors expect it", "Preferred stock, standard forms"], ["Settled law", "Courts and cases founders can rely on"], ["QSBS", "C corps only", 3, true]]),
-    disc: ["p2", ["Why not an LLC?", "Why not Texas or Nevada?"]],
-    src: src("cartade", "mondaq") },
-
-  { k: "The cap table", h: "Who owns what, on day one.",
-    lede: "Founders, a pool, and room to grow.",
-    chart: P([["Founders","Common stock, split by agreement"],["The pool","Reserved for future employees"],["Authorized","More than you issue, to leave room",3,true]]),
-    disc: ["p3", ["How should founders split the stock?", "Why set aside a pool now?"]],
-    src: src("gund") },
-
-  { k: "The board", h: "The board runs the company.",
-    lede: "Stockholders elect it. It runs everything else.",
-    chart: P([["Elects the officers", "CEO, CTO and the rest"], ["Approves the big things", "Stock, deals, budgets"], ["At formation", "Usually the founders", 3, true]]),
-    disc: ["p4", ["Who controls the board controls what?", "Who should sit on it at formation?"]],
-    src: "" },
-
-  { k: "The price", h: "Founders pay almost nothing.",
-    lede: "The company is worth almost nothing on day one.",
-    chart: DUO([["$0.0001", "a typical price a share"], ["$400", "for 4 million shares", true]], "Buy now, while it’s cheap. The price only goes up."),
-    disc: ["p1", ["Why does the price matter so much?", "Can a founder pay with code instead of cash?"]],
-    src: src("irc") },
-
-  { k: "Vesting", h: "Founders vest too.",
-    lede: "Four years, one-year cliff. Unvested shares can be bought back.",
-    chart: `${vest()}`,
-    disc: ["p2", ["Why would founders agree to vest?", "A founder leaves in month 6. What do they keep?"]],
-    src: src("gund") },
-
-  { k: "The 83(b)", h: "File the 83(b). 30 days.",
-    lede: "Pay tax now on almost nothing, not later on a lot.",
-    chart: VS(["With an 83(b)", "b", ["Taxed now", "On about $0", "Future growth: capital gain"]], ["Without", "r", ["Taxed as shares vest", "On what they’re worth then", "On stock you can’t sell"]]),
-    disc: ["p3", ["Why is the tax $0 with the election?", "What if you miss the 30 days?"], "No extensions. No fixes."],
-    src: src("irc", "reg") },
-
-  { k: "Transfer limits", h: "Founder stock can’t be sold freely.",
-    lede: "Keeps strangers off the cap table.",
-    chart: P([["Company consent", "Before any sale"], ["Right of first refusal", "The company can buy first"], ["Why", "A clean cap table for investors", 3, true]]),
-    disc: ["p4", ["Why would a founder agree to this?", "Who wants to buy founder stock?"]],
-    src: src("dgcl") },
-
-  { k: "Acceleration", h: "What happens to vesting in a sale?",
-    lede: "Single trigger or double trigger.",
-    chart: VS(["Single trigger", "r", ["Vests on the sale", "Buyers dislike it", "Uncommon"]], ["Double trigger", "b", ["Sale, then fired", "Protects the founder", "Market"]]),
-    disc: ["p1", ["Why does a buyer care?", "Which should a founder ask for?"]],
-    src: "" },
-
-  { k: "IP", h: "The company has to own the IP.",
-    lede: "Every founder signs it over.",
-    chart: P([["Every founder", "Assigns inventions to the company"], ["Before stock issues", "No IP, no stock"], ["Watch for", "Universities and old employers", 3, true]]),
-    disc: ["p2", ["A founder built it in a university lab. Now what?", "Why would an investor walk away over this?"]],
-    src: "" },
-
-  { k: "Keep it standard", h: "Standard terms save fights.",
-    lede: "Custom terms cost money later.",
-    chart: P([["Milestone vesting", "Who decides when it’s hit?"], ["Online templates", "Hidden traps"], ["Standard terms", "What investors expect", 3, true]]),
-    disc: ["p3", ["A founder signed an online template. Now what?", "What’s wrong with milestone vesting?"], "Next: practice inbox."],
-    src: src("carta") }
+  { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 2</span></p><h1>Incorporation and Founder Stock</h1><p class="lede">Forming the company and giving the founders their stock.</p><p class="meta">Thursday, January 21, 2027 · Incorporation and Founder Stock</p>` },
+  { cls: "learn", items: ["You represent the company, not the founders", "A Delaware C corp: authorized v. issued shares", "Founder stock: common stock at a nominal price", "Boilerplate v. negotiated", "File the 83(b) within 30 days", "QSBS: tax-free gain on C corp stock", "Vesting: the company can buy back unvested shares at cost", "Acceleration: double trigger, not single"] },
+  { cls: "quote", c: "navy", k: "Starting a company", q: "Starting a company is one of the great acts of autonomy and self-authorship, and almost always the path to diffusion of useful new ideas across the economy. Atlas’s patron saints are Hayek and Schumpeter.", who: "Patrick Collison, on ten years of Stripe Atlas", stats: [["120K+", "businesses started on Atlas since 2016"], ["~31%", "of new Delaware corporations, as of Nov. 2026"], ["28%", "of newer startups spend over half their opex on AI tokens"]], src: src("pc") },
+  { cls: "faces", c: "lime", k: "The founder", h: "It starts with a founder.", lede: "Cities, countries and companies all begin with one person, or a few, who decide to build something new.", src: `<p class="src">Drawn from photos on Wikimedia Commons; Aeneas from Bernini’s statue</p>`, people: [["Aeneas", "aeneas", "Fled Troy; founder of Rome’s line"], ["George Washington", "washington", "A founder of the United States"], ["Steve Jobs", "jobs", "Co-founder, Apple"], ["Alex Karp", "karp", "Co-founder and CEO, Palantir"]] },
+  { cls: "teams", c: "grey", k: "The founder · The team", h: "The founders assemble a team of co-founders.", blocks: [{ t: "Anduril", s: "Founded 2017 · defense technology", p: [["Palmer Luckey", "Founder of Oculus"], ["Trae Stephens", "Partner, Founders Fund; executive chairman"], ["Brian Schimpf", "CEO; from Palantir"], ["Matt Grimm", "COO; from Palantir"]] }, { t: "Anthropic", s: "Founded 2021 · AI safety and research", p: [["Dario Amodei", "CEO"], ["Daniela Amodei", "President"], ["Jared Kaplan", ""], ["Sam McCandlish", ""], ["Tom Brown", ""], ["Chris Olah", ""], ["Jack Clark", ""], ["Ben Mann", ""]] }] },
+  { cls: "big", c: "red", div: true, k: "Incorporation · Part 1", h: "Part 1: Incorporation", pts: ["The main questions when you form the company."] },
+  { cls: "big", c: "navy", dense: true, grid4: true, k: "Incorporation · The questions", h: "The main questions when you incorporate.", cols: [["Who is the client?", "The company, not any one founder"], ["What entity, and where?", "A Delaware C corporation"], ["How many shares?", "Authorize more than you issue"], ["How is it split?", "Among the founders, plus a pool for hires"], ["Who is on the board?", "At formation, usually the founders"], ["Who owns the IP?", "The company. Every founder assigns it"], ["What do founders pay?", "A nominal price, with vesting and an 83(b)"]] },
+  { cls: "big", c: "blue", k: "Incorporation · The board", h: "The board runs the company.", pts: ["Stockholders elect the board; the board manages everything else.", "The board issues stock, adopts the pool, appoints officers.", "At formation: usually the founders."], src: src("DGCL §§ 141(a), 142, 152") },
+  { cls: "big", c: "lime", dense: true, k: "Incorporation · Documents", h: "Formation is a short stack of documents.", cols: [["Charter", "Name, authorized shares, par value"], ["Bylaws", "How the board and stockholders act"], ["Board consent", "Officers, stock issuances, the pool"], ["Founder papers", "Stock purchase agreement and IP assignment"]] },
+  { cls: "big", c: "navy", k: "Incorporation · The client", h: "You represent the company.", cols: [["The client", "The company, not any one founder"], ["The founders", "Its first stockholders; they may need their own lawyers"], ["Day to day", "Work through the CEO, one point of contact"]], src: src("ABA Model Rule 1.13 (organization as client)"), aside: { k: "Why it matters", t: "If the founders fall out, you can’t take sides. The company is still your client." } },
+  { cls: "big", c: "grey", k: "Incorporation · The entity", h: "A Delaware C corporation.", cols: [["C corporation", "Investors buy preferred stock; options are simple; only C corp stock can qualify for QSBS"], ["Delaware", "What investors expect: settled law and an expert Court of Chancery"], ["Not an LLC", "Pass-through tax, but investors and funds avoid it"], ["Still local", "Operate in Colorado by registering as a foreign corporation"]], src: src("IRC § 1202(c), (d)"), aside: { k: "Why it matters", t: "Investors’ lawyers already know Delaware law. Familiar law means a faster, cheaper deal." } },
+  { cls: "big", c: "blue", dense: true, k: "Incorporation · Shares", h: "Authorized v. issued shares.", aside: { k: "10,000,000 authorized", stack: true, bars: [["Issued to founders", 80, "8M"], ["Reserved for the pool", 10, "1M"], ["Unissued headroom", 10, "1M"]] }, cols: [["Authorized", "The most the company may issue, set in the charter. More takes a charter amendment and a stockholder vote"], ["Issued", "Shares actually sold to someone: here, 8,000,000 to the founders"], ["Reserved", "Set aside for the option pool, typically 10% to 15%"], ["Par value", "Tiny ($0.00001); the price must be at least par"]], src: src("DGCL §§ 102(a)(4), 152, 153, 242") },
+  { cls: "big", c: "lime", k: "Incorporation · IP", h: "The company must own the IP.", pts: ["Every founder assigns past and future inventions to the company.", "Signed before, or with, the stock purchase.", "Watch for universities and former employers."] },
+  { cls: "big", c: "red", div: true, k: "Founder stock · Part 2", h: "Part 2: Founder stock", pts: ["What founders get, and what’s actually negotiated."] },
+  { cls: "big", c: "navy", dense: true, k: "Founder stock · What’s negotiated", h: "Boilerplate v. negotiated.", pts: ["Most of the paperwork is standard. What gets negotiated is vesting, and how much each founder gets."], cols: [["Boilerplate", "Price, repurchase at cost, ROFR, lock-up, legends, spousal consent, IP assignment, the 83(b)"], ["Negotiated: vesting", "The schedule, the cliff, vesting credit, acceleration, what “cause” means"], ["Negotiated: how much", "The founders decide the split, not the lawyer. You can flag what looks off."]], pts2: ["<b>Employment agreements?</b> Generally no. Founders work at will.", "<b>Acceleration if fired?</b> Generally no. The company needs that stock to hire a replacement."] },
+  { cls: "big", c: "grey", k: "Founder stock · The price", h: "Founders buy common stock, cheap.", pts: ["Cheap now, because the company is worth almost nothing on day one.", "Issue it as soon as possible, ideally before you raise money. After that, the price goes up."], cols: [["Price", "$0.0001 a share"], ["Total", "$400 for 4,000,000 shares"], ["Payment", "Cash, or cash plus the founder’s existing IP"]], src: src("DGCL § 152 (board sets the consideration)"), aside: { k: "The math", t: "4,000,000 shares × $0.0001 = $400" } },
+  { cls: "big", c: "red", split: true, k: "Founder stock · The split", h: "Three founders, three ways to split.", pies: [["Equal", [33, 33, 33], "Common and easy. It can skip the hard talk about who does what."], ["A clear leader", [50, 25, 25], "The CEO holds the most. Investors look for a clear leader."], ["By contribution", [45, 35, 20], "Tracks the idea, the work so far, and full time or not."]], pts2: ["Split by contribution and commitment. Vesting protects whoever stays; the option pool is separate."] },
+  { cls: "big", c: "blue", k: "Founder stock · Transfer limits", h: "Founder stock can’t be sold freely.", pts: ["Board consent before any transfer.", "Right of first refusal: the company can buy first, at the same price.", "Lock-up after an IPO; a legend on the stock gives notice."], src: src("dgcl") },
+  { cls: "big", c: "lime", k: "Founder stock · The 83(b)", h: "The 83(b): file within 30 days.", pts: ["Unvested stock is taxed as it vests, on what it is worth then, as ordinary income (§ 83(a)).", "The 83(b) election moves the tax to the day you buy. Pay full value, and the tax is $0.", "30 days from the purchase. No extensions, no fixes.", "Without it: 1,000,000 shares vest when each is worth $1, so $1,000,000 of income, and no cash to pay the tax."], src: src("irc", "reg"), aside: { k: "With the election", flow: ["Buy: taxed on $0", "Shares vest: no tax", "Sell: capital gain"] } },
+  { cls: "big", c: "navy", dense: true, k: "Founder stock · QSBS", h: "QSBS: up to $15M of gain, tax-free.", pts: ["Section 1202. Stock of a C corp, bought from the company, not on the market."], cols: [["Small", "$75M or less in gross assets when the stock is issued"], ["Active", "Not law, medicine, finance or consulting"], ["Held", "50% tax-free after 3 years, 75% after 4, 100% after 5"], ["Capped", "The greater of $15M or 10x what you paid"]], pts2: ["For a VC, 10x is what matters: a fund that puts in $5M can exclude up to $50M of gain.", "Both the $15M cap and the $75M test are indexed for inflation, starting in 2027."], src: src("IRC § 1202(b)(4), (d)(4), for stock issued after July 4, 2025") },
+  { cls: "big", c: "red", div: true, k: "Vesting · Part 3", h: "Part 3: Vesting", pts: ["What it is, the questions to ask, and what’s market."] },
+  { cls: "big", c: "blue", dense: true, k: "Vesting · What it means", h: "Vesting: 4&nbsp;years, 1-year cliff.", pts: ["Founders own all their shares on day one.", "If a founder leaves, the company can buy back the unvested shares at what the founder paid. Vested shares stay with the founder.", "It protects the founders who stay.", "In the document: “One-fourth of the Shares shall vest on the first anniversary… and one forty-eighth… on the last day of each month thereafter.”"], aside: { k: "Unvested shares the company can buy back", months: [48, 12] } },
+  { cls: "big", c: "navy", grid3: true, k: "Vesting · The questions", h: "The questions for vesting.", cols: [["When does it start?", "The vesting commencement date"], ["Cliff or no cliff?", "And how long"], ["Even or back-weighted?", "Monthly, or more in later years"], ["Time or milestones?", "Months served, or events hit"], ["Acceleration or not?", "Full, partial, or none"], ["Single or double trigger?", "A sale alone, or a sale plus a firing"]] },
+  { cls: "big", c: "grey", dense: true, grid3: true, k: "Vesting · The answers", h: "What’s market.", cols: [["Start date", "Incorporation, or earlier to credit work already done. Market: when the founder started full time"], ["Cliff", "A 1-year cliff is the default. Founders often get none, or credit instead"], ["Schedule", "Back-weighted (10/20/30/40%) is for employees. Founders: monthly"], ["Milestones", "Disfavored: who decides one was hit? Investors reset them to time"], ["Acceleration", "Usually partial: 25% to 50% of unvested, or 12 months"], ["Trigger", "Double trigger. Single trigger is rare; buyers dislike it"]] },
+  { cls: "big", c: "red", dense: true, k: "Vesting · Examples", h: "Three founders leave.", pts: ["Each bought 4,000,000 shares for $400."], cols: [["Month 6, with a cliff", "Nothing vested. The company buys back all 4,000,000 for $400"], ["Month 18, with a cliff", "1,500,000 vested and kept. The company buys back 2,500,000 at cost"], ["Month 6, no cliff", "500,000 vested and kept (6/48). No cliff is common for founders"]] },
+  { cls: "big", c: "navy", k: "Vesting · Acceleration", h: "Acceleration on a sale.", pts: ["What happens to a founder’s unvested shares when the company is sold?"], cols: [["No acceleration", "Nothing speeds up. Shares keep vesting only if the founder stays"], ["Single trigger", "The sale alone vests them. Rare: buyers dislike it"], ["Double trigger", "The sale, then the founder is let go within ~12 months. Market"]] },
+  { cls: "big", c: "blue", k: "For Class 3 · Your turn", h: "Now make the documents.", src: src("cginc"), cols: [["Fill it out", "Cooley GO’s Delaware incorporation generator, with the facts of our case"], ["Read them", "Every document, start to finish"], ["Bring them", "With one question, and one thing you would change"]], pts2: ["Class 3 opens with your documents. This is practice: don’t sign or file anything."] }
 ];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");
-/* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
-const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
+const pg = (i) => `<span class="pg">${i + 1} / ${SLIDES.length}</span>`;
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
-  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 2 · Founder stock basics · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
-  `<section class="slide"><p class="kick"><span>Class 2 · Founder stock basics · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
-   <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
-   <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
+  s.cls === "quote" ? `<section class="slide quote ${s.c}"><p class="kick"><span>Class 2 · ${s.k}</span><span></span></p><blockquote${s.stats ? ' class="withstats"' : s.q.length > 300 ? ' class="xl"' : s.q.length > 110 ? ' class="long"' : ""}>“${s.q}”</blockquote><p class="who">${s.who}</p>${s.stats ? `<div class="qstats">${s.stats.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>` : ""}<div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>` :
+  s.cls === "faces" ? `<section class="slide faces ${s.c}"><p class="kick"><span>Class 2 · ${s.k}</span><span></span></p><h2>${s.h}</h2>${s.lede ? `<p class="fl">${s.lede}</p>` : ""}<div class="fgrid" style="grid-template-columns:repeat(${s.people.length},1fr)">${s.people.map(([n, f, c]) => `<figure><div class="dr" style="--img:url('img/founders/${f}-sketch.png')" role="img" aria-label="${n}"></div><figcaption><b>${n}</b><span>${c}</span></figcaption></figure>`).join("")}</div><div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>` :
+  s.cls === "teams" ? `<section class="slide teams ${s.c}"><p class="kick"><span>Class 2 · ${s.k}</span><span></span></p><h2>${s.h}</h2><div class="tblocks">${s.blocks.map((b) => `<div class="tb"><p class="tt">${b.t}</p><p class="ts">${b.s}</p><ul class="${b.p.length > 5 ? "two" : ""}">${b.p.map(([n, r]) => `<li><b>${n}</b>${r ? `<span>${r}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div><div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>` :
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 2 · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span>${pg(i)}</div></section>` :
+  `<section class="slide big ${s.c}${s.dense ? " dense" : ""}${s.div ? " div" : ""}${s.aside ? " has-side" : ""}${s.split ? " split" : ""}"><p class="kick"><span>Class 2 · ${s.k}</span><span></span></p><div class="bmain"><h2>${s.h}</h2>${s.pies ? `<div class="pies">${s.pies.map(([t, v, c]) => `<figure>${pie(v)}<figcaption><b>${t}</b><span>${c}</span></figcaption></figure>`).join("")}</div>` : ""}${s.pts ? `<ul class="bpts">${s.pts.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.cols ? `<div class="bcols${s.stat ? " stat" : ""}${s.grid4 ? " grid4" : ""}${s.grid3 ? " grid3" : ""}">${s.cols.map(([h, t]) => `<div><b>${h}</b><span>${t}</span></div>`).join("")}</div>` : ""}${s.pts2 ? `<ul class="bpts after">${s.pts2.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}</div>${s.aside ? side(s.aside) : ""}<div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
 const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
 let cur = 0, step = 0;

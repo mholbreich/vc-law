@@ -64,23 +64,6 @@ h2{font-size:56px}
 .big{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;color:var(--sig)}
 .stat{display:flex;gap:44px;margin:6px 0 14px}.stat div{font-size:19px;line-height:1.3;color:var(--mute);max-width:14em}.stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:54px;color:var(--ink);line-height:1.05}
 .callout{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;font-size:21px;line-height:1.35;border-radius:0 8px 8px 0;margin:14px 0 0}
-.flow{display:flex;gap:0;align-items:stretch;margin:6px 0 4px}
-.flow>div{flex:1;background:var(--paper);border-radius:12px;padding:16px 16px;font-size:19px;line-height:1.3;color:var(--carbon)}
-.flow>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:6px;color:var(--ink)}
-.flow>i{flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:var(--mute)}
-.flow>div.h{background:var(--blue);color:var(--sig)}.flow>div.h b{color:var(--sig)}
-.eq{font-family:"Newsreader",Georgia,serif;font-size:40px;line-height:1.2;margin:8px 0 18px;color:var(--ink)}
-.pts{display:flex;flex-direction:column;justify-content:center;gap:30px;flex:1;padding:0 8px}
-.pts>div{font-size:30px;line-height:1.25;color:var(--carbon)}
-.pts>div b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--ink);margin-bottom:2px}
-.pts>div.hot b{color:var(--red)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-content:center}
-.vs>div{background:var(--paper);border-radius:16px;padding:26px 28px}
-.vs>div .pill{margin-bottom:16px}
-.vs>div p{font-size:28px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
-.duo{display:flex;gap:40px;flex:1;align-items:center;justify-content:center}
-.duo>div{text-align:center;font-size:26px;color:var(--carbon)}.duo>div b{display:block;font-family:"Newsreader",Georgia,serif;font-size:110px;line-height:1;color:var(--ink)}
-.duo>div.r b{color:var(--red)}
 [data-step]{transition:opacity .35s}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;align-content:start}
 .cards>div{background:var(--paper);border-radius:12px;padding:18px 22px;font-size:23px;line-height:1.35;color:var(--carbon)}
@@ -96,7 +79,7 @@ h2{font-size:56px}
 .vc span{font-size:19px;line-height:1.35;color:var(--carbon)}
 .vest text{font:17px "Hanken Grotesk",sans-serif;fill:var(--mute)}.vest .lbl{font-size:18px;font-weight:700;fill:var(--ink)}
 table.ask{border-collapse:collapse;width:100%;font-size:22px;line-height:1.32}table.ask th{font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:4px 12px 8px 0;font-weight:700}
-table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}
+table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-align:top}table.ask td:first-child{font-weight:700;width:28%}table.ask colgroup+tbody td:first-child,table.ask colgroup~tr td:first-child{width:auto}
 .hide,.disc .note.hide{opacity:0;pointer-events:none}
 /* Title slide: blue / ink */
 .learn .foot{margin-top:auto}
@@ -104,6 +87,31 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 .learn ol{list-style:none;counter-reset:l;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
 .learn li{counter-increment:l;display:flex;gap:28px;align-items:baseline;font-size:38px;line-height:1.2;color:var(--ink);border-top:1px solid var(--line);padding-top:16px}
 .learn li::before{content:counter(l);font:700 22px "Hanken Grotesk",sans-serif;color:var(--red);min-width:28px}
+.quote{justify-content:center;padding:56px 96px}
+.quote .kick{position:absolute;top:56px;left:96px;right:96px}
+.quote blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:80px;line-height:1.1;letter-spacing:-.015em;max-width:24ch}
+.quote blockquote.long{font-size:64px;max-width:30ch}
+.quote .who{margin:40px 0 0;font-size:26px;font-weight:600}
+.quote .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.quote .foot,.quote .foot a,.quote .src,.quote .src a,.quote .pg,.quote .kick{color:inherit;opacity:.9}
+.quote.red{background:var(--red);color:var(--wax)}
+.quote.lime{background:var(--lime);color:var(--olive)}
+.quote blockquote.xl{font-size:50px;line-height:1.16;max-width:38ch}
+.quote.grey{background:var(--rest);color:var(--carbon)}
+.quote.navy{background:var(--sig);color:var(--blue)}
+.quote.blue{background:var(--blue);color:var(--sig)}
+.big{justify-content:center;padding:56px 96px}
+.big .kick{position:absolute;top:56px;left:96px;right:96px;color:inherit;opacity:.9}
+.big h2{font-size:96px;line-height:1.04;letter-spacing:-.02em;color:inherit;max-width:16ch;margin:0}
+.big .bpts{margin:40px 0 0;padding:0;list-style:none;font-size:34px;line-height:1.35;font-weight:500}
+.big .bpts li+li{margin-top:8px}
+.big .bcols{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:48px;margin-top:56px}
+.big .bcols b{display:block;font-family:"Newsreader",Georgia,serif;font-size:56px;line-height:1;margin-bottom:14px}
+.big .bcols.stat b{font-size:120px;letter-spacing:-.02em}
+.big .bcols span{display:block;font-size:28px;line-height:1.3}
+.big .foot{position:absolute;left:96px;right:96px;bottom:30px}
+.big .foot,.big .foot a,.big .src,.big .src a,.big .pg{color:inherit;opacity:.9}
+.big.red{background:var(--red);color:var(--wax)}.big.lime{background:var(--lime);color:var(--olive)}.big.grey{background:var(--rest);color:var(--carbon)}.big.navy{background:var(--sig);color:var(--blue)}.big.blue{background:var(--blue);color:var(--sig)}
 .title{background:var(--blue);color:var(--sig);justify-content:center}
 .title h1{font-size:150px;letter-spacing:-.03em;color:var(--sig)}
 .title .lede{color:var(--sig);font-size:34px;max-width:30ch}
@@ -118,6 +126,171 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 #gate h1{font-size:44px;margin-bottom:12px}#gate p{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto 10px}#gate a{color:var(--sig)}
 @media print{html,body{background:#fff;overflow:visible;height:auto}#deck{position:static;display:block}#nav,#tbar,#tip{display:none!important}
   .slide{display:flex!important;position:relative;transform:none!important;break-after:page;margin:0 auto 20px}.hide{opacity:1}@page{size:1600px 900px;margin:0}}
+/* Class 2 additions: denser big slides */
+.big .bpts+.bcols{margin-top:44px}
+.big.dense h2{font-size:84px;max-width:20ch}
+.big.dense .bpts{margin-top:30px;font-size:30px}
+.big.dense .bcols{gap:40px;margin-top:44px}
+.big.dense .bcols b{font-size:44px;line-height:1.05}
+.big.dense .bcols span{font-size:27px}
+.big.div h2{font-size:120px;max-width:14ch}
+.big.div .bpts{font-size:40px}
+.learn li{font-size:34px;padding-top:13px}.learn ol{gap:14px}.learn h2{margin-bottom:22px}
+/* Class 4 additions: takeaway line under columns; one kept chart on paper */
+.big .bnote{margin:44px 0 0;padding-top:20px;border-top:2px solid currentColor;font-size:30px;line-height:1.35;font-weight:600;max-width:58ch}
+.big.dense .bnote{margin-top:36px;font-size:28px}
+.big.paper{background:var(--paper);color:var(--ink);justify-content:flex-start;padding-top:110px}
+.big.paper .bpts{margin-top:18px;font-size:32px;color:var(--carbon)}
+.big.paper h2{font-size:84px;max-width:none}
+.bchart{flex:1;min-height:0;display:flex;align-items:stretch;margin:18px 0 44px}
+.bchart svg{width:100%;height:100%}
+/* Asides (from Class 2) */
+.big.has-side.on{display:grid}.big.has-side{grid-template-columns:1.25fr 1fr;column-gap:72px;align-content:center}
+.big.has-side .bmain{min-width:0}.big.has-side h2{font-size:80px;max-width:none}.big.has-side .bpts{font-size:30px}.big.has-side .bcols{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:40px}.big.has-side .bcols b{font-size:40px}.big.has-side .bcols span{font-size:25px}
+.bside{align-self:center;border-left:6px solid currentColor;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:0 18px 18px 0;padding:34px 38px}
+.bside .sk{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 14px}
+.bside blockquote{margin:0;font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.18;font-weight:500}
+.bside .who{margin:16px 0 0;font-size:20px;font-weight:600;opacity:.9}
+.bside .st{margin:0;font-size:30px;line-height:1.3;font-weight:500}
+.bside .flow{display:flex;flex-direction:column;gap:10px}
+.bside .flow div{font-size:27px;font-weight:600;padding:12px 18px;border:2px solid currentColor;border-radius:12px}
+.bside .flow i{font-style:normal;font-size:26px;text-align:center;line-height:1;opacity:.8}
+.bside .bars div{margin:0 0 16px}.bside .bars span{display:flex;justify-content:space-between;font-size:22px;font-weight:600;margin-bottom:6px}
+.bside .bars b{display:block;height:22px;background:currentColor;border-radius:4px}
+.bside .tl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:24px;line-height:1.25}.bside .tl b{font-family:"Newsreader",Georgia,serif;font-size:30px;white-space:nowrap}
+.big.has-side .bnote{font-size:26px;margin-top:32px}
+/* ---------- Design pass (critique fixes) ---------- */
+/* 1. Body copy on "big" slides is Hanken Grotesk, not the serif (the .big stat-number rule leaked into every big slide). */
+.slide.big{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.35;padding:56px 104px}
+.slide.big h2{font-family:"Newsreader",Georgia,serif}
+/* 2. One readable furniture scale: kicker, sources, page number. */
+.slide .kick{font-size:18px;letter-spacing:.09em;font-weight:700}
+.slide .src{font-size:17px;line-height:1.4;max-width:110ch}
+.slide .pg{font-size:18px;font-weight:600}
+.slide.big .kick,.quote .kick{top:52px;left:104px;right:104px}
+.slide.big .foot,.quote .foot{left:104px;right:104px;bottom:36px}
+/* 3. Consistent headline and body scale on content slides. */
+.slide.big h2{font-size:88px;line-height:1.02;max-width:17ch}
+.slide.big.dense h2{font-size:80px;max-width:20ch}
+.slide.big .bpts{font-size:34px;line-height:1.32;font-weight:500;margin-top:36px;max-width:58ch}
+.slide.big .bpts li+li{margin-top:14px}
+.slide.big.dense .bpts{font-size:30px;margin-top:26px}
+.slide.big .bpts.after{font-size:28px;margin-top:36px;padding-top:24px;border-top:2px solid currentColor;max-width:none}
+.slide.big.div h2{font-size:132px;max-width:14ch}
+.slide.big.div .bpts{font-size:40px;margin-top:40px}
+/* 4. Columns: each item sits under a rule, so grids read as a table, not loose text. */
+.slide.big .bcols{gap:40px;margin-top:48px}
+.slide.big .bpts+.bcols{margin-top:40px}
+.slide.big .bcols>div{border-top:3px solid currentColor;padding-top:18px}
+.slide.big .bcols b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:42px;line-height:1.06;margin-bottom:12px}
+.slide.big .bcols span{font-size:26px;line-height:1.32}
+.slide.big .bcols.grid4{gap:34px 36px}
+.slide.big .bcols.grid4 b{font-size:36px}
+.slide.big .bcols.grid4 span{font-size:24px}
+.slide.big .bcols.grid3{gap:36px 48px}
+.slide.big .bcols.grid3 b{font-size:38px}
+.slide.big .bcols.grid3 span{font-size:25px}
+/* 5. Side panels: a wider main column, a solid tinted panel, larger type. */
+.slide.big.has-side{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:64px}
+.slide.big.has-side h2{font-size:76px;max-width:none}
+.slide.big.has-side .bpts{font-size:29px;max-width:none}
+.slide.big.has-side .bcols{gap:30px 40px;margin-top:40px}
+.slide.big.has-side .bcols b{font-size:36px}
+.slide.big.has-side .bcols span{font-size:24px}
+.bside{border:0;border-radius:16px;background:color-mix(in srgb,currentColor 12%,transparent);padding:36px 40px}
+.bside .sk{font-size:17px;letter-spacing:.09em;opacity:1;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid currentColor}
+.bside .st{font-family:"Newsreader",Georgia,serif;font-size:38px;line-height:1.2;font-weight:500}
+.bside blockquote{font-size:36px;line-height:1.2}
+.bside blockquote.doc{font-size:29px;line-height:1.36}
+.bside .who{font-size:19px;margin-top:18px}
+.bside .flow{gap:8px}
+.bside .flow div{font-size:28px;padding:16px 22px;border-width:3px;border-radius:12px}
+.bside .flow i{font-size:28px}
+.bside .bars div{margin:0 0 20px}.bside .bars div:last-child{margin:0}
+.bside .bars span{font-size:24px;margin-bottom:8px}
+.bside .bars b{height:30px;border-radius:4px}
+.bside .bars b[style="width:0%"]{height:2px;width:100%!important;opacity:.4}
+.bside .stack{display:flex;height:96px;gap:4px;margin:4px 0 22px}
+.bside .stack b{display:flex;align-items:flex-end;padding:10px 12px;border-radius:4px;background:currentColor}
+.bside .stack b+b{opacity:.55}.bside .stack b+b+b{opacity:.3}
+.bside .skey{display:grid;grid-template-columns:auto 1fr auto;gap:12px 14px;align-items:center;font-size:24px;font-weight:600}
+.bside .skey i{width:22px;height:22px;border-radius:4px;background:currentColor}
+.bside .skey i.o2{opacity:.55}.bside .skey i.o3{opacity:.3}
+.bside .skey em{font-style:normal;font-family:"Newsreader",Georgia,serif;font-size:30px}
+/* 6. Key concepts: larger list that uses the page. */
+.learn{padding:52px 104px 36px}
+.learn h2{font-size:76px;margin:6px 0 26px}
+.learn ol{flex:1;justify-content:space-between;gap:0;margin-bottom:22px}
+.learn li{font-size:38px;padding-top:14px;gap:34px}
+.learn li::before{font-size:24px;min-width:32px}
+/* ---------- Class 3 design pass ---------- */
+/* Dividers: the title sits on one line, the same size on every divider. */
+.slide.big.div h2{font-size:120px;max-width:none;white-space:nowrap}
+/* Readability on navy: blue for the headline, labels and accents; paper for everything you read. */
+.slide.big.navy .bpts,.slide.big.navy .bcols span,.slide.big.navy .bside .st,.slide.big.navy .bside blockquote,.slide.big.navy .bside .tl span{color:var(--paper)}
+.slide.big.navy .bcols>div,.slide.big.navy .bpts.after{border-color:var(--blue)}
+.slide.big.navy .bside{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.slide.big.navy .bside .who{color:var(--paper);opacity:.8}
+.slide.big.navy .foot,.slide.big.navy .src,.slide.big.navy .src a,.slide.big.navy .pg{color:var(--paper);opacity:.75}
+.slide.big.navy .kick{opacity:1}
+/* Side-panel timelines: larger, ruled rows. */
+.bside .tl{gap:0 24px;font-size:25px}.bside .tl>*{padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.bside .tl>:nth-child(-n+2){border-top:0;padding-top:0}.bside .tl b{font-size:30px;line-height:1.15}
+.slide.big.navy .bside .tl>*{border-top-color:color-mix(in srgb,var(--blue) 45%,transparent)}.slide.big.navy .bside .tl>:nth-child(-n+2){border-top:0}
+/* Two-by-two option grid (The YC SAFEs). */
+.slide.big .bcols.grid2{display:grid;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:44px 80px}
+.slide.big .bcols.grid2 b{font-size:46px}.slide.big .bcols.grid2 span{font-size:28px}
+/* Stacked equation (pre- and post-money). */
+.eq{display:grid;grid-template-columns:72px max-content max-content;column-gap:0;align-items:baseline;margin-top:34px;width:max-content;max-width:100%}
+.eq>*{padding:10px 0}
+.eq .op,.eq .lb{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;color:var(--blue)}
+.eq .op{font-size:56px;text-align:left}.eq .lb{padding-right:40px}
+.eq .vl{font-size:26px;line-height:1.3;color:var(--paper)}
+.eq .vl b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:54px;line-height:1;margin-right:20px;color:var(--paper)}
+.eq .rule{grid-column:1/-1;height:3px;background:var(--blue);padding:0;margin:6px 0 4px}
+.eq .res{padding-top:30px}.eq .res.vl{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1}
+/* Stat columns: the numbers stay large. */
+.slide.big .bcols.stat>div{max-width:none;color:inherit}.slide.big .bcols.stat b{font-size:112px;line-height:1;letter-spacing:-.02em;color:inherit;margin-bottom:14px}.slide.big .bcols.stat span{font-size:27px}
+.slide.big.eq-s .bpts{margin-top:22px}.slide.big.eq-s h2{max-width:none;font-size:76px}
+.slide.big.eq-s .bpts.after{margin-top:28px}
+/* ---------- Class 4 design pass ---------- */
+/* Grids that wrap into rows. */
+.slide.big .bcols.grid4{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide.big .bcols.grid3{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* The closing line: the same rule-topped line as Classes 2 and 3. */
+.slide.big .bnote{font-size:28px;line-height:1.35;font-weight:500;margin-top:44px;padding-top:24px;border-top:2px solid currentColor;max-width:none}
+.slide.big.dense .bnote{margin-top:36px}
+.slide.big.has-side .bnote{font-size:26px;margin-top:32px}
+.slide.big.navy .bnote{color:var(--paper);border-color:var(--blue)}
+.slide.big.navy .bside .flow div{color:var(--paper);border-color:var(--blue)}
+.slide.big.navy .bside .flow i{color:var(--blue)}
+/* The kept chart on paper. */
+.slide.big.paper{padding-top:110px}
+.slide.big.paper h2{font-size:84px;max-width:none}
+.slide.big.paper .bpts{font-size:32px;margin-top:20px;color:var(--carbon);max-width:none}
+/* Slide 9: the spread as arithmetic. */
+.clead{margin:30px 0 0;display:flex;align-items:baseline;gap:24px;padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--blue) 45%,transparent);width:max-content;max-width:100%}
+.clead b{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:40px;line-height:1.1;color:var(--blue)}
+.clead span{font-size:28px;color:var(--paper)}
+.slide.big.eq-s .eq{margin-top:14px}
+.eq .vl em{font-style:normal;font-size:30px;margin-right:14px;opacity:.85}
+.eq .res.vl{font-family:"Hanken Grotesk",sans-serif;font-weight:500;font-size:26px}
+.eq .res.vl b{color:var(--paper)}
+.slide.big.eq-s .bnote{margin-top:30px}
+/* Side panels: an odd last column item spans the row instead of sitting alone. */
+.slide.big.has-side .bcols>div:last-child:nth-child(odd){grid-column:1/-1}
+/* Vesting chart on the deck's type scale. */
+.vest text{font-size:12px;fill:var(--mute)}
+.vest .an{font-size:15px;fill:var(--carbon)}
+.vest .lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+/* White body text on red and blue too: headlines and labels stay dark, what you read is paper. */
+.slide.big.red .bpts,.slide.big.red .bcols span,.slide.big.red .bside .st,.slide.big.red .bside blockquote,.slide.big.red .bside .tl span,.slide.big.red .bside .skey span,.slide.big.red .bside .bars em,.slide.big.red .bside .flow div,.slide.big.red .bcols em.bx,
+.slide.big.blue .bpts,.slide.big.blue .bcols span,.slide.big.blue .bside .st,.slide.big.blue .bside blockquote,.slide.big.blue .bside .tl span,.slide.big.blue .bside .skey span,.slide.big.blue .bside .bars em,.slide.big.blue .bside .flow div,.slide.big.blue .bcols em.bx{color:var(--paper)}
+.slide.big.red .bside .who,.slide.big.blue .bside .who,.quote.red .who,.quote.blue .who{color:var(--paper);opacity:.85}
+.quote.red blockquote,.quote.blue blockquote{color:var(--paper)}
+.slide.big.red .bnote,.slide.big.blue .bnote,.slide.big.red .bpts.after li,.slide.big.blue .bpts.after li{color:var(--paper)}
+.slide.big .bcols.stat b{font-size:84px}
+.vpies{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px}.vpies figure{margin:0;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}.vpie{width:200px;height:200px;font:700 20px "Hanken Grotesk",sans-serif}.vpies figcaption b{display:block;font-family:"Newsreader",Georgia,serif;font-size:28px;line-height:1.1;margin-bottom:8px}.vpies figcaption span{font-size:21px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -131,146 +304,89 @@ table.ask td{padding:11px 12px 11px 0;border-top:1px solid var(--line);vertical-
 const S = {
   model: ["Course cap table model (Cap table tab)", "../index.html#captable"],
   carta: ["Carta, How Employee Stock Options Work", "https://carta.com/learn/equity/stock-options/"],
+  acc: ["Cooley GO, Double-Trigger Acceleration", "https://www.cooleygo.com/what-is-double-trigger-acceleration-and-how-does-it-work/"],
+  acq: ["Carta, What Happens to Stock When a Company Is Bought", "https://carta.com/learn/equity/liquidity-events/acquisition/"],
+  cash: ["Carta, Cashless Exercise", "https://carta.com/learn/equity/stock-options/exercising/cashless-exercise/"],
+  net: ["NASPP, Why Net Exercise?", "https://www.naspp.com/blog/Why-Net-Exercise"],
   coiso: ["Cooley GO, ISOs v. NSOs", "https://www.cooleygo.com/isos-v-nsos-whats-the-difference/"],
   corsu: ["Cooley GO, Restricted Stock Units", "https://www.cooleygo.com/restricted-stock-units-what-you-should-know/"],
   i422: ["26 U.S.C. § 422 (ISOs)", "https://www.law.cornell.edu/uscode/text/26/422"],
   r409: ["Treas. Reg. § 1.409A-1(b)(5) (stock rights; valuation)", "https://www.law.cornell.edu/cfr/text/26/1.409A-1"],
   i83: ["26 U.S.C. § 83(b)", "https://www.law.cornell.edu/uscode/text/26/83"],
+  fbt: ["FBT Gibbons, QSBS state survey (Aug. 2025)", "https://fbtgibbons.com/section-1202-and-qsbs-a-survey-of-states-that-dont-conform-to-the-federal-treatment/"],
+  r424: ["Treas. Reg. § 1.424-1(e) (changing an ISO)", "https://www.law.cornell.edu/cfr/text/26/1.424-1"],
+  hk27: ["Holland &amp; Knight, 2027 QSBS limits", "https://www.hklaw.com/en/insights/publications/2026/11/irs-releases-2027-inflation-adjustments-to-section-1202-qsbs-limits"],
   i1202: ["26 U.S.C. § 1202 (QSBS)", "https://www.law.cornell.edu/uscode/text/26/1202"],
   r833: ["Treas. Reg. § 1.83-3(a)(2) (non-recourse notes)", "https://www.law.cornell.edu/cfr/text/26/1.83-3"],
   sox: ["Exchange Act § 13(k), 15 U.S.C. § 78m(k) (Sarbanes-Oxley § 402)", "https://www.law.cornell.edu/uscode/text/15/78m"],
+  cfirst: ["Carta, First Six Hires Equity Benchmarks (July 2025)", "https://carta.com/data/linkedin-first-hire-equity-benchmarks-by-sector/"],
+  ceng: ["Carta, The Median First Engineer Equity Grant Is 1.54 Percent (Dec. 2025)", "https://carta.com/data/linkedin-founding-engineer-equity-1-54-percent/"],
+  wf: ["Wellfound, Startup Equity by Stage and Role (Dec. 2026)", "https://wellfound.com/hiring-data/startup-equity-by-stage-and-role"],
   r701: ["17 C.F.R. § 230.701", "https://www.law.cornell.edu/cfr/text/17/230.701"]
 };
 
-/* Vesting chart: a 250,000-option grant. 4 years, 1-year cliff, monthly after. */
+/* Sources: an S key becomes a link; any other string is plain text. */
+const src = (...k) => `<p class="src">Sources: ${k.map((x) => S[x] ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x).join("; ")}.</p>`;
+
+/* Vesting chart: a 250,000-option grant. 4 years, 1-year cliff, monthly after. Both markers shown at once. */
 function vest() {
   const N = 250000, X = (m) => 70 + m * 15.5, Y = (p) => 300 - p * 2.6, v = (m) => m < 12 ? 0 : Math.min(100, 25 + (m - 12) * 75 / 36);
   let d = `M${X(0)},${Y(0)} L${X(12)},${Y(0)}`; for (let m = 12; m <= 48; m++) d += ` L${X(m)},${Y(v(m))}` + (m < 48 ? ` L${X(m + 1)},${Y(v(m))}` : "");
   const k = (m) => Math.round(N * v(m) / 100).toLocaleString("en-US");
-  const mark = (m, step, txt) => { const ty = m < 12 ? Y(62) : Y(100) + 20; return `<g data-step="${step}" data-tip="${txt}"><line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(100)}" stroke="#EA342A" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${X(m)}" cy="${Y(v(m))}" r="7" fill="#EA342A" stroke="#fff" stroke-width="2"/><text class="lbl" x="${X(m) + 10}" y="${ty}">Leaves at month ${m}</text><text x="${X(m) + 10}" y="${ty + 20}">${m < 12 ? "Nothing vested:" : k(m) + " vested;"}</text><text x="${X(m) + 10}" y="${ty + 40}">${m < 12 ? "all 250,000 end" : "90 days to buy them"}</text></g>`; };
-  return `<svg class="vest" viewBox="20 30 830 300" style="width:100%;flex:1;min-height:0" role="img" aria-label="Options vested by month: none until the 12-month cliff, then 62,500, then monthly to 250,000 at 48 months">
+  const H = `stroke="#EFEFEC" stroke-width="6" paint-order="stroke"`;
+  const line = (m) => `<line x1="${X(m)}" x2="${X(m)}" y1="${Y(0)}" y2="${Y(100)}" stroke="#EA342A" stroke-width="2" stroke-dasharray="6 5"/><circle cx="${X(m)}" cy="${Y(v(m))}" r="7" fill="#EA342A" stroke="#EFEFEC" stroke-width="2"/>`;
+  const lab = (m) => { const ty = m < 12 ? Y(62) : Y(100) + 20; return `<text class="lbl" ${H} x="${X(m) + 10}" y="${ty}">Leaves at month ${m}</text><text class="an" ${H} x="${X(m) + 10}" y="${ty + 21}">${m < 12 ? "Nothing vested:" : k(m) + " vested;"}</text><text class="an" ${H} x="${X(m) + 10}" y="${ty + 42}">${m < 12 ? "all 250,000 end" : "90 days to buy them"}</text>`; };
+  return `<svg class="vest" viewBox="20 30 830 300" role="img" aria-label="Options vested by month: none until the 12-month cliff, then 62,500, then monthly to 250,000 at 48 months. Markers: leaves at month 8 with nothing vested; leaves at month 20 with ${k(20)} vested">
     ${[0, 25, 50, 75, 100].map((p) => `<line x1="${X(0)}" x2="${X(48)}" y1="${Y(p)}" y2="${Y(p)}" stroke="#A9B0B2" stroke-width="1"/><text x="${X(0) - 10}" y="${Y(p) + 5}" text-anchor="end">${p}%</text>`).join("")}
     ${[0, 12, 24, 36, 48].map((m) => `<text x="${X(m)}" y="${Y(0) + 26}" text-anchor="middle">${m === 0 ? "Month 0" : m}</text>`).join("")}
     <path d="${d}" fill="none" stroke="#467DFF" stroke-width="3"/>
-    <text class="lbl" x="${X(12) + 8}" y="${Y(8)}">← The cliff: 62,500 at month 12</text>
-    ${mark(8, 1, "Month 8: before the cliff, nothing has vested")}${mark(20, 2, "Month 20: 62,500 plus 8 months at about 5,208 a month")}
+    ${line(8)}${line(20)}
+    <text class="lbl" ${H} x="${X(12) + 8}" y="${Y(25) + 19}">← The cliff:</text><text class="an" ${H} x="${X(12) + 8}" y="${Y(25) + 40}">62,500 at</text><text class="an" ${H} x="${X(12) + 8}" y="${Y(25) + 61}">month 12</text>
+    ${lab(8)}${lab(20)}
   </svg>`;
 }
-/* Paired bars. rows: {l: label, a: [groupLabel, focusShare, focusText, restText], b: [resultLabel, share, text, restText], h: true for red} */
-function pairs(rows) {
-  const bar = (pct, ft, rt, h, tip) => {
-    const small = pct < 9;
-    if (small) return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"} out" style="flex:0 0 ${Math.max(pct, .5)}%"></i><i class="r rs" style="flex:1">${ft}</i></div>`;
-    return `<div class="bar" data-tip="${tip}"><i class="${h ? "h" : "f"}" style="flex:0 0 ${pct}%">${ft}</i>${pct < 99.5 ? `<i class="r" style="flex:1">${rt || ""}</i>` : ""}</div>`;
-  };
-  return `<div class="prs">${rows.map((r) => `<div class="pr"${r.step ? ` data-step="${r.step}"` : ""}><div class="pl">${r.l}</div>
-    <div class="pb"><span>${r.a[0]}</span>${bar(r.a[1], r.a[2], r.a[3], r.h, r.a[4] || "")}</div>
-    <div class="pb"><span>${r.b[0]}</span>${bar(r.b[1], r.b[2], r.b[3], r.h, r.b[4] || "")}</div></div>`).join("")}</div>`;
-}
-/* Columns. d: [{x, v, parts:[[value, cls, tip]], lab}] */
-function cols(d, max, fmt) {
-  return `<div class="cols">${d.map((c) => `<div class="col"${c.step ? ` data-step="${c.step}"` : ""} data-tip="${c.tip || ""}"><div class="v">${c.lab || fmt(c.v)}</div><div class="stk" style="height:${(c.v / max) * 86}%">${(c.parts || [[c.v, c.cls || ""]]).map(([v, cls]) => `<b class="${cls || ""}" style="flex:${v} 1 0"></b>`).join("")}</div></div>`).join("")}</div><div class="xl">${d.map((c) => `<span${c.step ? ` data-step="${c.step}"` : ""}>${c.x}</span>`).join("")}</div>`;
-}
-const lg = (items) => `<div class="lg">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
-const src = (...k) => `<p class="src">Sources: ${k.map((x) => typeof x === "string" ? `<a href="${S[x][1]}" target="_blank" rel="noopener">${S[x][0]}</a>` : x[0]).join("; ")}.</p>`;
-const disc = (p, qs, note) => `<aside class="disc ${p}"><span class="lab">Discuss</span><ol>${qs.map((q) => `<li>${q}</li>`).join("")}</ol>${note ? `<p class="note" data-step="1">${note}</p>` : ""}</aside>`;
-const B = "#467DFF", RED = "#EA342A", REST = "#A9B0B2";
-const R = (s) => `style="text-align:right"${s ? " " + s : ""}`;
 
-const P = (items) => `<div class="pts">${items.map(([k, v, step, hot], i) => `<div${hot ? ' class="hot"' : ""}${i ? ` data-step="${step || i}"` : ""}><b>${k}</b>${v || ""}</div>`).join("")}</div>`;
-const VS = (a, b) => `<div class="vs">${[a, b].map(([pill, cls, lines], i) => `<div${i ? ' data-step="1"' : ""}><span class="pill ${cls}">${pill}</span>${lines.map((l) => `<p>${l}</p>`).join("")}</div>`).join("")}</div>`;
+/* Arithmetic layout: a lead item, then rows with an operator; the value's leading figure is set large. */
+const calc = (cols, c) => { const [lh, lt] = cols[c.lead]; return `<p class="clead"><b>${lh}</b><span>${lt}</span></p><div class="eq">${c.rows.map(([j, op]) => { const [h, t] = cols[j]; const m = t.match(/^((?:\$[\d.]+ [−=] )*)(\$[\d.]+)\s+(.*)$/); const sum = op === "=" ? " res" : ""; return `${op === "=" ? '<i class="rule"></i>' : ""}<span class="op${sum}">${op}</span><span class="lb${sum}">${h}</span><span class="vl${sum}">${m ? `${m[1] ? `<em>${m[1].trim()}</em> ` : ""}<b>${m[2]}</b>${m[3]}` : t}</span>`; }).join("")}</div>`; };
+/* Every slide shows all at once: no step reveals. */
+const side = (a) => `<aside class="bside">${a.k ? `<p class="sk">${a.k}</p>` : ""}${a.q ? `<blockquote>“${a.q}”</blockquote><p class="who">${a.who || ""}</p>` : ""}${a.t ? `<p class="st">${a.t}</p>` : ""}${a.flow ? `<div class="flow">${a.flow.map((x) => `<div>${x}</div>`).join("<i>↓</i>")}</div>` : ""}${a.bars ? `<div class="bars">${a.bars.map(([l, v, n]) => `<div><span><em style="font-style:normal">${l}</em><em style="font-style:normal">${n || ""}</em></span><b style="width:${v}%"></b></div>`).join("")}</div>` : ""}${a.tl ? `<div class="tl">${a.tl.map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join("")}</div>` : ""}</aside>`;
 const SLIDES = [
   { cls: "title", html: `<p class="kick"><span>Venture Capital Law · Colorado Law</span><span>Class 4</span></p><h1>Employee Equity</h1><p class="lede">How startups pay people in ownership.</p><p class="meta">Thursday, February 4, 2027 · Employee Equity</p>` },
-  { cls: "learn", items: ["Why startups pay in equity","Options: the strike, the spread and vesting","Fully diluted ownership","The 409A, and why common is worth less","ISOs v. NSOs, early exercise and QSBS","Leaving (90 days) and Rule 701"] },
-
-
-  { k: "Why equity", h: "Startups pay in ownership.",
-    lede: "Equity does three jobs cash can’t.",
-    chart: P([["Saves cash", "Lower salary, more upside"], ["Aligns", "Win when the company wins"], ["Retains", "Vesting rewards staying"], ["The pool", "10% to 20% set aside for employees", 4, true]]),
-    disc: ["p1", ["Why not just pay more?", "Who pays for the pool?"]],
-    src: src("carta") },
-
-  { k: "The plan", h: "Every grant comes from the plan.",
-    lede: "The board adopts it. Stockholders approve it.",
-    chart: P([["The plan", "Sets the pool and the rules"], ["The board", "Approves each grant"], ["The grant", "Shares, strike, vesting"], ["Only the board grants", "An offer letter just promises", 4, true]]),
-    disc: ["p2", ["Why must the board approve each grant?", "What should an offer letter never promise?"]],
-    src: src("carta") },
-
-  { k: "Options", h: "An option is a right to buy.",
-    lede: "Not shares. A right to buy shares later.",
-    chart: P([["A set number of shares", ""], ["At a set price", "The strike"], ["Earned over time", "Vesting"], ["For a set time", "Usually 10 years"]]),
-    disc: ["p3", ["Do you own anything yet?", "Why fix the price on day one?"]],
-    src: src("carta") },
-
-  { k: "The spread", h: "An option is worth the spread.",
-    lede: "Share value minus strike.",
-    chart: `<div class="duo"><div><b>$10</b>share value</div><div>−</div><div><b>$1</b>strike</div><div>=</div><div class="r" data-step="1"><b>$9</b>a share</div></div><p class="callout" data-step="2">Share worth less than the strike? The option is worth $0.</p>`,
-    disc: ["p4", ["Why is a low strike so valuable?", "What does “underwater” mean?"]],
-    src: src("carta") },
-
-  { k: "Vesting", h: "Four years, one-year cliff.",
-    lede: "Nothing for a year. Then 25%. Then monthly.",
-    chart: `${vest()}`,
-    disc: ["p1", ["Why have a cliff?", "Should vesting speed up in a sale?"]],
-    src: src("carta") },
-
-  { k: "Fully diluted", h: "What “1%” really means.",
-    lede: "Your shares ÷ every share that exists or could.",
-    chart: P([["Counts everything", "Shares, options, the pool, SAFEs"], ["10,000 options ÷ 1M shares", "= 1%"], ["Your % falls each round", "Your shares don’t. That’s normal.", 3, true]]),
-    disc: ["p2", ["Which number goes in an offer letter?", "Is a smaller % worse?"]],
-    src: src("model") },
-
-  { k: "The 409A", h: "The strike can’t be below fair value.",
-    lede: "Section 409A treats a cheap option as deferred pay.",
-    chart: P([["Get an appraisal", "Independent, of the common stock"], ["Safe harbor", "Under 12 months, nothing big since"], ["Redo it", "Every year, and after every round"], ["Get it wrong", "Taxed as it vests, plus 20%", 4, true]]),
-    disc: ["p3", ["Why does the tax code care?", "Can you use last year’s 409A after a round?"]],
-    src: src("r409") },
-
-  { k: "Common v. preferred", h: "Common is worth less.",
-    lede: "Investors buy preferred. Employees get common.",
-    chart: `<div class="duo"><div><b>$10</b>investors pay<br>(preferred)</div><div data-step="1" class="r"><b>$3</b>409A, often<br>(common)</div></div><p class="callout" data-step="2">Preferred is paid first and has more rights. Common can’t be sold.</p>`,
-    disc: ["p4", ["Why pay more for preferred?", "Why does the gap shrink later?"]],
-    src: src("model", "r409") },
-
-  { k: "ISO v. NSO", h: "Two kinds of options.",
-    lede: "The difference is tax.",
-    chart: VS(["ISO", "b", ["Employees only", "No regular tax when you buy", "Capital gain if held"]], ["NSO", "r", ["Anyone: advisors too", "Taxed when you buy", "No special limits"]]),
-    disc: ["p1", ["Why does an advisor get NSOs?", "Why do employees want ISOs?"], "ISO catches: AMT; $100K a year; NSO 3 months after leaving."],
-    src: src("i422", "coiso") },
-
-  { k: "Early exercise", h: "Buy before you vest.",
-    lede: "If the plan allows it.",
-    chart: P([["Buy now", "Pay the strike for all of it"], ["File an 83(b)", "Within 30 days"], ["Clocks start", "Capital gain and QSBS"], ["Leave early?", "The company buys back unvested shares", 4, true]]),
-    disc: ["p2", ["When is it cheap? When is it expensive?", "Why buy what you haven’t earned?"]],
-    src: src("i83", "carta") },
-
-  { k: "QSBS", h: "Stock, held 5 years, can be tax-free.",
-    lede: "Section 1202. Up to $15M.",
-    chart: P([["Stock, not options", "The clock starts when you buy"], ["3 / 4 / 5 years", "50% / 75% / 100% tax-free"], ["Small company", "$75M or less in assets when issued"], ["Company can explain", "But not push", 4, true]]),
-    disc: ["p3", ["When does the window close?", "Should a company push people to exercise?"]],
-    src: src("i1202") },
-
-  { k: "Leaving", h: "Leave, and you have 90 days.",
-    lede: "Unvested options end. Vested ones must be bought.",
-    chart: P([["Unvested", "Gone"], ["Vested", "90 days to buy"], ["Why 90?", "The ISO rule"], ["Some give 5–10 years", "Best as a plan-wide policy", 4, true]]),
-    disc: ["p4", ["Who does 90 days trap?", "What does a longer window cost?"]],
-    src: src("i422") },
-
-  { k: "Rule 701", h: "Every grant is a securities offering.",
-    lede: "Rule 701 exempts it.",
-    chart: P([["Who", "Employees, directors, advisors"], ["For real work", "Not for raising money"], ["Yearly cap", "The most of $1M, 15% of assets, or 15% of stock"], ["Over $10M", "Give financials and risks"]]),
-    disc: ["p1", ["Why exempt employee grants?", "Why not cover fundraising help?"], "Next: practice inbox."],
-    src: src("r701") }
+  { cls: "learn", items: ["Salary v. equity", "The plan, the pool and how much to grant", "Options, restricted stock and RSUs", "The spread and fully diluted ownership", "Vesting and acceleration", "The 409A and the strike price", "ISOs v. NSOs", "Early exercise and the 83(b)", "Leaving: the 90-day window", "Rule 701"] },
+  { cls: "big", c: "lime", div: true, k: "Why equity", h: "Salary pays the rent.<br>Equity makes you rich." },
+  { cls: "big", c: "red", div: true, k: "The grant · Part 1", h: "Part 1: The grant", pts: ["What an employee gets, and what it’s worth."] },
+  { cls: "big", c: "navy", dense: true, grid4: true, k: "The grant · The questions", h: "The questions when you grant equity.", cols: [["What kind?", "Options, restricted stock or RSUs"], ["How many?", "A share count, and the % fully diluted"], ["At what price?", "The strike: at least the 409A value"], ["ISO or NSO?", "ISOs for employees; NSOs for everyone else"], ["What vesting?", "The schedule, the cliff, any acceleration"], ["Early exercise?", "Can they buy before they vest?"], ["If they leave?", "How long they have to exercise"], ["Is it exempt?", "Rule 701 covers most grants"]] },
+  { cls: "big", c: "lime", dense: true, k: "The grant · Market", h: "What’s market.", cols: [["Grants", "Options at the 409A price; RSUs only later"], ["Vesting", "4 years, 1-year cliff; double trigger for key hires"], ["Tax", "ISOs for employees, NSOs for advisors; early exercise if offered"], ["Leaving", "90 days, with longer windows a growing exception"]], src: src("carta", "coiso") },
+  { cls: "big", c: "grey", k: "The grant · Why equity", h: "Startups pay in ownership.", cols: [["Saves cash", "Lower salary now, more upside later"], ["Aligns", "Employees win when the company wins"], ["Retains", "Vesting rewards people who stay"]], pts2: ["The pool: typically 10% to 15% of the company, set aside for employees."], src: src("carta") },
+  { cls: "big", c: "navy", dense: true, aside: { k: "Why it matters", t: "The price is fixed when the board grants, not when the offer is signed. Promise a price or a percent, and you may not be able to deliver it." }, k: "The grant · The plan", h: "Every grant comes from the plan.", cols: [["The plan", "Sets the pool size and the rules; board adopts, stockholders approve"], ["The board", "Approves each grant, at the value on the grant date"], ["The offer letter", "Only promises: “options, subject to board approval”"]], pts2: ["The offer letter states a share count and “fair market value on the grant date,” never a price or a percent."], src: src("carta", "IRC § 422(b)(1) (stockholder approval within 12 months)") },
+  { cls: "big", c: "red", dense: true, k: "The grant · Three types", h: "Three ways to give equity.", cols: [["Options", "A right to buy shares at a set price, the strike. The default at early companies"], ["Restricted stock", "Real shares, bought now, subject to vesting. For founders and the very first hires (file an 83(b))"], ["RSUs", "A promise to deliver shares later, no price to pay. Later-stage companies"]], pts2: ["Private-company RSUs add a second trigger (a sale or IPO), so no one is taxed on shares they can’t sell."], src: src("carta", "corsu") },
+  { cls: "big", c: "blue", dense: true, k: "The grant · The 409A", h: "The 409A sets the strike price.", pts: ["Section 409A: the strike must be at least the fair market value of the common on the grant date. An independent appraisal, the 409A, sets it."], cols: [["Investors pay", "$10 a share, for preferred"], ["The 409A says", "Often about $3 for common: paid last, fewer rights, can’t be sold"], ["Invalidated by", "A material event: a new round, a signed term sheet, an offer to buy the company. Or 12 months"], ["Get it wrong", "Taxed as it vests, plus 20% and interest"]], pts2: ["A lower 409A means a lower strike, and more room for the shares to grow."], src: src("r409") },
+  { cls: "big", c: "grey", dense: true, k: "The grant · Fully diluted", h: "What “1%” really means.", pts: ["Fully diluted: your shares ÷ every share that exists or could."], cols: [["Founders’ shares", "7,500,000 outstanding"], ["The pool", "1,500,000, granted and unused"], ["SAFEs, as converted", "1,000,000"], ["Fully diluted", "10,000,000, so 100,000 options = 1.0%"]], pts2: ["Your % falls each round; your share count doesn’t. Use one denominator, and say which."], src: src("model") },
+  { cls: "big", c: "navy", dense: true, k: "The grant · How much", h: "How much to grant: the benchmarks.", pts: ["A percentage of the fully diluted shares, vesting over four years. It falls fast as the company grows."], stat: true, cols: [["~1.5%", "The first hire (Carta: 1.54% for a first engineer)"], ["~0.3%", "By the sixth hire (Carta)"], ["~0.4%", "An engineer at seed (job listings)"], ["~0.15%", "An engineer at Series A (job listings)"]], pts2: ["The lawyer doesn’t set the number. Know the market, and flag the outliers."], src: src("cfirst", "ceng", "wf") },
+  { cls: "big", c: "grey", dense: true, has: "pies", k: "The grant · What it’s worth", h: "How to value an option.", cols: [["Value today", "The gap between the preferred price and the common’s 409A value. Paper value only"], ["Value later", "Tax drives it. Options exercised at the sale are ordinary income. Exercise early, while QSBS is available, and the gain can be tax-free"]], pts2: ["Example: a $1M gain on a sale. Federal tax only. Early exercise costs cash up front."], html: `<div class="vpies"><figure><svg viewBox="0 0 260 260" class="vpie" role="img"><path d="M130 130L130.0 10.0A120 120 0 0 1 206.5 222.5Z" fill="#303A3E" stroke="#A9B0B2" stroke-width="4"/><path d="M130 130L206.5 222.5A120 120 0 1 1 130.0 10.0Z" fill="#EFEFEC" stroke="#A9B0B2" stroke-width="4"/><text x="195.5" y="106.4" fill="#EFEFEC" text-anchor="middle" dominant-baseline="central">Tax 39%</text><text x="64.5" y="153.6" fill="#303A3E" text-anchor="middle" dominant-baseline="central">Keep 61%</text></svg><figcaption><b>Options, exercised at the sale</b><span>Ordinary income: about $390K of tax. Keep about $610K</span></figcaption></figure><figure><svg viewBox="0 0 260 260" class="vpie" role="img"><circle cx="130" cy="130" r="120" fill="#EFEFEC"/><text x="130" y="130" fill="#303A3E" text-anchor="middle" dominant-baseline="central">Keep 100%</text></svg><figcaption><b>Exercised early, QSBS after 5 years</b><span>No federal tax. Keep all $1M</span></figcaption></figure></div>`, src: src("i422", "i1202") },
+  { cls: "big", c: "lime", div: true, k: "Vesting · Part 2", h: "Part 2: Vesting", pts: ["When options are earned, and how you buy the shares."] },
+  { cls: "big", c: "paper", chart: vest, k: "Vesting · The schedule", h: "Four years, one-year cliff.", pts: ["Nothing for a year. Then 25% at once. Then monthly for 3 years."], src: src("carta") },
+  { cls: "big", c: "red", dense: true, k: "Vesting · Schedules", h: "Other schedules.", cols: [["Standard", "4 years, 1-year cliff, monthly after. The default"], ["Back-weighted", "More in later years, e.g. 10/20/30/40%. Some large tech companies; rare at startups"], ["No cliff", "Monthly from day one; common for refresh grants"], ["Advisors", "Shorter: often 2 years, monthly"]], pts2: ["Milestone vesting is disfavored (see Class 2)."], src: src("carta") },
+  { cls: "big", c: "navy", k: "Vesting · Acceleration", h: "Acceleration on a sale.", pts: ["What happens to unvested options when the company is sold?"], cols: [["No acceleration", "The default for most employees"], ["Single trigger", "The sale alone vests them. Very unusual for employees"], ["Double trigger", "The sale, then fired without cause within 9 to 18 months. For executives and key hires"]], pts2: ["Acceleration exists only if the grant, the plan or the deal says so."], src: src("acc", "acq") },
+  { cls: "big", c: "blue", dense: true, k: "Vesting · Cashless exercise", h: "Cashless exercise.", cols: [["Exercise", "100 vested options, $1 strike, $10 share"], ["Strike owed", "$100, paid with 10 shares"], ["You keep", "90 shares"], ["Tax", "NSO: $900 of income (the spread), still due in cash"]], pts2: ["Net exercise: the company keeps the 10 shares and gets no cash. Sell to cover needs a buyer, rare before an IPO."], src: src("cash", "net") },
+  { cls: "big", c: "grey", div: true, k: "Tax · Part 3", h: "Part 3: Tax", pts: ["The tax rules that drive every choice."] },
+  { cls: "big", c: "navy", dense: true, aside: { k: "The ISO path", flow: ["Grant", "Exercise: no regular tax", "Hold 2 years from grant, 1 from exercise", "Sell: all capital gain"] }, k: "Tax · ISO v. NSO", h: "Two kinds of options: ISO v. NSO.", cols: [["ISO", "Employees only. No regular tax at exercise. Hold 2 years from grant and 1 from exercise: all capital gain"], ["NSO", "Anyone, including advisors and directors. The spread is ordinary income at exercise"]], pts2: ["Advisors and consultants always get NSOs."], src: src("i422", "coiso") },
+  { cls: "big", c: "red", dense: true, k: "Tax · ISO rules", h: "ISOs come with rules.", cols: [["AMT", "The spread at exercise counts for the alternative minimum tax"], ["$100,000 a year", "Only that much (by grant-date value) can first become exercisable each year as ISOs"], ["3 months", "Exercise more than 3 months after leaving: it’s an NSO"], ["Sell early", "A sale within the holding periods loses ISO treatment"]], src: src("i422") },
+  { cls: "big", c: "lime", aside: { k: "The clock", tl: [["Day 0", "Buy all the shares at the strike"], ["Day 30", "Last day to file the 83(b)"], ["Years 1–4", "Shares vest; unvested ones can be bought back at cost"]] }, k: "Tax · Early exercise", h: "Early exercise: buy before you vest.", pts: ["If the plan allows it, buy all the shares now at the strike.", "File an 83(b) within 30 days: taxed now on a spread of about $0. For an ISO, the 83(b) counts only for AMT.", "Clocks start for capital gain and QSBS. Leave early, and the company buys back unvested shares at cost."], src: src("i83", "carta") },
+  { cls: "big", c: "navy", dense: true, k: "Tax · QSBS", h: "QSBS: stock held 5 years can be partially tax-free.", cols: [["Stock, not options", "The clock starts when you own shares"], ["3 / 4 / 5 years", "50% / 75% / 100% of the gain excluded"], ["Small company", "$75M or less in gross assets when the stock is issued ($77.39M in 2027)"], ["The cap", "$15M, or 10x basis, per company"]], pts2: ["<b>State rules differ.</b> This is the federal rule. Some states, including California and Pennsylvania, still tax the gain.", "The company can explain the rules, but shouldn’t push anyone to exercise."], src: src("i1202", "for stock issued after July 4, 2025", "hk27", "fbt") },
+  { cls: "big", c: "red", dense: true, k: "Tax · An example", h: "Worked example: exercise now or later.", cols: [["The grant", "100,000 options at a $0.20 strike"], ["At grant", "$20,000 to exercise; spread $0; no tax"], ["After a big round", "409A is $2.20: still $20,000, but now $200,000 of spread. NSO: taxed now. ISO: AMT only"], ["And QSBS", "After the company passes the asset limit, new shares don’t qualify"]], pts2: ["The cheapest time to exercise is right after the grant."], src: src("i83", "i1202", "i422") },
+  { cls: "big", c: "navy", dense: true, k: "Tax · On an exit", h: "Tax on an exit: options mean ordinary income.", pts: ["100,000 options at a $1 strike; the company sells at $11 a share. A $1M gain. Federal tax:"], cols: [["NSO, at the sale", "Ordinary income, like salary: up to 37%, plus Medicare. About $390,000"], ["ISO, at the sale", "Sold the same day, so no ISO treatment: still ordinary income. About $370,000"], ["Stock held 1+ year", "Long-term capital gain: 20% plus 3.8%. About $238,000"], ["QSBS, held 5 years", "Excluded, up to the cap. $0"]], pts2: ["Options kind of suck. Most people exercise at the sale, so the whole gain is taxed like a paycheck. Plus state tax."], src: src("i422", "i1202", "26 U.S.C. §§ 1(h), 83, 1411") },
+  { cls: "big", c: "blue", div: true, k: "Leaving · Part 4", h: "Part 4: Leaving", pts: ["What happens when people go, and why grants need an exemption."] },
+  { cls: "big", c: "lime", aside: { k: "The math", t: "100,000 options at a $0.20 strike, 409A now $2.20: $20,000 to exercise, plus tax on $200,000 of spread (for an ISO, only AMT), all within 90 days." }, k: "Leaving · 90 days", h: "Leave, and you have 90 days.", cols: [["Unvested", "Gone, back to the pool"], ["Vested", "Must be bought, usually within 90 days: a contract term, modeled on the ISO 3-month rule"]], pts2: ["It traps people who can’t afford the strike and the tax."], src: src("i422") },
+  { cls: "big", c: "blue", dense: true, k: "Leaving · Longer windows", h: "Extending the 90 days.", cols: [["How long", "Up to the option’s full term: at most 10 years from the grant date. Not the life of the plan"], ["What’s normal", "90 days for most people. Execs sometimes negotiate longer; founders sometimes get it on a re-up grant"], ["The tax cost", "Extending an in-the-money ISO makes it an NSO right away, with a new accounting charge"], ["The pool cost", "Options of people who left stay outstanding, instead of going back to the pool"]], pts2: ["A real cost to the pool and the cap table. Give it sparingly, and in writing."], src: src("i422", "r424", "r409") },
+  { cls: "big", c: "navy", dense: true, k: "Leaving · Rule 701", h: "Every grant is a securities offering.", cols: [["Rule 701", "Exempts grants by private companies under a compensation plan"], ["Who", "Employees, directors, and advisors who are individuals"], ["For real work", "Not for helping raise money"], ["Limits", "The greatest of $1M, 15% of assets or 15% of the class, per 12 months"]], pts2: ["Over $10M in 12 months: give financial statements and risk factors. Plus state filings."], src: src("r701") },
 ];
 /* ---------- Render ---------- */
 const deck = document.getElementById("deck");
-/* Questions first: each slide opens on the headline and the discussion questions; the next click shows the content. */
-const up = (h) => h.replace(/data-step="(\d+)"/g, (m, n) => `data-step="${+n + 1}"`);
+const pg = (i) => `<span class="pg">${i + 1} / ${SLIDES.length}</span>`;
 deck.innerHTML = SLIDES.map((s, i) => s.cls === "title" ? `<section class="slide title">${s.html}</section>` :
-  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 4 · Employee Equity · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span><span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>` :
-  `<section class="slide"><p class="kick"><span>Class 4 · Employee Equity · ${s.k}</span><span></span></p><h2>${s.h}</h2><p class="lede" data-step="1">${s.lede}</p>
-   <div class="body">${disc(...s.disc)}<div class="chart" data-step="1">${up(s.chart)}</div></div>
-   <div class="foot">${s.src || "<span></span>"}<span class="pg">${i + 1} / ${SLIDES.length}</span></div></section>`).join("");
+  s.cls === "learn" ? `<section class="slide learn"><p class="kick"><span>Class 4 · Key concepts</span><span></span></p><h2>Today’s key concepts.</h2><ol>${s.items.map((x) => `<li>${x}</li>`).join("")}</ol><div class="foot"><span></span>${pg(i)}</div></section>` :
+  `<section class="slide big ${s.c}${s.dense ? " dense" : ""}${s.div ? " div" : ""}${s.aside ? " has-side" : ""}${s.calc ? " eq-s" : ""}"><p class="kick"><span>Class 4 · ${s.k}</span><span></span></p><div class="bmain"><h2>${s.h}</h2>${s.pts ? `<ul class="bpts">${s.pts.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${s.chart ? `<div class="bchart">${s.chart()}</div>` : ""}${s.cols && s.calc ? calc(s.cols, s.calc) : s.cols ? `<div class="bcols${s.stat ? " stat" : ""}${s.grid2 ? " grid2" : ""}${s.grid3 ? " grid3" : ""}${s.grid4 ? " grid4" : ""}">${s.cols.map(([h, t]) => `<div><b>${h}</b><span>${t}</span></div>`).join("")}</div>` : ""}${s.pts2 ? `<p class="bnote">${s.pts2.join(" ")}</p>` : ""}${s.html || ""}</div>${s.aside ? side(s.aside) : ""}<div class="foot">${s.src || "<span></span>"}${pg(i)}</div></section>`).join("");
 const els = [...deck.querySelectorAll(".slide")];
 const steps = (el) => Math.max(0, ...[...el.querySelectorAll("[data-step]")].map((x) => +x.dataset.step));
 let cur = 0, step = 0;

@@ -10,7 +10,7 @@ const PAL = ["#467DFF", "#19285C", "#D3F565", "#303A3E", "#EA342A", "#354214", "
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 /* Shared scenario links: ?s=<encoded numbers>#tool loads someone else's numbers into the tools. */
-const SHARE_KEYS = { c: "vcl-cap-v3", t: "vcl-tax-v1", f: "vcl-fund-v1", d: "vcl-dstage", x: "vcl-txtab", s: "vcl-tsel" };
+const SHARE_KEYS = { c: "vcl-cap-v3", t: "vcl-tax-v1", f: "vcl-fund-v1", d: "vcl-dstage", x: "vcl-txtab", s: "vcl-tsel", r: "vcl-recap1" };
 const b64e = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64d = (t) => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/")))));
 let SHARED = false;
@@ -44,16 +44,34 @@ function item(id, withClass) {
 }
 
 /* ---------- Course ---------- */
+/* Class slides as a PDF (slides/pdf, made by slides/make-pdfs.js). Students see the button when the deck opens: 7 pm on class day. */
+const slidesOpen = (w) => (window.teacherOk && window.teacherOk()) || new Date() >= new Date(`${w.date}, 2027 19:00:00 GMT-0${w.n > 9 ? 6 : 7}00`);
+window.slidesPdf = (w, cls) => ((window.SLIDES || {})[w.n] || []).length && slidesOpen(w) ? `<a class="${cls || ""} pdfdl" href="slides/pdf/class-${w.n}.pdf" download="Class ${w.n} slides.pdf" aria-label="Download the Class ${w.n} slides as a PDF">Slides PDF</a>` : "";
+/* Inside Claude a page can't start a download itself, so it hands the file to Claude's own save prompt. */
+const claudeSave = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : null;
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest && e.target.closest(".pdfdl"); if (!a || !claudeSave) return;
+  e.preventDefault(); if (a.dataset.busy) return;
+  const label = a.textContent, say = (t) => { a.textContent = t; setTimeout(() => { a.textContent = label; delete a.dataset.busy; }, 2500); };
+  a.dataset.busy = "1"; a.textContent = "Getting it…";
+  try {
+    const d = await claudeSave; if (!d) return say("Not available here");
+    const r = await fetch(a.getAttribute("href"), { cache: "no-cache" }); if (!r.ok) throw new Error(r.status);
+    await d.save({ filename: a.getAttribute("download"), data: await r.blob() }); say("Saved");
+  } catch (err) { say(err && err.code === "declined" ? "Not saved" : "Try again"); }
+});
 function schedReads(w) {
   const rs = (w.readings || []).map((id) => [id, READINGS[id]]).filter((x) => x[1]);
-  if (!rs.length) return "";
+  /* The class deck opens directly. The deck itself decides when students can see it. */
+  const deck = ((window.SLIDES || {})[w.n] || []).map(([, url]) => `<a class="srdeck" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Class ${w.n} slides">Class slides</a>`).join("") + window.slidesPdf(w, "srdeck");
+  if (!rs.length) return deck ? `<div class="srd srrow">${deck}</div>` : "";
   const li = ([id, r]) => `<div class="sr">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</div>`;
   const law = rs.filter(([, r]) => /authority|rule|Delaware|statute/i.test(r.kind || "")), rest = rs.filter((x) => !law.includes(x));
-  return `<details class="srd"><summary><span>Readings · ${rest.length}</span>${law.length ? `<span>The law · ${law.length}</span>` : ""}</summary><div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div></details>`;
+  return `<details class="srd"><summary>${rest.length ? `<span>Readings · ${rest.length}</span>` : ""}${law.length ? `<span>The law · ${law.length}</span>` : ""}${deck}</summary><div class="sreads">${rest.length ? `<p><span class="k">Read.</span></p>${rest.map(li).join("")}` : ""}${law.length ? `<p><span class="k">The law.</span></p>${law.map(li).join("")}` : ""}</div></details>`;
 }
 /* Confirmed guests for a class (from GUESTS[].when), shown as name, title and bio link; otherwise TBD. */
 const classGuests = (w) => (window.GUESTS || []).filter((g) => { const m = /Class (\d+)/.exec(g.when || ""); return m && +m[1] === w.n; });
-const guestLine = (w, plain) => { const gs = classGuests(w); if (!gs.length) return "TBD";
+const guestLine = (w, plain) => { const gs = classGuests(w); if (!gs.length) return w.noGuest ? "No guest this week" : "TBD";
   return gs.map((g) => plain ? `${esc(g.name)}, ${esc(g.title || g.org || "")}` : `<b>${esc(g.name)}</b>${g.title || g.org ? `, ${esc(g.title || g.org)}` : ""}${g.li ? ` <a class="gbio" href="${esc(g.li)}" target="_blank" rel="noopener">Bio ↗</a>` : ""}`).join(plain ? "; " : "<br>"); };
 function schedRow(w, glance) {
   const i = WEEKS.indexOf(w);
@@ -65,9 +83,9 @@ function schedRow(w, glance) {
   <div class="scbody"><a class="tt" href="#week-${w.n}">${ed("W." + i + ".title", w.title)}</a>${w.dateNote ? `<p class="flag">${ed("W." + i + ".dateNote", w.dateNote)}</p>` : ""}
     <p class="scp"><span class="sck">Practice</span>${ed("W." + i + ".focus", w.focus)}</p>
     <p class="scp scg"><span class="sck">Guest</span>${faces ? `<span class="scfaces">${faces}</span>` : ""}<span>${guestLine(w)}</span></p>
-    ${w.n === 1 ? `<p class="scp"><span class="sck">In class</span><a href="#values">The values survey: pick five, cut to three →</a></p>` : ""}${(window.INBOX || {})[w.n] ? `<p class="scp"><span class="sck">Inbox</span><a href="#inbox-${w.n}">Practice inbox: ${window.INBOX[w.n].mail.length} emails to answer in class →</a></p>` : ""}${schedReads(w)}</div></li>`;
+    ${(window.INBOX || {})[w.n] ? `<p class="scp"><span class="sck">Inbox</span><a href="#inbox-${w.n}">Practice inbox: ${window.INBOX[w.n].mail.length} emails to answer in class →</a></p>` : ""}${schedReads(w)}</div></li>`;
 }
-const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", pref: "Preferred stock", tax: "Tax", fund: "Fund economics" };
+const TOOLNAME = { captable: "Cap table", movie: "Cap table movie", safex: "SAFEs", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", pref: "Preferred stock", recap: "Recapitalization", tax: "Tax", fund: "Fund economics" };
 const classDate = (w) => new Date(w.date + ", 2027 23:59");
 function currentWeek() { const now = new Date(); return WEEKS.find((w) => classDate(w) >= now); }
 function scenButtons(w) {
@@ -104,7 +122,7 @@ function syllabusView() {
   const rows = WEEKS.map((w) => {
     const rd = w.readings.filter((id) => R[id] && R[id].status !== "suggested").map((id) => esc(R[id].t));
     const lw = w.readings.filter((id) => R[id] && R[id].status === "suggested" && /authority|rule|Delaware/i.test(R[id].kind || "")).map((id) => esc(R[id].t));
-    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${guestLine(w, true)}</span><br>Before class: ${esc(w.prep)}${w.n === 1 ? `<br>In class: a short values survey on the course site (pick five values, then cut to three), which we review together.` : ""}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
+    return `<tr><td>${w.n}</td><td style="white-space:nowrap">${esc(w.date)}</td><td><b>${esc(w.title)}</b><br>${w.dateNote ? `<i>${esc(w.dateNote)}</i><br>` : ""}${esc(w.focus)}<br><span class="quiet">Guest: ${guestLine(w, true)}</span><br>Before class: ${esc(w.prep)}${rd.length ? `<br>Readings: ${rd.join("; ")}` : ""}${lw.length ? `<br>The law: ${lw.join("; ")}` : ""}</td></tr>`;
   });
   rows.splice(WEEKS.findIndex((w) => w.n === 10), 0, `<tr><td></td><td>Mar 18</td><td>Spring break, no class</td></tr>`);
   return `<div class="narrow syl"><p class="noprint">${pdfLink()}</p><h1>Venture Capital Law</h1>
@@ -127,14 +145,14 @@ function weekView(n) {
   const core = w.readings.filter((id) => R[id] && R[id].status !== "suggested"), more = w.readings.filter((id) => R[id] && R[id].status === "suggested");
   const cs = caseFor(n) || (w.caseCh && CASE[w.caseCh]);
   const ex = EX.filter((e) => e.week === n);
-  const TOOL = { captable: "Cap table", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", tax: "Tax", fund: "Fund economics" };
+  const TOOL = { captable: "Cap table", dilution: "Dilution", waterfall: "Exit waterfall", termsheets: "Term sheets", recap: "Recapitalization", tax: "Tax", fund: "Fund economics" };
   return `<div class="narrow wk"><p class="quiet"><a href="#schedule">Schedule</a> · Class ${w.n} · Thursday, ${esc(w.date)}, ${esc(C.classTime)}</p>
   <h1>${ed("W." + WEEKS.indexOf(w) + ".title", w.title)}</h1>${w.dateNote ? `<p class="flag">${ed("W." + WEEKS.indexOf(w) + ".dateNote", w.dateNote)}</p>` : ""}
   <div class="halves"><div class="half"><h3>The Practice of Venture Capital Law</h3><p>${ed("W." + WEEKS.indexOf(w) + ".focus", w.focus)}</p></div>
   <div class="half"><h3>The Lived Experience of Venture Capital</h3><p>${guestLine(w)}</p></div></div>
   ${(window.INBOX || {})[n] ? `<a class="ibcta" href="#inbox-${n}"><span class="ibk">In class · Practice inbox</span><b>${window.INBOX[n].mail.length} email${window.INBOX[n].mail.length === 1 ? "" : "s"} from the partner, the client and others</b><span class="ibd">Reply to each one as you would in practice. Nothing is sent.</span><span class="ibgo">Open the inbox →</span></a>` : ""}
   ${window.teacherNotes ? window.teacherNotes(n) : ""}
-  ${n === 1 ? `<a class="tw" href="#values"><span class="quiet">In class</span><b>The values survey</b><span class="quiet">Pick five values, then cut to three. We look at the whole class’s answers together.</span></a>` : ""}
+  
   <h2>Before class</h2><p>${ed("W." + WEEKS.indexOf(w) + ".prep", w.prep)}</p>
   ${core.length ? `<ul class="list">${core.map((id) => item(id)).join("")}</ul>` : ""}
   ${more.length ? `<details><summary>Other sources for this class (${more.length})</summary><ul class="list">${more.map((id) => item(id)).join("")}</ul></details>` : ""}
@@ -256,7 +274,7 @@ const DEFAULT = {
 };
 let ST = (() => { const d = JSON.parse(JSON.stringify(DEFAULT)), s = store.get("vcl-cap-v4", {}); Object.keys(d).forEach((k) => { if (s[k] !== undefined) d[k] = (typeof d[k] === "object" && !Array.isArray(d[k])) ? Object.assign(d[k], s[k]) : s[k]; }); return d; })();
 const save = () => store.set("vcl-cap-v4", ST);
-const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["pref", "Preferred stock"], ["tax", "Tax"], ["fund", "Fund economics"]];
+const TOOLS = [["captable", "Cap table"], ["movie", "Cap table movie"], ["safex", "SAFEs"], ["dilution", "Dilution"], ["waterfall", "Exit waterfall"], ["termsheets", "Term sheets"], ["pref", "Preferred stock"], ["recap", "Recapitalization"], ["tax", "Tax"], ["fund", "Fund economics"]];
 // Each tool opens on the day of the first class that uses it (its tools list or a scenario button).
 const TOOL_OPEN = (() => { const m = { safex: 3, movie: 12 }; WEEKS.forEach((w) => [...(w.tools || []), ...(w.scenarios || []).map((x) => x.tool)].forEach((t) => { if (t && (!(t in m) || w.n < m[t])) m[t] = w.n; })); return m; })();
 const toolWeek = (k) => WEEKS.find((w) => w.n === TOOL_OPEN[k]);
@@ -271,7 +289,7 @@ function toolLocked(k) {
   return `<div class="narrow"><h1>Tools</h1><p class="sub">The tools open one at a time, a week before the class that uses them. ${esc(TOOLNAME[k])} opens on ${esc(toolOpenDay(k))}, a week before Class ${w.n}.</p>
   <ul class="list">${toolOrder().map((t) => { const x = toolWeek(t), o = toolOpen(t); return `<li>${o ? `<a href="#${t}">${esc(TOOLNAME[t])}</a>` : `<b>${esc(TOOLNAME[t])}</b>`}<span class="meta">${o ? "Open" : `Opens ${esc(toolOpenDay(t))}, a week before Class ${x.n}`}</span></li>`; }).join("")}</ul></div>`;
 }
-const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", pref: "Participation, the pref stack and anti-dilution, in dollars.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
+const TOOLBLURB = { captable: "Who owns what, holder by holder.", movie: "The cap table, round by round, as a film.", safex: "How SAFEs convert at the next priced round.", dilution: "What each round does to everyone’s stake.", waterfall: "Who gets paid, and how much, when the company sells.", termsheets: "How the key terms move the money.", pref: "Participation, the pref stack and anti-dilution, in dollars.", recap: "Reset the pref stack and refill the pool. See who gets diluted, and who gets paid.", tax: "What founders and employees owe, and when.", fund: "How fees and carry shape what investors get back." };
 const toolSeq = () => TOOLS.map(([k]) => k).sort((a, b) => (TOOL_OPEN[a] || 0) - (TOOL_OPEN[b] || 0));
 const toolColor = (k) => "c" + ((toolSeq().indexOf(k) % 8) + 1);
 // Each class's key concepts (slide 2 of its deck), and the tool that puts each one in numbers.
@@ -280,7 +298,8 @@ const CONCEPTS = [
   [2, [["The first cap table and the option pool", "captable"], ["Founder vesting and the 83(b) election", "tax"]]],
   [3, [["Pre-money + new money = post-money", "dilution"], ["The cap: amount ÷ cap = what you own", "safex"], ["The discount", "safex"], ["Pro rata: what it costs to keep your percentage", "safex"], ["Dilution, round by round", "dilution"]]],
   [4, [["The spread and the 409A", "tax"], ["ISO v. NSO, and what it costs to exercise", "tax"], ["Fully diluted ownership", "captable"], ["QSBS", "tax"]]],
-  [5, [["What goes in the pre-money: the pool shuffle", "dilution"], ["Participating v. non-participating", "pref"], ["The pref stack: senior v. pari passu", "pref"], ["Anti-dilution: full ratchet v. weighted average", "pref"], ["Price v. terms: three Series A term sheets", "termsheets"]]]
+  [5, [["What goes in the pre-money: the pool shuffle", "dilution"], ["Participating v. non-participating", "pref"], ["The pref stack: senior v. pari passu", "pref"], ["Anti-dilution: full ratchet v. weighted average", "pref"], ["Price v. terms: three Series A term sheets", "termsheets"]]],
+  [10, [["Why recaps are so dilutive", "recap"], ["Repricing options after a reset", "recap"], ["Pull-through: getting the preference back", "recap"]]]
 ];
 function conceptMap() {
   return `<h2 style="margin-top:44px">Key concepts, by class</h2><div class="scroll"><table class="cmap"><tbody>${CONCEPTS.map(([n, items]) => items.map(([c, k], i) => `<tr>${i ? "" : `<th scope="rowgroup" rowspan="${items.length}">Class ${n}</th>`}<td>${esc(c)}</td><td>${toolOpen(k) ? `<a href="#${k}">${esc(TOOLNAME[k])}</a>` : `<span class="quiet">${esc(TOOLNAME[k])} (opens ${esc(toolOpenDay(k).replace(/^\w+, /, ""))})</span>`}</td></tr>`).join("")).join("")}</tbody></table></div>`;
@@ -809,7 +828,7 @@ function guestsView() {
   return `<div class="narrow gwide">${gdTabs("guests")}<h1>Guests</h1>
   <p class="sub">The people joining us for The Lived Experience of Venture Capital.</p>
   <div class="gdcall"><p><b>Every guest stays for dinner.</b> Small dinners of about six students, right after class.</p><a class="btn" href="#dinners">Pick your dinners →</a></div>
-  <div class="gcards">${order.map(card).join("")}</div></div>`;
+  <div class="gcards">${order.map(card).join("")}</div>${window.teacherOn && window.teacherOn() && (window.GUEST_IDEAS || []).length ? `<h2 style="margin-top:44px">People to maybe invite <span class="quiet" style="font-size:16px;font-weight:400">(teacher view only)</span></h2><ul class="list">${window.GUEST_IDEAS.map((p) => `<li><b>${esc(p.name)}</b>${p.org ? ` · ${esc(p.org)}` : ""}<span class="meta">${esc(p.note || "")}</span></li>`).join("")}</ul>` : ""}</div>`;
 }
 
 /* ---------- Dinners: tap to rank ----------
@@ -858,7 +877,7 @@ function drawDinners() {
   let h = "";
   if (preview) h += `<div class="dnnote">${DS.err ? `Sign-ups happen on the <a href="${esc(C.publicUrl || "#")}">public course site</a>. This is a preview.` : "Sign-ups open soon. You can try it out now; nothing is sent until they open."}</div>`;
   if (DS.done && open) h += `<div class="dnnote ok"><b>You’re in the draw.</b> We emailed you a copy of your picks. You can change them below until sign-ups close.</div>`;
-  DS.list.forEach((d) => { if (!d.date) { const g = window.GUESTS.find((x) => x.when && (x.name === d.guest || String(d.guest).split(/\s+(?:and|&)\s+/).includes(x.name))); if (g) d.date = String(g.when).split(" · ")[1] || ""; } });
+  DS.list.forEach((d) => { if (!d.date) { const g = window.GUESTS.find((x) => x.when && (x.name === d.guest || String(d.guest).split(/\s+(?:and|&)\s+/).includes(x.name))); if (g) { const parts = String(g.when).split(" · "); const dn = parts.find((x) => /^(dinner|drinks) \w+day/.test(x)); d.date = dn ? dn.replace(/^(dinner|drinks) /, "").replace(/, \d.*$/, "") : parts[1] || ""; } } });
   const when = (d) => d.date ? new Date(d.date.replace(/^\w+,\s*/, "") + ", 2027").getTime() || 9e15 : 9e15;
   const ini = (n) => String(n).split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const pic1 = (name) => { const g = window.GUESTS.find((x) => x.name === name) || {}; const fb = `<span class="gcini">${esc(ini(name))}</span>`;
@@ -869,7 +888,7 @@ function drawDinners() {
     return `<button type="button" class="dncard gcard c${(ci % 4) + 1} ${k >= 0 ? "on" : ""} ${DS.last === d.guest ? (k >= 0 ? "pop" : "unpop") : ""}" data-g="${esc(d.guest)}" aria-pressed="${k >= 0}">
       <span class="gctop">${pics(d.guest)}${k >= 0 ? `<span class="dnrank">${k + 1}</span>` : `<span class="gctag">Tap to pick</span>`}</span>
       <span class="gcmain"><span class="dnlab">Dinner with</span><span class="gcname">${esc(d.guest)}</span>${org(d.guest) ? `<b class="gcorg">${esc(org(d.guest))}</b>` : ""}${info(d.guest).blurb ? `<span class="gcbio">${esc(info(d.guest).blurb)}</span>` : ""}<span class="gcbio dnseats">${esc(d.seats + " seats")}${hot ? ` · ${hot} picked this first` : ""}</span></span>
-      <span class="gcdate">${d.date ? `<b>${esc(d.date)}</b><span>${esc(C.dinnerTime)}</span>` : `<b>Date to come</b>`}</span></button>`; }).join("")}</div>`;
+      <span class="gcdate">${d.date ? `<b>${esc(d.date)}</b><span>${esc((C.dinnerTimes || {})[d.guest] || C.dinnerTime)}</span>` : `<b>Date to come</b>`}</span></button>`; }).join("")}</div>`;
   const n = DS.picks.length;
   h += `<div class="dnbar ${n ? "show" : ""}"><div class="dnpicks">${n ? `<b>Your picks:</b> ${DS.picks.map((p, i) => `${i + 1}. ${esc(p)}`).join(" · ")}` : ""}${n >= DMAX ? ` <span class="quiet">(that’s the most)</span>` : ""}</div>
     <form id="dnform" class="dnform" onsubmit="return false">
@@ -907,7 +926,7 @@ async function submitDinners() {
 
 /* ---------- Share these numbers ---------- */
 function shareUrl() {
-  const o = { c: ST, t: TX, f: FD, d: DSTAGE, x: TXTAB, s: TSEL };
+  const o = { c: ST, t: TX, f: FD, d: DSTAGE, x: TXTAB, s: TSEL, r: RC };
   const base = (C.publicUrl || (location.origin + location.pathname)).replace(/[?#].*$/, "");
   const h = (location.hash || "#captable").slice(1);
   return base + "?s=" + b64e(o) + "#" + (/^[a-z-]+$/.test(h) ? h : "captable");
@@ -969,6 +988,7 @@ function runScenario(sc) {
   if (sc.x) { TXTAB = sc.x; store.set("vcl-txtab", sc.x); }
   if (sc.s) { TSEL = sc.s; store.set("vcl-tsel", sc.s); }
   if (sc.pf) { Object.assign(PF, PF_DEFAULT); store.set("vcl-pref1", PF); PFTAB = sc.pf; store.set("vcl-pftab", sc.pf); }
+  if (sc.rc) { Object.assign(RC, RC_DEFAULT, sc.rc); store.set("vcl-recap1", RC); }
   if (sc.asof) ASOF = sc.asof;
   SHARED = false;
   if (location.hash === "#" + sc.tool) route(); else location.hash = sc.tool;
@@ -993,6 +1013,9 @@ function inboxView(n) {
   const arrived = () => box.mail.filter((m) => S.all || (S.start && elapsed() >= m.at));
   const nextAt = () => { const up = box.mail.filter((m) => !S.all && S.start && elapsed() < m.at); return up.length ? Math.min(...up.map((m) => m.at)) : null; };
   const para = (t) => esc(t).split(/\n\n+/).map((x) => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
+  // Narrow screens show either the list or one email. Wide screens show both.
+  let listing = false, lastList = "";
+  const toMail = () => { const x = document.querySelector("#ibx .mail"); if (x && matchMedia("(max-width:900px)").matches) x.scrollIntoView({ block: "start" }); };
   function draw(paneToo = true) {
     const el = document.getElementById("ibx"); if (!el) { clearInterval(INBOX_TIMER); return; }
     const got = arrived(), na = nextAt();
@@ -1000,14 +1023,14 @@ function inboxView(n) {
     const clk = (m) => { if (!S.start) return ""; const d = new Date(S.start + m.at * 60000); return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); };
     const prev = (m) => esc(m.body.replace(/^(Hi|Hey|Hello|Diane|Dear)[^\n]*\n+/i, "").replace(/\s+/g, " ").slice(0, 80)) + "…";
     S.read = S.read || {};
+    const m = got.find((x) => x.id === S.open);
+    if (m && !S.read[m.id]) { S.read[m.id] = 1; save2(); }
     const list = got.slice().reverse().map((m) => `<button type="button" class="ibm ${m.id === S.open ? "on" : ""} ${S.sent[m.id] ? "done" : ""} ${S.read[m.id] ? "" : "unread"}" data-open="${m.id}">${window.avatarSvg ? window.avatarSvg(m.from, 36) : ""}<span class="ibmt"><span class="ibmr"><b>${esc(m.from)}</b><small>${S.sent[m.id] ? "↩ " : ""}${clk(m)}</small></span><span class="ibms">${esc(m.subject)}</span><span class="ibmp">${prev(m)}</span></span></button>`).join("");
     const unread = got.filter((m) => !S.read[m.id]).length, nsent = Object.keys(S.sent).length;
     let status = "";
     if (!S.start && !S.all) status = `<p>Press Start when your instructor says go. Emails will arrive over the next ${Math.max(...box.mail.map((m) => m.at))} minutes or so.</p><p><button type="button" id="ibstart">Start</button></p>`;
     else if (na !== null) { const sec = Math.max(0, Math.round((na - elapsed()) * 60)); status = `<p class="quiet">Next email in ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}</p>`; }
-    const m = got.find((x) => x.id === S.open);
-    if (m && !S.read[m.id]) { S.read[m.id] = 1; save2(); }
-    let pane = `<p class="quiet">${got.length ? "Pick an email on the left." : "No email yet."}</p>`;
+    let pane = `<p class="quiet">${got.length ? "Pick an email from the list." : "No email yet."}</p>`;
     if (m) {
       const r = S.sent[m.id];
       pane = `<h2 class="ibsubj">${esc(m.subject)}</h2><div class="ibfrom">${window.avatarSvg ? window.avatarSvg(m.from, 44) : ""}<div class="ibhead"><b>${esc(m.from)}</b><span>${esc(m.role)} · To: You · ${clk(m)}</span></div>${!r ? `<button type="button" class="ghost ibreply" onclick="document.getElementById('ibtext').focus()">↩ Reply</button>` : ""}</div><div class="ibbody">${para(m.body)}</div>`;
@@ -1017,10 +1040,14 @@ function inboxView(n) {
         <details><summary>One way a senior lawyer might answer</summary><div class="ibbody">${para(m.model)}</div></details>
         <p><button type="button" class="ghost" id="ibredo">Try this one again</button></p>`;
     }
-    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="mail"><div class="mtop"><span class="mapp">Hart &amp; Lowell Mail</span><span class="msearch">Search mail</span><span class="mme">${window.avatarSvg ? window.avatarSvg("You", 28) : "You"}</span></div><div class="inbox"><nav class="mfold"><span class="mnew">New message</span><span class="on">Inbox <i class="mun"></i></span><span>Sent <i class="msn"></i></span><span>Drafts</span><span>Archive</span></nav><div class="iblist"></div><div class="ibpane">${pane}</div></div></div>`;
+    if (paneToo || !el.querySelector(".ibpane")) el.innerHTML = `<div class="ibstatus"></div><div class="mail"><div class="mtop"><span class="mapp">Hart &amp; Lowell Mail</span><span class="msearch">Search mail</span><span class="mme">${window.avatarSvg ? window.avatarSvg("You", 28) : "You"}</span></div><div class="inbox"><nav class="mfold"><span class="mnew">New message</span><span class="on">Inbox <i class="mun"></i></span><span>Sent <i class="msn"></i></span><span>Drafts</span><span>Archive</span></nav><div class="iblist"></div><div class="ibpane"><button type="button" class="ghost ibback" id="ibback"></button>${pane}</div></div></div>`;
     const mu = el.querySelector(".mun"), ms = el.querySelector(".msn"); if (mu) mu.textContent = unread || ""; if (ms) ms.textContent = nsent || "";
     el.querySelector(".ibstatus").innerHTML = status;
-    el.querySelector(".iblist").innerHTML = list || '<p class="quiet">Inbox empty.</p>';
+    el.querySelector(".mail").classList.toggle("listing", listing || !m);
+    el.querySelector(".ibback").textContent = "← Inbox" + (unread ? ` (${unread} new)` : "");
+    // The timer calls this every second. Replacing unchanged rows can swallow a tap.
+    const lb = el.querySelector(".iblist");
+    if (list !== lastList || !lb.innerHTML) { lb.innerHTML = list || '<p class="quiet">Inbox empty.</p>'; lastList = list; }
   }
   setTimeout(() => {
     const el = document.getElementById("ibx");
@@ -1028,14 +1055,15 @@ function inboxView(n) {
     el.addEventListener("change", (e) => { const i = e.target.dataset && e.target.dataset.sc; if (i === undefined) return; S.score = S.score || {}; const a = S.score[S.open] = S.score[S.open] || []; a[+i] = e.target.checked; save2(); const t = el.querySelector(".ibtally"); if (t) t.textContent = `${a.filter(Boolean).length} of ${el.querySelectorAll("[data-sc]").length} points`; });
     el.addEventListener("click", (e) => {
       const t = e.target.closest("button"); if (!t) return;
-      if (t.dataset.open) { S.open = t.dataset.open; save2(); draw(); }
+      if (t.dataset.open) { S.open = t.dataset.open; listing = false; save2(); draw(); toMail(); }
+      if (t.id === "ibback") { listing = true; draw(false); toMail(); }
       if (t.id === "ibstart") { S.start = Date.now(); const first = box.mail.find((x) => x.at === 0); if (first) S.open = first.id; save2(); draw(); }
       if (t.id === "ibsend") { const v = (document.getElementById("ibtext").value || "").trim(); if (!v) return; S.sent[S.open] = { text: v, at: Date.now() }; save2(); draw(); }
       if (t.id === "ibredo") { delete S.sent[S.open]; if (S.score) delete S.score[S.open]; save2(); draw(); }
     });
-    document.getElementById("iball").addEventListener("click", () => { S.all = true; save2(); draw(); });
-    document.getElementById("ibnext").addEventListener("click", () => { if (!S.start) S.start = Date.now(); const na = nextAt(); if (na === null) return; S.start -= Math.ceil((na - elapsed()) * 60000) + 50; const nm = box.mail.find((x) => x.at === na); if (nm) S.open = nm.id; save2(); draw(); });
-    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; save2(); draw(); });
+    document.getElementById("iball").addEventListener("click", () => { S.all = true; listing = true; save2(); draw(); toMail(); });
+    document.getElementById("ibnext").addEventListener("click", () => { if (!S.start) S.start = Date.now(); const na = nextAt(); if (na === null) return; S.start -= Math.ceil((na - elapsed()) * 60000) + 50; const nm = box.mail.find((x) => x.at === na); if (nm) S.open = nm.id; listing = false; save2(); draw(); toMail(); });
+    document.getElementById("ibreset").addEventListener("click", () => { S.start = Date.now(); S.open = (box.mail.find((x) => x.at === 0) || box.mail[0]).id; S.sent = {}; S.draft = {}; S.score = {}; S.all = false; listing = false; save2(); draw(); });
     clearInterval(INBOX_TIMER);
     INBOX_TIMER = setInterval(() => { if (!document.getElementById("ibx")) { clearInterval(INBOX_TIMER); return; } if (S.start && !S.all && nextAt() !== null || S.start && !S.all) draw(false); }, 1000);
     draw();
@@ -1049,7 +1077,7 @@ function inboxView(n) {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": valuesResults, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, pref: prefView, tax, fund: fundView };
+const VIEWS = { home, tools: toolsHome, values: valuesView, "values-results": valuesResults, schedule, syllabus: syllabusView, people: peopleView, guests: guestsView, dinners: dinnersView, library, case: caseView, captable, movie, safex, story: caseView, glossary: glossaryView, dilution, waterfall: waterfallView, termsheets, pref: prefView, recap: recapView, tax, fund: fundView };
 /* ---------- Motion: cap table movie and money flow ---------- */
   const reduce = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let MOVIE_T = null, FLOW_RAF = null;
@@ -1248,6 +1276,53 @@ function safex() {
   <p class="quiet">Simplified to show the idea. A real SAFE with both a cap and a discount converts at whichever gives the investor more shares, and the exact share counts depend on the pool and the other SAFEs. The Dilution tab does the full math.</p>`;
 }
 
+/* ---------- Recapitalization ---------- */
+const RC_DEFAULT = { founders: 4e6, options: 2e6, strike: 2, aInv: 20e6, aSh: 2e6, bInv: 30e6, bSh: 2e6, pre: 5e6, raise: 10e6, pool: 0.2, pullShare: 0, pullBack: 0, reprice: true, newStrike: 0.05, sale: 30e6 };
+const RC = Object.assign({}, RC_DEFAULT, store.get("vcl-recap1", {}));
+const RC_PRESETS = [["Clear the whole stack", {}], ["Pull-through: half invest, get 25% back", { pullShare: 0.5, pullBack: 0.25 }], ["No option repricing", { reprice: false }], ["Bigger pool (30%)", { pool: 0.3 }]];
+const RC_WHO = [["founders", "Founders", "Founders"], ["options", "Employees: old options", "Options granted"], ["pool", "Employees: new options", "Unallocated pool"], ["old", "Old preferred investors", "Series A"], ["fresh", "New money", "Series B"]];
+const recapPrice = (v) => "$" + (v >= 1 || v === 0 ? v.toFixed(2) : v.toFixed(3).replace(/0$/, ""));
+function recapView() {
+  setTimeout(() => {
+    const root = document.getElementById("rc"); if (!root) return;
+    const keep = () => store.set("vcl-recap1", RC);
+    root.addEventListener("input", (e) => { const k = e.target.dataset.x; if (!k) return; const u = e.target.dataset.u; if (u === "b") RC[k] = e.target.checked; else { const v = parseFloat(e.target.value); if (isNaN(v)) return; RC[k] = u === "M" ? v * 1e6 : u === "%" ? v / 100 : v; } keep(); paintRecap(); });
+    root.addEventListener("click", (e) => { const b = e.target.closest("[data-rc]"); if (b) { Object.assign(RC, RC_DEFAULT, RC_PRESETS[+b.dataset.rc][1]); keep(); route(); } });
+    paintRecap();
+  });
+  const fld = (k, u, l, w) => `<label class="f${w ? " w" : ""}">${l}${u === "M" ? " ($M)" : u === "%" ? " (%)" : u === "$" ? " ($)" : ""}<input type="number" step="any" min="0" data-x="${k}" data-u="${u}" value="${u === "M" ? RC[k] / 1e6 : u === "%" ? +(RC[k] * 100).toFixed(2) : RC[k]}"></label>`;
+  return `${tabs("recap")}
+  <p class="sub">A company has raised $50M of preferred and can’t raise more on top of it. In this recap, all the old preferred converts to common, new money comes in at a low price, and the option pool is refilled so the team has a reason to stay.</p>
+  <div id="rc"><div class="seg" aria-label="Scenarios">${RC_PRESETS.map(([l], i) => `<button type="button" data-rc="${i}">${esc(l)}</button>`).join("")}</div>
+  <div class="tool"><form class="ctl" onsubmit="return false">
+    <fieldset><legend>The recap</legend>${fld("pre", "M", "New pre-money")}${fld("raise", "M", "New money")}${fld("pool", "%", "New options, as a share of the company after the round", 1)}</fieldset>
+    <fieldset><legend>Pull-through</legend>${fld("pullShare", "%", "Old preferred held by investors who fund the round", 1)}${fld("pullBack", "%", "Old preference they get back", 1)}</fieldset>
+    <fieldset><legend>Options</legend>${fld("strike", "$", "Old strike price")}${fld("newStrike", "$", "New strike price")}<label class="f w" style="display:flex;flex-direction:row;gap:10px;align-items:center;justify-content:flex-start"><input type="checkbox" style="width:auto;min-height:0;flex:none;margin:0" data-x="reprice" data-u="b"${RC.reprice ? " checked" : ""}> Reprice the old options to the new strike</label></fieldset>
+    <fieldset><legend>The sale</legend>${fld("sale", "M", "Later sale price", 1)}</fieldset>
+    <details><summary>The company before the recap</summary>${fld("founders", "n", "Founder shares", 1)}${fld("options", "n", "Employee options", 1)}${fld("aInv", "M", "Series A invested")}${fld("aSh", "n", "Series A shares")}${fld("bInv", "M", "Series B invested")}${fld("bSh", "n", "Series B shares")}</details>
+    <p><button type="button" class="ghost" data-rc="0">Start over</button></p></form>
+  <div class="res" id="rcout" aria-live="polite"></div></div></div>
+  <details><summary>How the numbers are calculated</summary><p>Each old preferred share converts to one common share. The new pool counts in the new pre-money, so the old holders pay for it, not the new investor. The new series is 1x non-participating and is paid first. Any preference that is pulled through comes next, and also takes the greater of its preference or its share of the sale. Both sets of options are treated as fully granted and vested, and are exercised only if the sale price per share beats the strike. There is no debt, deal cost or anti-dilution adjustment.</p></details>`;
+}
+function paintRecap() {
+  const el = document.getElementById("rcout"); if (!el) return;
+  const r = SIM.recap(RC);
+  if (!r) { el.innerHTML = '<p class="quiet">These numbers don’t work. The new money and the new options together must leave something for the old holders, and the pre-money must be above zero.</p>'; return; }
+  const col = Object.fromEntries(RC_WHO.map(([k, , c]) => [k, colorFor(c, 0)])); col.pool = "#a9cc3c";
+  const pie = (o, l) => pieSvg(RC_WHO.map(([k, n]) => ({ name: n, shares: o[k], pct: o[k] })), Object.fromEntries(RC_WHO.map(([k, n]) => [n, col[k]])), l);
+  const last = RC.bSh > 0 ? RC.bInv / RC.bSh : 0, cell = (v, f) => (v > 0 ? f(v) : "—");
+  const row = (n, k, src, f) => `<tr><td><i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:${col[k]}"></i>${esc(n)}</td><td class="n">${cell(src.before[k], f)}</td><td class="n">${cell(src.after[k], f)}</td></tr>`;
+  const team = r.pay.after.options + r.pay.after.pool, under = !RC.reprice && r.common.after <= RC.strike;
+  el.innerHTML = `<p class="quiet" style="margin:0">The founders go from ${pct(r.own.before.founders)} to</p><div class="big">${pct(r.own.after.founders)}</div>
+  <div class="kpis"><div><b>${recapPrice(r.price)}</b><span>Price per share. The Series B paid ${recapPrice(last)}.</span></div><div><b>${money(r.stackAfter)}</b><span>Pref stack. It was ${money(r.stackBefore)}.</span></div><div><b>${(r.total / 1e6).toFixed(1)}M</b><span>Shares, up from ${((RC.founders + RC.options + RC.aSh + RC.bSh) / 1e6).toFixed(1)}M</span></div></div>
+  <h3>Who owns it</h3><div class="pies" style="grid-template-columns:repeat(2,minmax(0,170px));gap:28px">${[["before", "Before"], ["after", "After"]].map(([k, l]) => `<div style="text-align:center"><span class="pie">${pie(r.own[k], "Ownership " + l.toLowerCase() + " the recap")}</span><b>${l}</b></div>`).join("")}</div>
+  <div class="scroll"><table><thead><tr><th>Owns</th><th class="n">Before</th><th class="n">After</th></tr></thead><tbody>${RC_WHO.map(([k, n]) => row(n, k, r.own, (v) => pct(v))).join("")}</tbody></table></div>
+  <h3>Who gets paid in a ${money(RC.sale)} sale</h3>
+  <div class="scroll"><table><thead><tr><th>Gets</th><th class="n">Without the recap</th><th class="n">With the recap</th></tr></thead><tbody>${RC_WHO.map(([k, n]) => row(n, k, r.pay, money)).join("")}</tbody></table></div>
+  <p>${r.pay.before.founders + r.pay.before.options < 1 ? `Without the recap, the old preferred takes the whole ${money(RC.sale)}, and the founders and employees get nothing.` : `Without the recap, the founders and employees split ${money(r.pay.before.founders + r.pay.before.options)}.`} With it, employees get ${money(team)} and the founders get ${money(r.pay.after.founders)}.${under ? ` The old options stay at ${recapPrice(RC.strike)}, but a common share is worth only ${recapPrice(r.common.after)}, so they are still worthless.` : ""}</p>
+  <p class="quiet">“Without the recap” assumes the company lasted long enough to be sold. The point of the recap may be that it wouldn’t.</p>`;
+}
+
 /* ---------- Preferred stock: participation, the pref stack, anti-dilution ---------- */
 const PF_DEFAULT = { inv: 20e6, own: 0.2, mult: 1, cap: 3, exit: 100e6, sInv: 10e6, sOwn: 0.15, aInv: 40e6, aOwn: 0.2, sale: 40e6, aPrice: 10, aShares: 2e6, fd: 10e6, dPrice: 5, dInv: 10e6 };
 const PF = Object.assign({}, PF_DEFAULT, store.get("vcl-pref1", {}));
@@ -1409,6 +1484,7 @@ const ALIAS = { readings: "library", documents: "library", exercises: "case" };
 const SECTION = { values: "schedule", "values-results": "schedule", dinners: "guests", syllabus: "home", people: "case", captable: "tools", movie: "tools", safex: "tools", story: "case", glossary: "library", dilution: "tools", waterfall: "tools", termsheets: "tools", pref: "tools", tax: "tools", fund: "tools" };
 function route() {
   let h = (location.hash || (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) ? "#teacher" : "#home")).slice(1); h = ALIAS[h] || h;
+  const pft = /^pref-(part|stack|anti)$/.exec(h); if (pft) { PFTAB = pft[1]; store.set("vcl-pftab", PFTAB); h = "pref"; }
   const wk = /^week-(\d+)$/.exec(h), ib = /^inbox-(\d+)$/.exec(h);
   const key = wk || ib ? "schedule" : VIEWS[h] ? h : "home";
   if (key !== "dinners") stopDinners();

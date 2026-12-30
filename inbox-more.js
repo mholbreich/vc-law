@@ -126,7 +126,7 @@ Object.assign(window.INBOX, {
      "Point out the approvals reach day-to-day management, beyond the term sheet",
      "Answer politely and precisely"
     ],
-    "model": "Graham,\n\nThanks. Two responses:\n\n1. Drag-along: we need the standard NVCA conditions, starting with approval by the board and by the holders of a majority of the common. We also need equal consideration for everyone, liability that is several and capped at proceeds, and no non-competes for dragged holders.\n2. Approvals: the term sheet gives Kestrel the NVCA protective provisions in the charter. It doesn't give the Series A director approval over the budget or officers. We'll take that out. On location, we'd keep protective provisions in the charter, where their validity isn't in question after Moelis.\n\nHappy to talk.\n\nBest regards,\n[You]",
+    "model": "Graham,\n\nThanks. Two responses:\n\n1. Drag-along: we need the standard NVCA conditions, starting with approval by the board and by the holders of a majority of the common. We also need equal consideration for everyone, liability that is several and capped at proceeds, and no non-competes for dragged holders.\n2. Approvals: the term sheet gives Kestrel the NVCA protective provisions in the charter. It doesn't give the Series A director approval over the budget or officers. We'll take that out. On location, we'd keep protective provisions in the charter. That's where the NVCA form puts them, and an act that violates the charter can be void, not just a breach of contract.\n\nHappy to talk.\n\nBest regards,\n[You]",
     "follow": {
      "from": "Graham Pierce",
      "body": "Understood. I'll take the approvals back to my client. On the drag, I can live with the board approval. The common's approval is a harder conversation.\n\nGraham"
@@ -433,13 +433,13 @@ Object.assign(window.INBOX, {
     "subject": "Employee liquidity",
     "body": "Hi,\n\nThe board wants to let employees sell some shares at the Series B. The Series B lead would buy up to $300M. Please send me a short comparison: a company-run tender offer versus a negotiated secondary. Who can take part, what information they need, and which securities rules apply. Make sure you explain this so the board follows.\n\nThanks,\nDiane",
     "good": [
-     "Tender offer: open to a broad group, with Regulation 14E rules (open 20 business days, equal treatment)",
+     "Tender offer: open to a broad group, with Regulation 14E rules (open 20 business days, or 10 for the company's own all-cash offer; equal treatment)",
      "Negotiated secondary: a few sellers, faster, but fairness and information concerns",
      "Information: buyers and sellers should have the same information",
      "Note the 409A and tax effects",
      "Recommendation"
     ],
-    "model": "Diane,\n\n• Tender offer: open to all eligible holders. Tender offer rules (Regulation 14E) apply, so it stays open 20 business days and everyone gets the same price and information. Fairer, but slower and more costly.\n• Negotiated secondary: a few chosen sellers. Faster and cheaper, but it can feel unfair to everyone else and still raises information issues.\n• Either way: sellers need an information package, and the price may affect the next 409A.\n\nRecommendation: a tender offer, given how many employees have asked.",
+    "model": "Diane,\n\n• Tender offer: open to all eligible holders. Tender offer rules (Regulation 14E) apply. If the Series B lead makes the offer, it stays open at least 20 business days. If the company buys the shares itself, all cash at a fixed price, it can close in 10. Everyone gets the same price and information. Fairer, but slower and more costly.\n• Negotiated secondary: a few chosen sellers. Faster and cheaper, but it can feel unfair to everyone else and still raises information issues.\n• Either way: sellers need an information package, and the price may affect the next 409A.\n\nRecommendation: a tender offer, given how many employees have asked.",
     "follow": {
      "from": "Diane Okafor",
      "body": "Thanks. Good job. Board will like the recommendation.\n\nD."
@@ -697,3 +697,6 @@ window.INBOX[4] = {
   t.mail = d.mail.concat(t.mail.map(function (m) { return Object.assign({}, m, { at: (m.at || 0) + 15 }); }));
   t.debrief = d.debrief.concat(t.debrief);
 })();
+
+/* Class 1 has no practice inbox (decided Dec 24). The emails stay above in case you want them later. */
+delete window.INBOX["1"];
