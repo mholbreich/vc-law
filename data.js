@@ -59,8 +59,8 @@ window.WEEKS = [
   { n: 1, date: "Jan 14", stage: "market", title: "Introduction to Venture Capital",
     focus: "An introduction to venture capital: what it is, the world it works in, and what this course will cover.",
     guest: "No guest this week", noGuest: true,
-    prep: "Peter Thiel, Zero to One, chapter 7 (Follow the Money: the power law); Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?); skim the PitchBook-NVCA Venture Monitor, Q3 2026.",
-    readings: ["zero-to-one-1-2", "kupor-2", "venture-monitor-q3"],
+    prep: "Niccolò Machiavelli, letter to Francesco Vettori, December 10, 1513; Peter Thiel, Zero to One, chapter 7 (Follow the Money: the power law); Scott Kupor, Secrets of Sand Hill Road, chapter 2 (What Is Venture Capital?); skim the PitchBook-NVCA Venture Monitor, Q3 2026.",
+    readings: ["machiavelli-vettori", "zero-to-one-1-2", "kupor-2", "venture-monitor-q3"],
     scenarios: [{ label: "What a $100M fund needs to return", tool: "fund" }],
     tools: [], caseCh: "intro" },
   { n: 2, date: "Jan 21", stage: "found", title: "Incorporation and Founder Stock", guestName: "Erick Rabin (GCVC and Bilt), first half of class, 4:30 pm, Room 206; drinks Wednesday, Jan 20, 7 pm",
@@ -157,6 +157,7 @@ window.WEEKS = [
 /* status: "draft" = named in the Spring 2027 draft; "2023" = assigned in the
    Spring 2023 syllabus; "suggested" = added in the app, not yet assigned */
 window.READINGS = {
+  "machiavelli-vettori": { t: "Niccolò Machiavelli, letter to Francesco Vettori, December 10, 1513", kind: "Essay", topic: "Ideas", status: "assigned", url: "readings/machiavelli-vettori.html" },
   "collison-luckey": { t: "Patrick Collison, post on X, and Palmer Luckey’s response (2026)", kind: "Essay", topic: "Venture", status: "assigned", note: "Collison reads Tocqueville’s Democracy in America as an argument that culture, more than laws, explains why America works, and asks what AI will do to work and agency. Read Luckey’s reply in the thread. For class: Mexico copied the U.S. constitution and got different results. Other countries have copied Delaware law, the SAFE and the NVCA forms. Why hasn’t that recreated Silicon Valley, and how much of venture capital is law versus culture?", url: "https://x.com/patrickc/status/2125430547237216488" },
   "case-moelis": { t: "West Palm Beach Firefighters’ Pension Fund v. Moelis & Co. (Del. Ch. 2024), summarized on the Harvard Law School Forum on Corporate Governance", kind: "Delaware law", topic: "Governance", status: "suggested", note: "Chancery struck down stockholder-agreement vetoes over the board under § 141(a); reversed on laches in 2026", url: "https://corpgov.law.harvard.edu/2024/03/18/chancery-rejects-validity-of-new-wave-stockholder-agreement-terms" },
   "dgcl-122": { t: "8 Del. C. § 122(18) (stockholder agreements, added 2024)", kind: "Delaware law", topic: "Governance", status: "reference", note: "Lets a corporation agree to give stockholders approval rights, the response to Moelis", url: "https://delcode.delaware.gov/title8/c001/sc02/index.html" },
