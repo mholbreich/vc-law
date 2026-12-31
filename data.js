@@ -8,7 +8,6 @@ window.COURSE = {
   classTime: "4:30 to 7:00 pm",
   dinnerTime: "7:30 pm",
   dinnerTimes: { "Erick Rabin": "Drinks, 7 pm" },
-  tagline: "How startups raise money, who ends up owning what, and what the lawyers do in between.",
   title: "Venture Capital Law",
   term: "Spring 2027 · University of Colorado Law School",
   meta: "Thursdays, 4:30 to 7:00 pm · 2½ hours per session · 14 class meetings · Draft for discussion",

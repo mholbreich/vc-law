@@ -106,7 +106,7 @@ const HOME_CARDS = [
 const homeMono = () => `<svg class="home-mono" viewBox="0 0 220 96" aria-hidden="true" focusable="false"><rect x="5" y="5" width="210" height="86" rx="43" fill="none" stroke="currentColor" stroke-width="8"/><text x="110" y="66" text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif" font-weight="700" font-size="54" letter-spacing="-5" fill="currentColor">VCL</text></svg>`;
 function home() {
   return `<section class="home-lock" aria-labelledby="home-t"><div class="home-row">${homeMono()}<p class="home-cap">Colorado Law · Spring 2027<br>Thursdays, ${esc(C.classTime)}<br>January 14 to April 22</p></div>
-  <h1 id="home-t"><span>Venture</span> <span>Capital Law</span></h1><p class="home-tag">${ed("C.tagline", C.tagline)}</p></section>
+  <h1 id="home-t"><span>Venture</span> <span>Capital Law</span></h1></section>
   <div class="home-now home-full">${thisWeekBox()}</div>
   <div class="home-cards">${HOME_CARDS.map(([h, c, t, cap]) => `<a class="home-card home-${c}" href="${h}"><b>${t}</b><span>${cap}</span></a>`).join("")}</div>`;
 }
